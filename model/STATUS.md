@@ -21,4 +21,4 @@
 - **Needs a look at a real device:** how brightness is measured, a few hidden switches, and the exact size unit. Until then the app keeps the normal case.
 - **No value is made up.** Where we do not know, the model says so and says what the app does meanwhile. One assumption is in use everywhere: one size unit of the model is one unit of our screen layout.
 
-The app also has things the model does not: your sliders for blur, white tint, contrast and depth, and the frosted surfaces. They stay until someone decides otherwise, with one exception: from step 1 on, the white tint and contrast sliders adjust the new colours of the glass, and their default is the model. The frosted surfaces keep their look.
+The app also has things the model does not: your sliders for blur, white tint, contrast and depth, and the frosted surfaces. You decided on 2026-12-25 that the sliders are obsolete. White tint and contrast go with step 1; each other one goes with the step that brings its model value. The frosted surfaces keep their look.
