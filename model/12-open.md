@@ -1,0 +1,103 @@
+# Open: what is not known, and what holds until it is
+
+Every row says what is open and what the model does in the meantime. None is filled with an estimate. The gaps of the popup's motion are in [10-popup.md](10-popup.md) §16; their ids (G2, AP, …) are separate from the ids here.
+
+## Decided by LEAD, not by a measurement
+
+Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact.
+
+| Question | Decision | Source |
+| --- | --- | --- |
+| Which recipe does each element of Localica use? The control source gave every element the values of the plain button; the later glass source has recorded tuples for controls, sliders and the menu family. | Every element keeps the regular button's recipe until its own glass step. | CM:369, 447-451, 634-642; GV:472-490 |
+| Is the clear variant offered? | Yes, at its own step, with dimming 0.35 (the design guideline) over 0.30. Where: by the conditions of 1.4.6. Regular only until then. | 1.4.1 and the rows after it; GV:257, 258 |
+| Which black fill does the shadow have in light appearance? | .12. The unmerged shadow branch, which has .20, changes to it before it lands. | 2.1.9; CM:624, 630 |
+
+## The glass (G1 to G21)
+
+| Id | What is open | In force until then | Source |
+| --- | --- | --- | --- |
+| G1 | For a view with the clear style on a phone: which bare base, subvariant, size and pass flags the material layer receives, whether a luminance is supplied, and whether the clear seed has a normal fill. | The seed face of 2.2.9 and the static adaptation guard of 2.2.16a to 2.2.16d | GV:498 |
+| G2 | Which opacity and colour the dimming layer of the standard media control uses, and whether the system uses 0.35 or 0.30 for its own clear surfaces. Both are published. | Dimming 0.35, by LEAD decision (above); what the system itself uses stays open | GV:499 |
+| G3 | Where the luminance of a live surface is sampled (region, cadence, layer); what luminance an ordinary surface gets; whether the thresholds are the fallback pairs light (0.2, 0.5) and dark (0.6, 0.9) or a preference; whether a live flip uses the 0.5 s spring; the defaults of the adaptivity bit and of options bit 15. | No luminance, so no adaptation: the seed values of parts 01 to 04 | GV:500 |
+| G4 | Whether an ordinary surface has the automatic or a dynamic size; whether an automatic element above 64 material units still flips, and from which luminance; what a large element adapts; which field makes a larger element "more opaque". The bounds at 64 are recorded, conditionally (2.1.23a, 2.1.25). | Automatic size; no field for "more opaque" | GV:501 |
+| G5 | When variant, tint, frost or interaction changes on a live surface: which parameters change, whether each uses the basic-animation branch of 2.6.18, and what the admission on the variant id lets through. | 2.6.18 | GV:502 |
+| G6 | Which parameters besides opacity, blur radius and scale are animated while glass appears and disappears, and by what law. | Only those three | GV:503 |
+| G7 | Whether a material unit is a point, a pixel or a scaled unit; the live bounds and members of an element. Recorded conditionally: for one member both distances are min(width, height) of its bounds and the upper dimension is max(width, height); several members follow an ordered recurrence, not a global minimum. pixelLength is an override if present, else the inverse display scale, and 1 when the scale is zero or absent. | One unit is drawn as one dp, and pixelLength is the inverse display scale with no override (BR120). Both are assumptions. | GV:504 |
+| G8 | In which colour space and with which profile conversion the compositor applies the tint matrix, and what a hue rotation other than zero does. The matrix itself is settled (2.5.7a to 2.5.7d). | Hue rotation zero | GV:505 |
+| G9 | The numbers of the tab seed (backdrop scale, blur map, face, fill, highlight header), and whether an ordinary button ever selects tab or scrim, so that they are variants, or whether they are states of content inside regular glass. | Not used by a button | GV:506 |
+| G10 | Which values differ between the build that was read and the current release, whose notes mention "more uniform refraction and improved contrast". | The values of the build that was read | GV:507 |
+| G11 | Which frost an ordinary surface has live, and which field the user's clear or tinted look sets. One unverified reading: tinted sets F[24], which raises the fill alpha from 0.4 to 0.8 in light and the saturation to 2 (2.1.7). | Automatic frost; no user look | GV:508 |
+| G12 | The live preferences behind the blur of reduced frost (0 or 2/3), the highlight white (fallback 1.2000000476837158) and the content lens of the loupe (2.3.13). | Preferences absent | GV:509 |
+| G13 | Which darkening alpha a live light surface with reduced or no frost gets. Recorded conditionally: an updater always updates the owner's glass pocket; an output supplies blur, darkening and lightening, and without an output all three are absent. The settings start at darkeningAlphaL 0.25 and LowD and HighD 0.6; those are starting values only. | Absent | GV:510 |
+| G14 | Which surfaces form one group on a live screen and which region the shared sample covers. Members of one group share one quantized luminance (conditional record). | One surface, one group | GV:511 |
+| G15 | What the blur weights, distances, refraction height and amount, and shadow amount mean in the renderer (kernels, units, order, colour profile, HDR), and whether the single Gaussian of [01-color-filter.md](01-color-filter.md) holds away from M = 48 and for clear glass. | The single Gaussian at M = 48 only; elsewhere the blur is open | GV:512 |
+| G16 | Which variant, subvariant and size a menu, popover, sheet, alert, tab bar, bar button and search field get. | Regular | GV:513 |
+| G17 | Whether the stronger shadow over text is the luminance map of 2.1.19 or a separate detector of content. | No reaction to text | GV:514 |
+| G18 | What writes the foreground flag of a surface and its value in an active window, and so whether F[2] is clear, and whether F[1], the window-appears-active value, is supplied or left at its true default. It selects the common or the alternate seed (2.1.26), whether the highlights are removed (2.1.12), the adaptation record (2.1.16a, 2.3.17) and the environment helpers (2.0.3a, 2.2.16d, 2.3.2, 2.3.19). | The fixture: F[1] set, F[2] clear | GV:515 |
+| G19 | What sets F[6], F[22] and F[25]. They choose shadow amount 0.625 M with blur 40 or 0.3125 M with 9 (each amount capped at 75), shadow radius 24 or 20, and a third tint distance of 10 or 0. And what sets F[7] (tint mask, 2.5.9), F[10] (one tint group per tint or only the last, 2.5.3, 2.5.4), F[13] and F[18] (chiclet light face white 1 in place of 0.8, 2.4.2; text face opacity 0, 2.4.6) and F[15] (scrim Button Shapes highlight 1, 2.4.7a; the text tint's maximum colour component, 2.5.7c). | All clear: 0.625 M, 40, 24, 10 | GV:516 |
+| G20 | For an ordinary surface: the content effect (0 or 1 is no foreground lens, 2 or more is the lens of 2.1.14), the content-effect selector, the final options word (it starts at 16384, or 16386 with the display-angle preference) and the layer mask. They decide 2.0.6, 2.1.1, 2.1.14 and 2.1.23a. | The fixture: content effect 0, options 0, mask 0x6035f | GV:517 |
+| G21 | What sets bit 21 of the background flags. Clear emits the input clamp of 2.1.14a with hue preservation off; set omits both. | Clear | GV:518 |
+
+G1, G3, G5, G6, G7, G16 and G18 to G21 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
+
+## The control and its touch (S41 to S61)
+
+These rows of the control source are open as a whole. Where one of them recorded something a law here uses, the law cites it. The source lists the next technique for each (CM:228-250).
+
+| Cell | What is open | In force until then | Source |
+| --- | --- | --- | --- |
+| S41 | Which family, options, tint and membership a live button selects, and which values change when it is pressed | Regular; the pressed look is the body, the glow and nothing else | CM:190, 230 |
+| S42 | The live size of the material (as G7) | 48 for a control | CM:191, 231 |
+| S43 | The live luminance and its history (as G3) | None | CM:192, 232 |
+| S44 | Which optical values animate on a press, between which ends | 2.6.18 where a value does change | CM:193, 233 |
+| S45 | The start value and velocity of those animations when interrupted | Value kept, no optical velocity | CM:194, 234 |
+| S46 | The clock and the delay with which a press reaches the material | One monotonic clock; no added delay | CM:195, 235 |
+| S47, S48 | What the renderer does when two knots of an edge or blur ramp are equal | No epsilon and no step is invented; equal knots are not built | CM:196-197, 236-237 |
+| S49 to S51 | The live contour, its transform and its clip and antialiasing route | Main's outline path and its antialiasing | CM:198-200, 238-240 |
+| S52 to S54 | How the background is stored, sampled and scaled | Main's recording at resolution 1 to 0.5 | CM:201-203, 241-243 |
+| S55 to S57 | Which glow a live control gets, its mask, and its centre while the finger moves or lets go | The glow of [08-press.md](08-press.md) | CM:204-206, 244-246 |
+| S58 to S60 | The glow's prepared image, its destination and its final blend | The adapters of [08-press.md](08-press.md) | CM:207-209, 247-249 |
+| S61 | A comparison of the drawn result with public footage | None has been made | CM:210, 250 |
+
+## Inputs with no known live value
+
+The settings and device rows are in [00-shared.md](00-shared.md). These are the other rows of the branch table that stay open.
+
+| Input | Default in force | What settles it |
+| --- | --- | --- |
+| BR32 Options word O (exclusion bits 2/3/4/12/13/16/18/19) | initial ordinary 16384 (\| 2 with SolariumUseDisplayAngle), before group modifiers | final options after group modifiers and interaction invariance at 16384 (S41; RA-V29 covers {0, 2^24} only) |
+| BR34 Configuration adaptivity bit 0 | unknown | static read of the configuration default and constructor adaptive value |
+| BR35 Host type | app-hosted | app-hosted direct-caller witness (RA011) |
+| BR38 Resolved flags F[6] (shadow amount/blur) and F[22] (radius) | clear | producer unrecovered (G01); trace with S41 inputs |
+| BR39 Resolved flags F[1]/F[2] pairing ((F&6)==2) | F[1] set, F[2] clear (V0) | bind glassMaterialForeground G's producer (S41) |
+| BR46 S38 configuration update animated versus direct | deferred press-down appears to take the direct block | static highlight → configuration writer trace (S41) and our own captures |
+| BR47 Configuration delivery timing | unknown | our own side-by-side captures (S44/S46 live joins) |
+| BR51 Current-state presence and global enable | unknown | static action construction → AnimationBox trace (S44/S45) |
+| BR52 Interaction byte in configuration equality | runtime input | configuration delta beyond interactionState (highlight → configuration writer) and primary regular family × interaction byte → Parameters → eleven keys (S41/S44) |
+| BR54 Alternate seed: p[1] and not (F[1] and not F[2]) | common | depends on F[1]/F[2], whose G producer is unbound (BR39) |
+| BR58 Late regular override: (F&6)==2 | return post-common | depends on F[1]/F[2], whose G producer is unbound (BR39) |
+| BR60 External adaptation producer | unknown | our own captures (S43) |
+| BR69 Degenerate ramp domain | unknown whether reached | S47 next technique 4 |
+| BR70 Analytic versus cached/generic mask route | unknown | S51 join after S50 root composition |
+| BR71 Mask/texture storage route | unknown | S52 join (actual prepared texture route, effective depth and native upload) |
+| BR72 Sampler governance | unknown | S53 join (dedicated AIR pair to the final sampler; no generic bind_image substitution) |
+| BR81 Glow local versus broad | unknown | S55 activation join (caller propagation) |
+| BR84 Glow channel decomposition | false at callback entry | callback-body execution and point transition/tick (S57) |
+| BR89 Prepared image slot | unknown | S58 joins after S59 topology |
+| BR91 Parent attachment lending | unknown | E-D03 rungs |
+| BR97 Resolved flag F[25]: tint distances | clear | producer unrecovered (G01); trace with S41 inputs |
+| BR98 Resolved flag F[7] with tint substrate | substrate absent (caLayer); F[7] unknown | producer unrecovered (G01); trace with S41 inputs |
+| BR99 Luminance tracking admission (flag 12) | unknown (luminance kind unbound) | bind luminance kind from the ordinary configuration (S41/S43) |
+| BR101 Background flag B[21]: clamp keys | clear (V0 B=0) | background flags B are supplied at the presentation boundary; bind their producer (S41) |
+| BR102 Configuration contentEffect selector c (content exclusion 0x100) | unknown | bind c from the ordinary factory (S41) |
+| BR104 Adaptation other-base selection: pAdapt[1] and (F&6)!=2 | common | depends on F[1]/F[2], whose G producer is unbound (BR39) |
+| BR110 Background setter transition kind | runtime input | map insertion/removal only if lifecycle animation is selected |
+| BR114 CA frame snapping | unknown | bind the snapping flag on the selected animation (S44) |
+| BR115 Backdrop luminance sample domain | runtime input | trace the protected-luma route if NaN is reachable on the selected path |
+| BR136 Contour mode | unknown (selected mode) | bind the selected contour mode with S49/S51 |
+| BR138 Mip allocation path | unknown | S54 join |
+| BR139 Destination format source | unknown | S52/S60 joins |
+| BR141 Auxiliary-mask flag | unknown | bind the live flag (S56) |
+| BR142 Single-filter reduction eligibility | unknown | S58 route eligibility join |
+| BR143 Glow texture selector and noise | unknown | S60 selected filter/shader join |
+| BR144 Local glow mask route | unknown | S56 whole-chain mask emitter execution |

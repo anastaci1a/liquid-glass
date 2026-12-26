@@ -1,0 +1,48 @@
+# Conflicts between the three sources
+
+Rule used: the later approved source wins (FS and GV were frozen on 2026-12-24, CM was last edited on 2026-11-18); where neither is clearly later, the value is open and goes to LEAD. CM, GV, FS and line numbers as in model/README.md.
+
+## A. Different values, decided
+
+| # | What | One source | The other | In the model | Why |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Alpha of the black shadow fill, light appearance | CM:624, 630 (the shadow built on a branch): .20, at opacity .5 a peak of .10. CM marks it "conditional, not an observed default" | GV:180 and CM:177 (S28): .12, peak .06 | .12 (2.1.9). With a known brightness behind the glass .18 to .30 (2.1.19) | GV is later, and CM's own fixture row agrees with it. .20 is what 2.1.19 gives at a brightness of about .86, which no source says a button has. **In force: .12 in light appearance; the approved but unmerged shadow uses .20 and changes to .12 before it lands** (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact) |
+| 2 | Which case is "the default" of the flag pair F[1]/F[2], the automatic frost, the content effect and the layer mask | CM: some of these are listed as defaults because the evaluated control had them | GV:41, 171, 517: they are values of that one evaluated control; no default is recorded | The values stay in force, tagged "settled law, input open" (G11, G18, G20) | GV is later and is a correction of the status, not of a number |
+| 3 | Damping and response of a menu that grows from its button | GV:351 (2.6.10): 1 / 0.4 s, kick 0.8 / 0.35 s, settle 0.8 / 0.5 s | FS §3.2: the springs listed there, with speed 0.7 | FS for the popup (10); GV's row stays in 09 for other matched shapes | Both approved on the same day, but FS is the specific source for this motion and has a tested twin. They were read from different builds, so neither corrects the other |
+| 4 | Reduce Motion for the popup | GV:347 (2.6.6): scale 1, blur 0; GV:351: content 1 / 0.15 s | FS:57 (2.13): a separate crossfade route, its springs unknown (§16 G25) | FS for the popup, GV for glass that appears by itself | As item 3 |
+| 5 | Glass values of a menu while it grows | FS §11.1: one mixed material over the union, values left to the glass model | GV:132 (1.5.4), 2.6.15: the recipe evaluated at the growing size | Both: FS says there is one material, GV says which values it has | They answer different questions |
+| 6 | Edge highlight | CM:444 (D-highlight-normal): the app's constants stay, only the direction changes | GV:182 (2.1.11): recorded amount, curvature, spread and colours | 2.1.11 is settled as parameters. What is drawn stays the app's reflection, because how the parameters become light is not recorded (G15) | GV is later for the parameters; for the drawing it says nothing, so CM's approved choice holds |
+
+## B. Not decided by the rule: LEAD chose
+
+Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact.
+
+| # | What | Value 1 | Value 2 | Decision |
+| --- | --- | --- | --- | --- |
+| 7 | Dimming under clear glass over bright content | 0.35 (GV:257, the design guideline) | 0.30 (GV:258, the example on the API page) | 0.35, the design guideline, over 0.30. Clear glass is offered, at its own step. Both numbers are published and neither is later; which one the system uses stays unknown (G2) |
+| 8 | Values for elements that are not plain buttons (thumb, selection lens, panels, fields) | CM:447-450 and 634-642: every element takes the button's values, because its own were not recovered | GV §2.3, §2.4: recorded values for control, slider, loupe and derived families | Every element keeps the regular button's recipe until its own glass step. GV gives the numbers but does not say which Localica element takes them |
+
+## C. A source that corrects itself
+
+| # | What | Superseded | In the model |
+| --- | --- | --- | --- |
+| 9 | Blur radius fitted at twice the scale | 5.166041 (CM:412, a shorthand) | 5.16559357624602 dp, same line |
+| 10 | Alignment of the glow mask | 16, a supplied value (CM:205) | 32/32, the correction in the same row |
+| 11 | End times of the popup | FS §3.4 gives 95 and 104 frames (1583 and 1733 ms) without naming the case | They are for the case "circle" and are now labelled so. §9.4 has every case: Open 1400 ms for the picker, Close 1750 ms for the fixture |
+| 12 | Largest offset of the stranded kick | FS:526 and §10.3: "at most 10 pt at rest, 15.4 pt in transit", without naming the case | These are the case "fixture". The stock placements reach 7.831 to 8.403 pt at rest and 12.060 to 12.940 pt in transit (twin 5) |
+| 13 | Settling bounds in §9.4 | 0.044 pt (Open) and 0.647 pt (Close), stated for six cases "at 60 Hz" | Unchanged, valid at 60 Hz only. The blind review of FS measured 0.714 pt for the picker at 120 Hz; that figure is not in FS and is not in the model |
+
+## D. Looks like a conflict and is not
+
+| What | Why both are right |
+| --- | --- |
+| Colour matrix of CM's evaluated control against GV 2.1.5 and 2.1.6 | The matrix is those two rows multiplied out |
+| Backdrop scale 0.25 (GV:171, CM:171) against 0.5 (CM:385, FS §11.2) | 0.25 is the recipe. 0.5 is the resolution of the app's own recording, whose blur is converted for it |
+| Brightness spring 0.5 s against 0.6 s (GV:206, CM:194) | 0.6 s applies only if a named duration is absent. Both are in 2.1.24 |
+| Fifth blur distance 96 against 9.6 (GV, CM:173) | Seed value and presented value |
+| Shadow height 19.2 against 0; bleed blur 33.6 against 0 (GV:179, 181; CM:177, 178) | Before and after the normalization that applies at M ≤ 64 |
+| Shadow radius 24, blur 40 against support 48 (GV:179, CM:624) | 48 is the shift of 8 plus the blur of 40 |
+| Deceleration 0.996 against 0.9954 (GV:351, CM) | The first is for the shape, the second for the content |
+| 428 checks of the twin with 4 notes | All four notes are about the fixture, which no stock app shows |
+
+App code cited by FS and GV was read at 9dee2270. The "On main" tables were made anew at c28744cf; differences there are changes in the app, not conflicts.
