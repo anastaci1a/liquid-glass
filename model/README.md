@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; it adds no research. It is private: nothing public (issues, commits, code comments) may quote it or name a platform.
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; it adds no research.
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
