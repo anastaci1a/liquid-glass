@@ -1,12 +1,12 @@
 # Controls and other families
 
-Everything that is glass but not the ordinary regular or clear surface: the moving lens of a control, the slider thumb, the loupe, and the recipes derived from regular or clear. Also two pieces of the system built on regular glass, with what lies on it: the tab bar and the buttons of an alert. None of these is needed for the first pieces.
+Everything that is glass but not the ordinary regular or clear surface: the moving lens of a control, the slider thumb, the loupe, and the recipes derived from regular or clear. Also pieces of the system as they are at rest: the tab bar, the switch and the slider, the buttons of an alert. None of these is needed for the first pieces.
 
 ## On main at c28744cf
 
 | Law | On main | What is missing |
 | --- | --- | --- |
-| Slider and switch thumb is glass only while held (1.4.8) | Partly: `ui/GlassControlScene.kt:18-19, 95`, blur 0 and depth 1.35 × thickness | The tuple below |
+| Slider and switch thumb is glass only while held (1.4.8) | Partly: `ui/GlassControlScene.kt:18-19, 95`, blur 0 and depth 1.35 × thickness | The tuple below; 2.15.1 to 2.16.15 were not compared |
 | Selection lens (1.4.9) | A lens of its own, `ui/SelectionLens.kt:27, 31` | The tuple below, the mark at rest (2.8.7) and its motion (2.10.1 to 2.10.10) |
 | Dock, chiclet, Control Center, monogram, text, scrim, tab | No | Not planned |
 | Scrolling | Main's own scrolling | Reference only |
@@ -45,7 +45,7 @@ Settled, except that the flag branch of 2.3.2 is "settled law, input open".
 
 Role, from the published side: this is the "transient interactive element" of sliders and toggles (P, W1 q3). [GV:296]
 
-Every element keeps the regular button's recipe (C-rows of [02-refraction.md](02-refraction.md)) until its own glass step; it gets a recipe of its own only together with that step. (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact; CONFLICTS.md, item 8) These tuples are the recorded values for those steps. What is still unknown is in [12-open.md](12-open.md).
+Every element keeps the regular button's recipe (C-rows of [02-refraction.md](02-refraction.md)) until its own glass step; it gets a recipe of its own only together with that step. (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact; CONFLICTS.md, item 8) These tuples are the recorded values for those steps. What is still unknown is in [12-open.md](12-open.md); for the switch and the slider G55 to G59.
 
 ## Derived families
 
@@ -96,6 +96,23 @@ The floating bar of a phone in portrait (compact width, regular height). W is th
 | 2.8.9 | **Scroll edge effect.** Yes: pocket interaction style 2, over the bar's room at the platter's height, unless a container above has one | settled; its look open (G31) | ED §2, reading 5 |
 | 2.8.10 | **Wide set**, when the width is regular, or when the height is compact and the bar at least 568 wide: side margin 38, bottom 20, height 44, minimized 44. The extra inset when minimized is 7 in the compact set and 0 here | settled | ED §2, reading 4 |
 
+## Switch and slider at rest
+
+Neither is glass at rest; the thumb becomes the lens of 1.4.8 only while it is held or, on the switch, tapped. Under a finger and after it: 2.16.1 to 2.16.15 in [08-press.md](08-press.md). W is the length of the slider's track.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.15.1 | **Switch, shape.** Track 68 × 30, a capsule. Thumb a pill of 38 × 25, 2.5 from the edges, so its travel is 25 | settled | SW §1 |
+| 2.15.2 | **Switch, track colour** (light / dark). On 52, 199, 89 / 48, 209, 88, which a set tint replaces; with Increase Contrast 36, 138, 61 / 48, 219, 91. Off 120, 120, 128 at .16 / .32; with Increase Contrast at .24 / .40 | settled; which switch class is taken: settled law, input open (G57) | SW §1 |
+| 2.15.3 | **Switch, thumb.** White, in dark white at .85. No shadow | settled | SW §1 |
+| 2.15.4 | **Slider, shape.** The control is 34 high. Track over its full width, 6 high, round ends, centred. Thumb a pill of 37 × 24, its centre at the start of the track + 18.5 + (W − 37) · fraction | settled | SW §3 |
+| 2.15.5 | **Slider, colours.** Track black .1 in light, white .1 in dark. Thumb white in both, with a shadow: black .14, radius 5, offset (0, 1) | settled | SW §3 |
+| 2.15.6 | **Slider, fill.** The tint, from the neutral value, normally the start, to the thumb's centre. Over the last 2 % at each end its edge slides from the thumb's centre to the end of the track, so 0 is empty and 1 is full | settled | SW §3 |
+| 2.15.7 | **Slider, ticks and images.** Ticks: round dots 3 wide in the separator colour, about 4 to 7 below the track. Images at the ends: 11 from the track | settled; the place of the ticks computed | SW §3 |
+| 2.15.8 | **Other sliders.** Without a thumb, a style of its own: track 7 high, 16.8 while held on .8/.4; ticks 4 wide inside the track, seen only while held and not at the ends. With the app's own thumb image: shown as it is, without glass, growth or shadow. With the app's own track images: an older kind of slider | settled | SW §3 |
+| 2.15.9 | **Switched off**, both: the whole control at alpha .5, no touches | settled | SW §1, §3 |
+| 2.15.10 | **Layers**, from the bottom. Switch: the track in one colour; the white pill; the lens. Slider: the ticks; a rounded clip that holds the track, then the fill; the lens, white at rest. One piece of glass in each. What lies below is drawn once and seen through the lens: no second set and no cut-out (2.10.9), and no bending of what lies below (2.10.2) | settled | SW §5 |
+
 ## Fills and buttons on glass
 
 A pill button on the glass of an alert is a fill drawn on the finished glass, not a second glass: no blur, no backdrop of its own, no edge light, no shadow, and no tint on the glass. D is the finished picture under it, encoded rgb per channel.
@@ -111,7 +128,7 @@ A pill button on the glass of an alert is a fill drawn on the finished glass, no
 | 2.9.7 | **Shape.** Height at least 48, 16 in from each side, 8 between buttons. Corner half the height, at most 32 at accessibility text sizes, no continuous curve. Used only when the action's title is centred | settled | PL Values |
 | 2.9.8 | **Increase Contrast** (light / dark): blue 30, 110, 244 / 92, 184, 255; red 233, 21, 45 / 255, 97, 101; disabled words at 0.70 / 0.55. The flat tertiary fill at 0.20 / 0.32; it matters only where the fill is flat (2.9.10) | settled | PL reading 2 |
 | 2.9.9 | **Glass of the alert.** Regular variant 0, flexible, no tint; corner 34 continuous, width 320 | settled | PL Values |
-| 2.9.10 | **Action sheet.** The same pill and the same colour rule; where its glass comes from, and so whether its gray is this fill or the flat one, is not known. Flat tertiary fill: 118, 118, 128 at 0.12 light, 0.24 dark | settled; the sheet's glass open (G32) | PL Values, reading 2 |
+| 2.9.10 | **Action sheet.** The same pill and the same colour rule, on regular glass (2.17.23). Whether its gray is this fill or the flat one follows from 2.9.1 and was not read by itself. Flat tertiary fill: 118, 118, 128 at 0.12 light, 0.24 dark | settled; the gray: settled law, input open | PL Values, reading 2; OP §3 |
 
 ## Scrolling
 

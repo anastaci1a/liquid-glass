@@ -1,6 +1,6 @@
 # Appearing and disappearing
 
-How a piece of glass comes and goes, joins another, or changes shape. The popup that grows from a button is in [10-popup.md](10-popup.md); where both speak about popup motion, that file wins.
+How a piece of glass comes and goes, joins another, or changes shape. The popup that grows from a button is in [10-popup.md](10-popup.md); where both speak about popup motion, that file wins. An alert, a sheet, an action sheet and a popover: [15-sheets-and-alerts.md](15-sheets-and-alerts.md).
 
 ## On main at c28744cf
 
@@ -12,7 +12,7 @@ How a piece of glass comes and goes, joins another, or changes shape. The popup 
 
 ## Laws
 
-**Appear and disappear.** The public transition types are matched geometry (the default inside a container's spacing), materialize, and identity (P, W8 q2–q4; W7 q6, q7; E5 :47). Outside a container, a glass effect that is set or removed materializes (P, W13 q6). [GV:338]
+**Appear and disappear.** The public transition types are matched geometry (the default inside a container's spacing), materialize, and identity (P, W8 q2–q4; W7 q6, q7; E5 :47). Outside a container, a glass effect that is set or removed materializes (P, W13 q6). [GV:338] An alert and a sheet do not: they come whole, by scale and opacity or by position (2.17.2, 2.17.16).
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ How a piece of glass comes and goes, joins another, or changes shape. The popup 
 | 2.6.7 | Scale pulse: maximum scale (1.2, 1.2) with the 16-point cap; springs as duration / bounce: up 0.35 s / 0.6; down-height 0.5 s / 0.5 after 0.135 s; down-width 0.5 s / 0.6 after 0.17 s; transition blur radius 10 on spring 0.5 s / 0.3. | settled | GV:348; E5 :27–:31 (P09–P17) |
 | 2.6.8 | Translation kick (duration / bounce): offset spring 0.3 s / 0 after 0.06 s; return 0.6 s / 0.2 after 0.18 s; factor 6. | settled | GV:349; E5 :32, :33 (P18–P22) |
 | 2.6.9 | Container delay: 0.1 + min(0.2, 0.4 r) s, r = offset / container size; at most 0.3 s; "not a universal materialization delay". | settled | GV:350; E5 :24, :117; T7 |
-| 2.6.10 | Matched geometry (morph), springs as damping / response: six channels 1 / 0.4 s; kick 0.8 / 0.35 s; settle 0.8 / 0.5 s; smoothing 0.4; deceleration 0.996. Liquid morph content 0.8 / 0.3 s, deceleration 0.9954; shrink damping 0.9; Reduce Motion content 1 / 0.15 s; second step delayed by 0.1 × content response. | settled | GV:351; E5 :59, :61, :73 (M01, M02, M04, M05, M07) |
+| 2.6.10 | Matched geometry (morph), springs as damping / response: six channels 1 / 0.4 s; kick 0.8 / 0.35 s; settle 0.8 / 0.5 s; smoothing 0.4; deceleration 0.996. Liquid morph content 0.8 / 0.3 s, deceleration 0.9954; shrink damping 0.9; Reduce Motion content 1 / 0.15 s; second step delayed by 0.1 × content response. The content spring and the second step are those of an action sheet and a popover (2.17.25), which have no kick; the menu does not use them. | settled | GV:351; E5 :59, :61, :73 (M01, M02, M04, M05, M07); OP §3 |
 | 2.6.11 | Default container spacing when none is given: the minimum of two globals, both 8.0 statically. A candidate that would not reuse a shape can be rejected at area ratios of 3 or more. | settled | GV:352; E5 :85 (A03, C01), :89 |
 | 2.6.12 | Which optical parameters besides opacity, blur and scale are driven during materialization ("light bending and lensing"), and by what law, is not recorded. | open | GV:353; G6 |
 | 2.6.13 | Group identity contains the variant id and the enabled bit, so two effects with different variants are never one group, and a variant change is a change of identity. | settled | GV:359; E5 :49, :81 (G05) |
@@ -52,7 +52,7 @@ What the control source adds to rows 2.6.3 to 2.6.11.
 - Kick distance (2.6.8): the sequential mean of the offsets, divided by the factor 6; with no offsets it is zero. (settled, CM:338)
 - Morph (2.6.10): the six base channels are independent content, x, y, width, height and transform. (settled, CM:345)
 - Morph content (2.6.10): the same spring 0.8 / 0.3 s when tracking, target smoothing 0.4, impulse 0.016 s; smoothing and projection are on, unlike the pressed body (S11). (settled, CM:347)
-- Shrinking content (2.6.10): only the damping of the ordinary spring becomes 0.9; its named copies are kept. (settled, CM:348)
+- Shrinking content (2.6.10): only the damping of the ordinary spring becomes 0.9; its named copies are kept. (settled, CM:348) For an action sheet and a popover 0.8 was read both ways (CONFLICTS.md, item 29).
 - The second delay (2.6.10) is 0.03 s with the normal content response. (settled, CM:349)
 - A transfer to another element carries seven named fields and leaves the destination's ordinary impulse alone; it is not a copy of the whole record. (settled, CM:350)
 - The two container globals of 2.6.11 can change at run time, and the spacing is not a threshold for joining shapes. (settled, CM:326)

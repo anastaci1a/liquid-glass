@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 (ED, PL, TL, IG, GB, TY in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 (ED, PL, TL, IG, GB, TY, SW, OP in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -530,7 +530,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:441 | 572 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:446 | 385, 10.33 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:589 | 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
-| GV:591 | 138, 294, 181, 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
+| GV:591 | 294, 181, 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | CM:3 | 17.7, 17.9 | dropped: scope and department of the old document |
 | CM:7 | 151, 148, 179, 211 | dropped: summaries of its three passes |
 | CM:23 | 63 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
@@ -549,7 +549,6 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:203 | 283, 284, 8193, 512 | ids and bit masks of the platform's renderer |
 | CM:205 | 396, 272 | memory sizes and ids of the platform's mask storage |
 | CM:209 | 32768, 2.2200000286102295 | table sizes and a default gamma that CM says is "not a live constant" |
-| CM:236 | 700 | id of the evidence |
 | CM:412 | 5.166041 | 01-color-filter: the corrected 2x value is in the table; the superseded one is in CONFLICTS.md, item 9 |
 | CM:414 | 0.02 | dropped: how the fit error was measured |
 | CM:458 | 44388684051 | dropped: names of app tests and proofs of the refraction branch; rules for later proposals |
@@ -584,7 +583,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | FS:594 | 27.2, 27.3 | dropped: §20, change log and re-review |
 | FS:606 | 342 | dropped: §20, change log and re-review |
 | FS:619 | 371 | dropped: §20, change log and re-review |
-| FS:632 | 1000, 1.598, 1.592, 415 | dropped: §20, change log and re-review |
+| FS:632 | 1.598, 1.592, 415 | dropped: §20, change log and re-review |
 | FS:635 | 20.3 | dropped: §20, change log and re-review |
 | FS:647 | 415 | dropped: §20, change log and re-review |
 | FS:648 | 20.4 | dropped: §20, change log and re-review |

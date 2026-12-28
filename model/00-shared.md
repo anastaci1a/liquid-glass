@@ -84,7 +84,7 @@ Each changes the output of a recipe. None is a variant; turning one into a varia
 | Interaction state | disabled/dimmed, highlighted, held, selected, idle, in that priority | settled | GV:95; CM S03 |
 | Accessibility | Reduce Transparency (F[4] and F[24]), Increase Contrast (F[3]), Reduce Motion (F[5]), Button Shapes (F[23]) | settled | GV:96; CM BR01–BR04 |
 | Increased diffusion | F[24], set by the environment's diffusion `increased` or a preference | settled | GV:97; E3 CT03, CT04 |
-| Activity and foreground flags | F[1] = window appears active (W), true as an environment default unless a value is supplied; F[2] = options bit 6 or (W and not glassMaterialForeground). glassMaterialForeground is true when the trait `_glassElevationLevel` is not 0; the trait's default is −1. So an ordinary surface in an active window has F[1] set and F[2] clear, like the fixture. F[2] is set at elevation 0 or by options bit 6. | settled; a later writer of the trait and the live activity value open | GV:98; CM line 580; BR39; A N01, N04; ED §1, reading 3; G18 |
+| Activity and foreground flags | F[1] = window appears active (W), true as an environment default unless a value is supplied; F[2] = options bit 6 or (W and not glassMaterialForeground). glassMaterialForeground is true when the trait `_glassElevationLevel` is not 0; the trait's default is −1. So an ordinary surface in an active window has F[1] set and F[2] clear, like the fixture. F[2] is set at elevation 0, which a sheet that dims writes on everything below it (2.17.33), or by options bit 6. | settled; any other writer of the trait and the live activity value open | GV:98; CM line 580; BR39; A N01, N04; ED §1, reading 3; OP §5; G18 |
 | Shadow and tint-distance flags | F[6] (shadow amount and blur), F[22] (shadow radius), F[25] (third tint distance); all clear in the fixture, producers not recovered | settled law, input open | GV:99; BR38, BR97; E3 CONTROL-CONTRACT.md:44; G19 |
 | Container membership | group identity includes the variant id and the enabled bit | settled | GV:100; E5 :49, :81 |
 | Preferred look | default clear look, or tinted | settled | GV:101; W15 q1; mapping open (G11) |
@@ -106,8 +106,8 @@ Each changes the output of a recipe. None is a variant; turning one into a varia
 | 1.4.11 | **Content inside glass that inherits a style, when the current surface is regular subvariant 0.** tab (bare base 18) if the parent is regular and (parent options bit 6 is set or parent subvariant is 10); otherwise scrim (bare base 5); never bare primary 1 in that condition | settled law, input open | GV:117; CM S41 (line 190); G9, G16 |
 | 1.4.12 | **Any configuration with effective options bit 5, or resolved options bit 21.** scrim: the first supplies bare index 5 in place of the named base, the second calls the scrim leaf before the base switch | settled | GV:118; E3 CS04 |
 | 1.4.13 | **Content layer (lists, backgrounds, cards).** no glass; standard materials | settled | GV:119; W1 q2, q3 |
-| 1.4.14 | **Glass on glass.** avoided; one floating layer | settled | GV:120; W3 q7; W13 q10 |
-| 1.4.15 | **Which variant, subvariant and size a live menu, popover, sheet, alert, tab bar, bar button or search field resolves to.** Tab bar of a phone: regular, bare 1, subvariant 0, no tint, size automatic (2.8.1). Alert: regular variant 0, no tint (2.9.9). Bar button: regular, bare variant 0, flexible, a tint only for a prominent one, no size set by the button (2.13.1). The others are not recorded | settled for the variant of the tab bar, the alert and the bar button; the tab bar's size, the bar button's subvariant and size, and the other surfaces open | GV:121; ED §2; PL Values; GB §7; G16 |
+| 1.4.14 | **Glass on glass.** avoided; one floating layer. The system itself has no general ban (2.17.32; CONFLICTS.md, item 30) | settled | GV:120; W3 q7; W13 q10 |
+| 1.4.15 | **Which variant, subvariant and size a live menu, popover, sheet, alert, tab bar, bar button or search field resolves to.** Tab bar of a phone: regular, bare 1, subvariant 0, no tint, size automatic (2.8.1). Alert: regular variant 0, no tint (2.9.9). Bar button: regular, bare variant 0, flexible, a tint only for a prominent one, no size set by the button (2.13.1). Sheet, action sheet and popover on a phone: regular variant 0, no subvariant (2.17.10, 2.17.23). The others are not recorded | settled for the variant of the tab bar, the alert, the bar button, the sheet, the action sheet and the popover; the tab bar's size, the bar button's subvariant and size, the size of the last three and the other surfaces open | GV:121; ED §2; PL Values; GB §7; OP §2, §3; G16 |
 
 Row 1.4.4 is the complete public-to-factory rule: the public choice only ever selects factory 0 or 1. Every other route is chosen by the system component that owns the surface, never by the surface's screen. [GV:123]
 
@@ -117,10 +117,10 @@ Size change is 1.5.4 in [06-size.md](06-size.md).
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 1.5.1 | **Interaction on a thumb.** resting state is not glass; the element "lifts up into" glass while touched | settled | GV:129; W12 q3; W1 q3 |
+| 1.5.1 | **Interaction on a thumb.** resting state is not glass; the element "lifts up into" glass while touched. A tap on a switch shows it too (2.16.8) | settled | GV:129; W12 q3; W1 q3; SW §2 |
 | 1.5.2 | **Backdrop luminance, small elements.** appearance adapts continuously and flips between light and dark | settled | GV:130; W12 q8; W2 q2; W13 q1 |
 | 1.5.3 | **Backdrop luminance, large elements.** adapts but does not flip | settled | GV:131; W12 q9 |
-| 1.5.5 | **Sheet moving from half to full height.** "transitions to a more opaque appearance" | settled | GV:133; W3 q5; values open (G16) |
+| 1.5.5 | **Sheet moving from half to full height.** "transitions to a more opaque appearance": its glass is exchanged for a solid background (2.17.9, 2.17.11; CONFLICTS.md, item 31) | settled | GV:133; W3 q5; OP §2 |
 | 1.5.6 | **System appearance.** dark and light recipes | settled | GV:134; W13 q2; E3 V01 |
 | 1.5.7 | **Accessibility settings.** flag branches of each recipe (2.0.5, 2.1.21, 2.1.22 and the same rows of each family) | settled | GV:135; W12 q20; CM BR01–BR04 |
 | 1.5.8 | **Preferred look setting.** more opacity in the tinted look | settled | GV:136; W15 q1; G11 |
@@ -157,7 +157,7 @@ The order inside those stages: common seed, guarded alternate seed, motion, tran
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | S01 | **Cohort.** historical-26 / 26.6.2 / 23G90 / iPhone18,3 | settled | CM:150; all accepted packages |
-| S02 | **Native analogue.** glass/prominentGlass → regular variant 0, flexible true; prominent adds resolved tint | settled | CM:151; S1B-B01; pass 3 confirms the ordinary callback's request (variant 0, flexible true) under UISolariumEnabled, otherwise the gray or the filled button (2.7.2): RC-C02, RD-V03 |
+| S02 | **Native analogue.** glass/prominentGlass → regular variant 0, flexible true; prominent adds resolved tint | settled | CM:151; S1B-B01; pass 3 confirms the ordinary callback's request (variant 0, flexible true) under UISolariumEnabled, otherwise gray behaviour: RC-C02, RD-V03. By kind: 2.7.2 |
 | S03 | **State priority.** disabled/dimmed → highlighted → held → selected → idle; maps disabled/pressed/deeplyPressed/rollover/idle | settled | CM:152; S1B-B02/B04; held is isHeld, not focus. Pass 3 binds the producer: control bits 0/2/3 kept, bit 1 for control bit 1 or tintAdjustmentMode 2 (dimmed), bit 4 for isHeld; precedence bit1→1, bit0→3, bit4→4, bit2→2, else 0 (RC-C02, RD-V03/V05) |
 | S05 | **Geometry.** Fixed 64 × 64 logical units; centered circle; dp used as point surrogate | approximation (chosen size) | CM:154; C-A2; physical equivalence unproved |
 | S20 | **Endpoint selection.** Bare regular 1/subvariant 0; conditional evaluator only | settled law, input open | CM:169; RC01; factory namespace differs |

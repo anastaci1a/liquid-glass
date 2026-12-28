@@ -22,4 +22,4 @@ The size maps are stated with the value they belong to: blur 2.1.2, refraction 2
 
 ## Open here
 
-Which size a live menu, sheet or bar resolves to (G16; for the tab bar 2.8.1); whether a material unit is a point (G7); what makes a large element more opaque (G4).
+Which size a live menu, sheet, action sheet, popover or bar resolves to (G16; for the tab bar 2.8.1); whether a material unit is a point (G7); what makes a large element more opaque (G4).

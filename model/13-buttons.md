@@ -2,7 +2,7 @@
 
 How a glass button is put together, from bottom to top, and how a bar groups its buttons. A page of its own, because it is neither a step of the material (01 to 07) nor a recipe of another family (11): it says which of those recipes a button takes, how large it is and what stands on it. Under a finger: 2.11.1 to 2.11.22 in [08-press.md](08-press.md). The buttons of an alert are another kind, 2.9.1 to 2.9.10 in [11-families.md](11-families.md).
 
-The app was not compared with this page yet, so there is no "On main" table. All sizes are points. Text styles are those of [14-text.md](14-text.md); "short" is its 2.14.2. With the glass switch of the system off there is no glass button: 2.7.2.
+The app was not compared with this page yet, so there is no "On main" table. All sizes are points. Text styles are those of [14-text.md](14-text.md); "short" is its 2.14.2. With the glass switch of the system off there is no glass button: 2.7.2; how the gray and the filled button look was not read (G71).
 
 ## A button, from bottom to top
 
@@ -47,9 +47,9 @@ At the accessibility text sizes AX1 to AX5 the insets left and right grow by 2, 
 | Prominent, UIKit | Black if the tint's luminance is above 195/255, with Increase Contrast above 120/255; else white | The same rule |
 | Prominent, SwiftUI | White | White |
 | Prominent, pressed | No change | No change |
-| Switched off, every kind | Tertiary label | Tertiary label |
+| Switched off, every kind | Tertiary label (G70) | Tertiary label (G70) |
 
-(settled; how the luminance is weighed open, G45; GB §3. The label colours are 2.14.8.) No glass kind has a colour for a destructive action; the role decides only the weight. (settled for UIKit, SwiftUI open: G50; GB §3)
+(settled; how the luminance is weighed open, G45; the switched-off words with Increase Contrast open, G70; GB §3. The label colours are 2.14.8.) No glass kind has a colour for a destructive action; the role decides only the weight. (settled for UIKit, SwiftUI open: G50; GB §3)
 
 ## Bars and their groups
 
@@ -77,6 +77,7 @@ In a bar a button has no glass of its own. The bar lays one piece under a whole 
 | Box, least size | 36 | 38 |
 | Padding in the box: an icon alone in its glass | 2 | 1 |
 | Words alone in their glass | 12 | 11 |
+| An icon and words, alone in their glass | open (G73) | open (G73) |
 | A view of the app alone in its glass | 6 | 5 |
 | Each button in a group | 7 | 8 |
 | Between two boxes in one glass | 16 (4 + 8 + 4) | 14 (5 + 4 + 5) |
@@ -94,4 +95,4 @@ In a bar a button has no glass of its own. The bar lays one piece under a whole 
 
 ## Open here
 
-G43 to G51 in [12-open.md](12-open.md), each with what is built until then; whether the toolbar's group answers a finger (G36).
+G43 to G51, G70, G71 and G73 in [12-open.md](12-open.md), each with what is built until then; which row holds where UIKit and SwiftUI differ (G72); whether the toolbar's group answers a finger (G36).

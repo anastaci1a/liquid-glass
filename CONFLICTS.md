@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28
 
-ED, PL, TL, IG, GB and TY as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW and OP as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -48,8 +48,16 @@ ED, PL, TL, IG, GB and TY as in model/README.md. Both sides stand; neither is sm
 | 21 | The pill of a bottom toolbar on a phone | The model until now (G36, a point IG left open): the pill of the navigation bar, 44 high | GB §2: a pill of its own, 48 high, with its own paddings | GB (2.13.2). The other was an assumption, not a reading. Whether it answers a finger stays open (G36) |
 | 22 | A glass button with the system's glass switch off | GV:108, 372 and CM S02: gray, both kinds | GB §1: the plain kind gray, the prominent kind the filled button | GB (2.7.2): it is later and read each kind. That no glass is drawn is common to both |
 | 23 | What a press changes in a button | IG §7, as S41 had it: the body, the lights and nothing else | GB §3: the words of the plain and clear kinds change colour a little too | Both: IG speaks of the glass, whose values stay (2.11.20); the words are in 13-buttons |
-| 24 | Eight line heights of text styles (page / system) | Apple's public typography page: Title 1 xL 37, xxL 39, AX4 62; Headline AX4 56; Subheadline xxxL 28, AX2 37; Caption 1 AX1 28; Caption 2 AX2 30 | TY §1, the system's own table: 36, 38, 61; 51; 26, 36; 27; 29 | TY (14-text): it is what the system holds. Headline 51 looks like a slip, since Body has 56 at the same size. All sizes, weights and line heights at Large agree |
+| 24 | Eight line heights of text styles (page / system) | Apple's public typography page: Title 1 xL 37, xxL 39, AX4 62; Headline AX4 56; Subheadline xxxL 28, AX2 37; Caption 1 AX1 28; Caption 2 AX2 30 | TY §1, the system's own table: 36, 38, 61; 51; 26, 36; 27; 29 | TY (14-text): it is what the system holds. Headline 51 looks like a slip, since Body has 56 at the same size. All sizes, weights and line heights at Large agree; Caption 2 at xxL, AX1, AX3 and AX5 was not compared |
 | 25 | Line height of a button's words | GB §2: about 18 and 20.3, the usual ones, not read | TY §1, §4: the short styles, 18 and 20 | TY's line heights. They give 28, 34 and 50; the mark of these heights stays as GB has it |
+| 26 | A light under the finger on the thumbs and on the lens of the tab bar | CM:512, 513: slider, switch and selectors carry the touch glow in their lens bounds, a choice. Apple's talk (WWDC25, session 219): glass responds "by instantly flexing and energizing with light" | SW §5: the two lights are shown only in the flex mode that starts from touch, which the lens never asks for | SW (2.16.4). The talk speaks of glass in general; the light of the platter round the tab lens stays (2.11.7) |
+| 27 | Whether anything writes the elevation of a surface | ED §1, G18: the default leaves F[2] clear; a later writer was not found | OP §5: a sheet that dims writes 0 on everything below it | Both: the default holds, except below such a sheet (2.17.33) |
+| 28 | What elevation 0 does to regular glass | OP §5: it loses its bright edge "and its helpers run" | GV:153 (2.0.3a): after the primary regular recipe no helper runs, whatever the flags. GV:213 (2.1.26): with F[2] set another seed is taken, with another blur and fill and no shadow. For clear glass 2.2.16d agrees with OP | The edge is lost, on which all agree (2.1.12). The rest is open (G67) |
+| 29 | Damping of an action sheet or popover as it shrinks | CM:348, GV:351 (2.6.10): shrinking content .9 | OP §3: .8/.3 both ways | OP for these two (2.17.25): it read their own path. 2.6.10 stays as recorded |
+| 30 | Glass on glass | Apple's pages (1.4.14): avoided, one floating layer | OP §4: no general ban; the buttons in a sheet's bar have glass of their own, whatever they stand on | Both: the first is advice for apps, the second what the system does (2.17.32) |
+| 31 | How a sheet becomes opaque | Apple's talk (WWDC25, session 356): dragged up it becomes "more opaque and gently growing in size"; 1.5.5 | OP §2: the growing is the scale of 2.17.12; the opacity is an exchange at L = .5, not a value that slides with the finger | OP (2.17.11). How the exchange looks is open (G60) |
+| 32 | The track of a slider past its end | SW §4, the values as written: length W + .73 e, shift .77 e | SW Open, what it would build: outer end at e, far end moved by .27 e. The length is the same, the middle moves by .635 e | The values stand in 2.16.12; the second is built until it is known where they act from (G58) |
+| 33 | An action sheet | The model until now (G38, a point IG left open): as the alert | OP §3: with a source a popover, only without one an alert | OP (2.17.21). The other was an assumption, not a reading |
 
 ## E. Looks like a conflict and is not
 
@@ -68,6 +76,10 @@ ED, PL, TL, IG, GB and TY as in model/README.md. Both sides stand; neither is sm
 | A switched-off accent pill turns gray (2.9.5); a switched-off prominent glass button keeps a faint gray made from its tint (2.12.10) | Two controls: the first is a fill on the alert's glass, the second is glass |
 | The touched icon in a pill dims by .2 or .4 (2.11.19); the words of a pressed button by the table in 13-buttons | Two controls: an icon inside a shared pill, and a button with its own glass |
 | A bottom toolbar item of 44 in the checks of the popup (10) against 48 (2.13.2) | The 44 is an input of the twin, from another build; no number is carried between them |
+| A scale of 1.2 as an alert comes (2.17.2) against the 1.2 of materialize (2.6.4) | Two paths: the first is the whole alert, without a cap; the second is glass alone, capped at 16 points |
+| .8/.3 for a popover (2.17.25) against the menu's springs in 10 | Two morphs; the menu's has two bodies |
+| .625/.27 for the lift of a thumb (2.16.3) against 1/.25 for the tab bar's mark (2.10.2) | One lens in two sizes |
+| A slider that follows the finger at once against (W − 37)/W of its travel (2.16.10) | The value follows the finger over W; the thumb has only W − 37 to go |
 | 428 checks of the twin with 4 notes | All four notes are about the fixture, which no stock app shows |
 
 App code cited by FS and GV was read at 9dee2270. The "On main" tables were made anew at c28744cf; differences there are changes in the app, not conflicts.

@@ -120,7 +120,7 @@ Two labels. The large one moves with the page and is cut off under the bar; the 
 | 2.14.9 | **Room of the large title**, one line: 52 high at Large, its baseline 36 from the top and 16 from the bottom | settled | TY §4 |
 | 2.14.10 | **Switch.** progress = (visible height − 14)/(full height − 14). Below 0.05 the small title is on and the large one off, else the reverse. At Large that is with 15.9 of the 52 left, after 36.1 of scrolling: the letters are just gone | settled | TY §4 |
 | 2.14.11 | **How it changes.** Both opacities together, 0.2 s, ease in and out, started once at the switch; it does not follow the finger and has no spring. Without a finger scrolling it is set at once. No change while a search is active or a page is coming or going | settled | TY §4 |
-| 2.14.12 | **Pulled past the top** the large title grows by 1 + (height − resting height)/(0.66 · screen height), at most 1.1 | settled | TY §4 |
+| 2.14.12 | **Pulled past the top** the large title is scaled by 1 + (height − resting height)/(0.66 · screen height), at most 1.1 | settled | TY §4 |
 
 ## Distances on a page
 
@@ -152,8 +152,8 @@ Sizes, line heights, weights, colours and distances are taken over as they are. 
 | 34 | −0.30 | | | +0.07 | |
 | 36 | | | | +0.03 | +0.11 |
 
-(approximation; TY, "For a skin with Inter". The aim is a line as long as in Apple's font, from the mean letter width of one English sample, without kerning. Another text size needs its own measurement. Inter's capitals stay higher, 0.728 of the size against 0.705; spacing does not mend that)
+(approximation; TY, "For a skin with Inter". The aim is a line as long as in Apple's font, from the mean letter width of one English sample, without kerning. Another text size needs its own measurement. Inter's capitals stay higher, 0.728 of the size against 0.705; spacing does not mend that) The empty cells, the other text sizes and the weight numbers: G74.
 
 ## Open here
 
-G52 to G54 in [12-open.md](12-open.md). Nothing here was compared with a picture or a running device.
+G52 to G54 and G74 in [12-open.md](12-open.md). Nothing here was compared with a picture or a running device.

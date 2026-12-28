@@ -1,6 +1,6 @@
 # Press response
 
-What happens while a finger is on the glass: the body swells, follows the finger a little and is lit. The rows 2.11.1 to 2.11.22 are the button, whole; the sections after them hold the numbers they point to and what the app chose. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10.
+What happens while a finger is on the glass: the body swells, follows the finger a little and is lit. The rows 2.11.1 to 2.11.22 are the button, whole; the sections after them hold the numbers they point to and what the app chose. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10, and so have the thumbs of a switch and a slider, 2.16.1 to 2.16.15.
 
 ## On main at c28744cf
 
@@ -73,14 +73,16 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | Background of a segmented control | Yes | settled |
 | Button of a search bar | Yes | settled |
 | Search field | No | settled |
+| Thumb of a switch or a slider, mark of the tab bar while lifted | Their own kind: the lens (2.16.1, 2.10.1), without the two lights (2.16.4) | settled |
 | Menu | Its own kind: no lift, local light .5, no broad light, a pulse on the menu springs below | settled |
 | Rows of a menu | They highlight; no glass of their own was found | settled law, input open |
-| Popover, sheet | Yes | settled law, input open (G37) |
+| Popover | Yes; glass of the app's own as the app gave it | settled (G37) |
+| Sheet | Yes, while it is glass (2.17.9) | settled (G37) |
 | Alert | Yes, unless it is shown as a popover or its style rules glass out | settled |
-| Action sheet | As the alert | open (G38) |
+| Action sheet | With a source as the popover, without one as the alert (2.17.21) | settled |
 | Banners | No | open (G38) |
 
-(IG §6)
+(IG §6; the thumbs and the mark: SW §5; popover, sheet and action sheet: IG §6 with OP §2, §3)
 
 ## Spring law (P1)
 
@@ -124,7 +126,7 @@ S04 and S14 to S16 are choices of the comparison, not laws: enabled centred pres
 | Explicit small loupe | .56/.444 s/.032 s | .56/.444 s/.032 s | E2 P04; dynamic low endpoint does not inherit this impulse | CM:292 |
 | Menu pulse body | .5/.6 s/.016 s | .5/.15 s/.016 s | E2 P04/F07/P08; pulse target and live ownership separate | CM:293 |
 
-The lift of the lens alone. A button has neither this spring nor a hang time (2.11.3; CONFLICTS.md, item 16).
+The lift of the lens alone: the thumbs of a switch and a slider use the base row (2.16.3), the tab bar's mark the large one (2.10.2). A button has neither this spring nor a hang time (2.11.3; CONFLICTS.md, item 16).
 
 | Parameter | Value | Boundary | Line |
 | --- | --- | --- | --- |
@@ -133,7 +135,7 @@ The lift of the lens alone. A button has neither this spring nor a hang time (2.
 | Targets | Lift 1; release 0 | E2 L01 | CM:303 |
 | Hang | max positive remainder of .22 s×drag−Date elapsed | E2 L01; equal-state return precedes timer invalidation | CM:304 |
 | Opacity | Presentation sat(4p); model p; punchout conditional | S1B-L01; not refraction or ordinary-button binding | CM:305 |
-| Re-press/start/optical map | open | E2/E1 lifecycle gaps and SB04 if ever selected | CM:306 |
+| Re-press/optical map | open; the start of a thumb is 2.16.1 | E2/E1 lifecycle gaps and SB04 if ever selected | CM:306 |
 
 The menu pulse root: normalization 8000, points 50 and 32, drift ratio .7, contact distance 6000, lift 0. (settled law, input open; CM:295)
 
@@ -164,6 +166,28 @@ The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as
 | Bending of the lens's own content | 0 → −17.5, which is the −0.25 m of 2.3.12 at m = 70; 0 with Reduce Transparency |
 | Inner shadow | radius 0 → 3, opacity 0 → .12, offset y 0 → 7 |
 
+## The thumb of a switch and a slider under a finger
+
+At rest: 2.15.1 to 2.15.10 in [11-families.md](11-families.md). Both thumbs are the lens of the tab bar's mark in its small form. W is the length of the slider's track, p the shown progress of the lift.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.16.1 | **Start.** Switch: after .01 s of holding, without any movement. Slider: at touch down, only on the thumb, whose touch area is at least 48 × 48; a touch elsewhere on the track does nothing | settled | SW §2, §4 |
+| 2.16.2 | **Growth** by 1.55 on both axes. Switch: 38 × 25 → 58.9 × 38.75, on 1/.2 up and 1/.25 down, about the inner edge of a frame of 43 × 30 round the thumb. So it grows outwards, 19.8 past the end of the track and 4.4 above and below it. Slider: 37 × 24 → 57.35 × 37.2 about the centre, on the spring of the lift; the track stays 6 high | settled; 19.8 and 4.4 computed | SW §2, §4 |
+| 2.16.3 | **White pill to clear glass.** Lift, landing, the shortest time of .22 s and the opacity min(1, 4p) are those of the lens ("The lift of the lens alone", base row). Under it the switch's pill fades out in .2 s, ease in and out; the slider's white backing fades out with the lift. Landing is the way back | settled | SW §2, §4, §5 |
+| 2.16.4 | **No touch light.** Neither the broad nor the local light of 2.11.7 is drawn on a thumb, nor on the lens of the tab bar | settled; CONFLICTS.md, item 26 | SW §5 |
+| 2.16.5 | **Stretch.** 2.10.6 at the small end of 2.10.7: .9 to 1.1, divisor 2000, .56/.444. Only from the thumb's own acceleration, and only the glass thumb | settled | SW §2, §4 |
+| 2.16.6 | **Switch, moving.** The thumb does not follow the finger. When the finger has moved more than 25 towards the other side it flips there by itself, and the count starts again, so it can flip back in the same touch. Place and track colour go together, on 1/.3 while held and 1/.47 otherwise | settled; the colour space of the blend: settled law, input open (G56) | SW §2 |
+| 2.16.7 | **Switch, letting go** without a drag flips it. A finger counts as on the switch up to 70 round it; leaving that area ends the press. Cancel reads the same as letting go | settled; cancel: settled law, input open (G55) | SW §2 |
+| 2.16.8 | **Switch, tap** shorter than .2 s: one timeline of .47 s, ease out. The thumb crosses as glass and grows about its centre: a spring towards 1.55, cut off after .27 of its .67, then straight back to 1, about 1.47 at most. It is glass until the timeline reaches .75 | settled; 1.47 computed | SW §2 |
+| 2.16.9 | **Switch, haptic.** A light impact at full strength at each flip by hand, none at touch down | settled | SW §2 |
+| 2.16.10 | **Slider, following.** The value changes by finger travel/W, at once and without a spring. So the thumb's centre moves (W − 37)/W of the travel. It keeps the place where it was taken and never jumps to the finger; the fill still ends under its centre (2.15.6) | settled | SW §4 |
+| 2.16.11 | **Slider, steps.** t is the tick, x the raw value: shown = t + p ((x − t)/p)^5. Here p is the reach: half way to the neighbour if only ticks are allowed, and then the nearest tick counts; else .05 of the range. The value given to the app is the tick | settled | SW §4 |
+| 2.16.12 | **Slider, past an end.** s = 12/W, c the end, x the raw value: shown = c + s (1 − 1/(1 + .55 (x − c)/s)). With e the shown overshoot in points, 0 to 12: length of the track W + .73 e, its shift outwards .77 e, its height less by up to 2, by e/12. The thumb stays at the end of the lengthened track | settled; where length and shift act from: settled law, input open (G58) | SW §4 |
+| 2.16.13 | **Slider, letting go or cancel.** target = value + speed · .099, the addition dropped if it is below 10 points; then to the tick if there is one; then inside the ends; on 1/.4. Set by code with animation: .8/.4. The app's last "touch up" comes when the thumb has arrived | settled | SW §4 |
+| 2.16.14 | **Slider, haptics.** At an end, and at each new tick between the ends, at most every .04 s; none at touch down. Strengths: start .3, end .6, tick .4 | settled; the kinds open (G59) | SW §4 |
+| 2.16.15 | **Reduce Motion.** The slider's thumb neither lifts nor grows | settled; the switch open (G57) | SW §4 |
+
 ## Touch glow
 
 The laws are 2.11.7 to 2.11.16. Here is what the older sources add.
@@ -185,7 +209,7 @@ The laws are 2.11.7 to 2.11.16. Here is what the older sources add.
 | --- | --- | --- | --- |
 | FP-Start | For the lens only: a fresh press starts at zero with a first interval of 0 | approximation | CM:469 |
 | FP-HangClock | For the lens only: motion-scaled monotonic time, drag = 1/speed | approximation | CM:469 |
-| FP-OpticalMap | For the lens only: liftScale = exp(.12 · lift); optical depth, strain and gain unchanged | approximation | CM:469 |
+| FP-OpticalMap | For the lens only, where its size is not read: liftScale = exp(.12 · lift); optical depth, strain and gain unchanged. The mark of the tab bar and the thumbs have read sizes (2.10.2, 2.16.2) and do not use it | approximation | CM:469 |
 | FP-Repress | Keep the body's position and speed (G40), apply only the impulse of the changed target; for the lens also cancel the pending wait | approximation | CM:469 |
 | FP-BodyAdoption | When bodies merge, raw spring states are weighted, with the age of the governing body | approximation | CM:469 |
 | FP-BackdropRegistration | The backdrop keeps its sampling registration under the drawn transform | approximation | CM:469 |
@@ -208,8 +232,8 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 | GG-BodyAdoption | Same-source adoption deep-copies every channel/epoch. Mixed-source adoption weights alpha/alpha velocity/target and keeps distinct local centres; older records retire. Axis changes affect body strain only. | Native split/rejoin lifetime and weighting joins unbound. | CM:509 |
 | GG-FluidTransport | Glow inherits exactly one shared body affine transform, independently expands mask q and inverse-places the centre. Fluid owns A and drift d; no new oscillator. | Frozen shared fluid helper integrated; native affine inheritance/optical map unbound. | CM:510 |
 | GG-NoExtraWave | Extra non-affine wave amplitude0 dp; use the shared body transform only. | No recovered producer for an additional wave. | CM:511 |
-| GG-ControlGeometryTransport | Slider/switch retain their existing expanded lens bounds and inverse body-centre placement; source radius uses those bounded host dimensions. Shared q/mask/matrix owner remains the same. | The constrained geometry path does not inherit a full A/d optical transform; anisotropic mask and raw-coordinate residuals are unknown. No extra screen law. | CM:512 |
-| GG-ExternalPoint | Selectors, slider and switch forward raw point/travel/Begin identity. Row-owned callbackless decorative switch thumbs have no child physical input; parent Surface lighting remains shared. | Row-origin switch changes lack finger-exact location; native coordinate residual unknown. | CM:513 |
+| GG-ControlGeometryTransport | Not in force: the thumb of a slider or a switch has no touch light (2.16.4; CONFLICTS.md, item 26). It was: they retain their existing expanded lens bounds and inverse body-centre placement for the light. | None: nothing of it is drawn. | CM:512 |
+| GG-ExternalPoint | Selectors forward raw point/travel/Begin identity, for the light of their platter. Not in force for a slider, a switch and the lens of a selector, which have no touch light (2.16.4). | Native coordinate residual unknown. | CM:513 |
 | GG-OverflowCoordinates | Retain existing SlidingTabs overflow contact mapping in its one selector owner; verification is deferred by the final review contract. | Frame versus viewport coordinate transport at nonzero contentOffset is unverified. Review finding3 is conditional, not a demonstrated shipped defect. | CM:514 |
 
 - GG-ActiveSettlement: the .0003 and .003 finish thresholds of active glows stay. (approximation, CM:519)
@@ -217,4 +241,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-For a button: G34, G35, G39 to G42. For other surfaces: G36 to G38. For the mark of the chosen tab: G28, G29, G33. Hold-to-open continuity.
+For a button: G34, G35, G39 to G42. For other surfaces: G36, G38. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G55 to G59. Hold-to-open continuity.
