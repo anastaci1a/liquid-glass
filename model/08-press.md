@@ -1,6 +1,6 @@
 # Press response
 
-What happens while a finger is on the glass: the body swells, follows the finger a little and is lit from within.
+What happens while a finger is on the glass: the body swells, follows the finger a little and is lit from within. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10.
 
 ## On main at c28744cf
 
@@ -62,13 +62,40 @@ S04 and S14 to S16 are choices of the comparison, not laws: enabled centred pres
 | Parameter | Value | Boundary | Line |
 | --- | --- | --- | --- |
 | Base lift ζ/r/J; release ζ/r/J | .625/.27 s/.032 s; .7/.5 s/.016 s | E2 P05; both traced calls nontracking | CM:301 |
-| Large lift/release | 1/.25 s/0 | E2 P05 | CM:302 |
+| Large lift/release | 1/.25 s/0 | E2 P05; the tab bar's mark uses it (2.10.2) | CM:302 |
 | Targets | Lift 1; release 0 | E2 L01 | CM:303 |
 | Hang | max positive remainder of .22 s×drag−Date elapsed | E2 L01; equal-state return precedes timer invalidation | CM:304 |
 | Opacity | Presentation sat(4p); model p; punchout conditional | S1B-L01; not refraction or ordinary-button binding | CM:305 |
 | Re-press/start/optical map | open | E2/E1 lifecycle gaps and SB04 if ever selected | CM:306 |
 
 The menu pulse root: normalization 8000, points 50 and 32, drift ratio .7, contact distance 6000, lift 0. (settled law, input open; CM:295)
+
+## The mark of the chosen tab under a finger
+
+The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as the mark again. Springs are ζ/r in seconds. W is the platter's width, w the width and x the left edge of a tab's frame (2.8.8), p the shown progress of the lift.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.10.1 | **Start.** At touch down, with no time or distance threshold, on any enabled tab; only the finger's x counts, and where two tabs overlap the chosen one wins. On another tab, or a plain tap, the mark lifts and travels there at once. With Reduce Motion it moves and never lifts. Not while the bar is being customized. On the minimized bar only a touch on the collapsed platter begins | settled; the minimized bar: settled law, input open (G33) | TL §1 |
+| 2.10.2 | **Lift and release.** All on one spring 1/.25, impulse 0, all starting together: the table below | settled | TL §2 |
+| 2.10.3 | **Landing.** When no tab is highlighted, the shown centre is less than 8 from its target and .22 s have passed since the lift began | settled | TL §2 |
+| 2.10.4 | **Following.** a = (finger x − tab x)/w at touch down, .5 once the finger has crossed to another tab. Mark x = clamp(finger x, a w, W − (1 − a) w) − a w, with w of the tab under the finger; y stays the tab's | settled | TL §3 |
+| 2.10.5 | **Springs of the following.** Finger moving: centre .85/.2, size .85/.3. Touch down, release or set by code: centre .85/.4, size .85/.6. Cancel: centre .85/.4. Reduce Motion: both .9/.2 | settled; the size while lift and following both write it open (G29) | TL §3, Open |
+| 2.10.6 | **Stretch**, from the acceleration of the shown centre, not from its speed; the touch alone gives none. e(new, old) = .3 new + .7 old is applied to position, then velocity, then acceleration; the state resets after a gap above .05 s. q = acceleration x/2500, signed, + to the right. scaleX = soft(1 + .15 q), scaleY = soft(1 − .25 q), shift x = .2 · width · (1 − scaleX). soft(s) = s from lo = .75 to hi = 1.15; above, hi + m tanh(.55 (s − hi)/m); below, lo + m tanh(.55 (s − lo)/m); m = (hi − lo)/3, so .617 and 1.283 are never passed. The result is sprung 1/.5 at rest, .9/.5 while tracking. Values for the lifted height 70 | settled; read, not confirmed on a device: left and right differ (G28) | TL §3 |
+| 2.10.7 | **Stretch at another height.** t = clamp((min(width, height) − 37)/33, 0, 1) blends lo .9 → .75, hi 1.1 → 1.15, 2000 → 2500, rest spring .56/.444 → 1/.5, tracking .56/.444 → .9/.5. It runs only where the flexible-glass check allows it, which includes phones | settled; where it runs: settled law, input open (G33) | TL §3 |
+| 2.10.8 | **Between tabs and at the ends.** No snapping while held. Hard stop at 0 and W, 4 beyond an end tab's own place, no rubber band; only the spring overshoots | settled | TL §4 |
+| 2.10.9 | **Two sets of words and icons.** The bar's set ignores selection and is cut out under the mark, also at rest; the mark shows a second set, always in the selected colours. No colour fades in time: the edge of the mark passes over the glyph | settled | TL §4 |
+| 2.10.10 | **Choosing.** On lift only: the highlighted tab. On the tab already chosen it is a second tap if x never moved 4 or more, else nothing. Off the bar x still picks; if it hits none, the last tab stays. Within 8 of the window's edge or outside, without having moved 8 sideways or 8 up, or on cancel: nothing is chosen. The bar's own code sends no haptics | settled; haptics from elsewhere open (G33) | TL §5 |
+
+| Property (2.10.2) | At rest → lifted |
+| --- | --- |
+| Size | +8 on every side; 94 × 54 becomes 110 × 70 |
+| Mark of 2.8.7, opacity | 1 → 0 |
+| Glass and second set, opacity | min(1, 4p): full .038 s after the lift begins; on release it starts to fade after .107 s (computed) |
+| Scale of the words and icons | 1 → 1.16 |
+| Bending of what lies below | 0 → 9, blur 0; its relation to 2.3.3 was not read (G33) |
+| Bending of the lens's own content | 0 → −17.5, which is the −0.25 m of 2.3.12 at m = 70; 0 with Reduce Transparency |
+| Inner shadow | radius 0 → 3, opacity 0 → .12, offset y 0 → 7 |
 
 ## Touch glow
 
@@ -132,4 +159,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-The live glow mask, start values and draw order (S55 to S60); the arbitrary-control joins of the lift; hold-to-open continuity.
+The live glow mask, start values and draw order (S55 to S60); the arbitrary-control joins of the lift; hold-to-open continuity. For the mark of the chosen tab: G28, G29, G33.

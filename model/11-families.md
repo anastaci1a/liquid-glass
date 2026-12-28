@@ -1,13 +1,13 @@
 # Controls and other families
 
-Everything that is glass but not the ordinary regular or clear surface: the moving lens of a control, the slider thumb, the loupe, and the recipes derived from regular or clear. None of these is needed for the first pieces.
+Everything that is glass but not the ordinary regular or clear surface: the moving lens of a control, the slider thumb, the loupe, and the recipes derived from regular or clear. Also two pieces of the system built on regular glass, with what lies on it: the tab bar and the buttons of an alert. None of these is needed for the first pieces.
 
 ## On main at c28744cf
 
 | Law | On main | What is missing |
 | --- | --- | --- |
 | Slider and switch thumb is glass only while held (1.4.8) | Partly: `ui/GlassControlScene.kt:18-19, 95`, blur 0 and depth 1.35 × thickness | The tuple below |
-| Selection lens (1.4.9) | A lens of its own, `ui/SelectionLens.kt:27, 31` | The tuple below |
+| Selection lens (1.4.9) | A lens of its own, `ui/SelectionLens.kt:27, 31` | The tuple below, the mark at rest (2.8.7) and its motion (2.10.1 to 2.10.10) |
 | Dock, chiclet, Control Center, monogram, text, scrim, tab | No | Not planned |
 | Scrolling | Main's own scrolling | Reference only |
 
@@ -18,7 +18,7 @@ Settled, except that the flag branch of 2.3.2 is "settled law, input open".
 | # | Parameter | control (14) | slider (15) | loupe (13) | Source |
 | --- | --- | --- | --- | --- | --- |
 | 2.3.1 | Blur (tuple) | 0 | 2 | 0 | GV:270; E3 R40, Q08, Q09, R41 |
-| 2.3.2 | Blur on the layer route | 0 when F[1] is set and F[2] clear, the fixture's flags; with F[1] clear 5 + 5·clamp((M − 48)/72, 0, 1), or 200 with Reduce Transparency; doubled when F[2] is set and the subvariant is outside 1 to 3. F[1] is true only as an environment default and the value of F[2] is not recorded (G18). | same helper | same helper | GV:271; E3 X10, N05–N10; BR39; A N01, N04 |
+| 2.3.2 | Blur on the layer route | 0 when F[1] is set and F[2] clear, the fixture's flags; with F[1] clear 5 + 5·clamp((M − 48)/72, 0, 1), or 200 with Reduce Transparency; doubled when F[2] is set and the subvariant is outside 1 to 3. F[1] is true only as an environment default. In an active window with the default elevation F[2] is clear; that a live control lens has that elevation was not read (G18). | same helper | same helper | GV:271; E3 X10, N05–N10; BR39; A N01, N04 |
 | 2.3.3 | Inner refraction (nH, nA) | (0.1, −0.25): at m = 48 (4.8, −12) | (0.1 × 1.8, −0.25 + −0.25) = (0.18, −0.5): at m = 48 (8.64, −24) | (0.095, −0.3): at m = 48 (4.56, −14.4) | GV:272; E3 R40, Q08, Q09, R41; T2 |
 | 2.3.4 | Inner refraction under Reduce Motion or Reduce Transparency | both 0 | both 0 | both 0 | GV:273; E3 X11 |
 | 2.3.5 | Outer refraction | 0, opacity 0 | 0 | 0 | GV:274; E3 X11 |
@@ -38,9 +38,9 @@ Settled, except that the flag branch of 2.3.2 is "settled law, input open".
 | --- | --- | --- | --- |
 | 2.3.15 | The control, slider and loupe routes call shared processing with the caller's pass flags unchanged, so both the adaptation guard and the environment guards of 2.0.3 and 2.0.3a apply to them. | settled | GV:289; E3 CT02; MATERIALS.md:26; CONTROL-CHAINS C13–C15 |
 | 2.3.16 | The layer route supplies pass flags 0x06 or 0x0e. Adaptation is applied only with 0x0e (bit 3 set), a luminance supplied and F[24] clear. Bit 3 is set when the resolved distance is at most 64 and F[16] is set (2.0.3d, conditional; a bound on the resolved distance that holds for dynamic and automatic sizes alike). | settled | GV:290; E3 X01, N04; MATERIALS.md:31; A N19 |
-| 2.3.17 | Record used: pass bit 1 is set on this route, so the common record (2.1.17 to 2.1.19) applies when (F & 6) == 2, the fixture's flag pair; otherwise the third record (2.1.17a). Which of the two a live control lens takes is not recorded (G18). Then the accessibility override (2.1.21). | settled law, input open | GV:291; E3 AD03, AD04, AD06; BR54 |
+| 2.3.17 | Record used: pass bit 1 is set on this route, so the common record (2.1.17 to 2.1.19) applies when (F & 6) == 2, the fixture's flag pair; otherwise the third record (2.1.17a). Which of the two a live control lens takes follows from the flag pair (2.3.2, G18). Then the accessibility override (2.1.21). | settled law, input open | GV:291; E3 AD03, AD04, AD06; BR54 |
 | 2.3.18 | Effect on the tuple when applied: face black and white move from (0, 1) to the clamps of 2.1.17; the face fill (white, alpha 0, present) takes the face map of 2.1.18; the shadow fill (black, alpha 1, present) takes the shadow map of 2.1.19, in both appearances because the control shadow fill is present in both. | settled | GV:292; E3 AD01, CT01, S01; T5 |
-| 2.3.19 | Environment helpers: none with the fixture's flags (F[1] set, F[2] clear). With F[1] clear the first helper (2.0.3b) runs and gives the blur of 2.3.2 and zero shadow opacity; with F[2] set the second (2.0.3c) runs. Which holds on a live control lens is not recorded (G18). | settled law, input open | GV:293; E3 N05, X10; 2.0.3a; BR39 |
+| 2.3.19 | Environment helpers: none with the fixture's flags (F[1] set, F[2] clear). With F[1] clear the first helper (2.0.3b) runs and gives the blur of 2.3.2 and zero shadow opacity; with F[2] set the second (2.0.3c) runs. Which holds on a live control lens follows from the flag pair (2.3.2, G18). | settled law, input open | GV:293; E3 N05, X10; 2.0.3a; BR39 |
 | 2.3.20 | Whether a live control lens is given pass 0x0e and a luminance is not recorded: the producer of bit 3 is recorded conditionally (2.0.3d), its live inputs are not, and no live adaptive loop is claimed by the contract. | open | GV:294; G3; E3 CONTROL-CONTRACT.md:540; BR55 |
 
 Role, from the published side: this is the "transient interactive element" of sliders and toggles (P, W1 q3). [GV:296]
@@ -70,7 +70,7 @@ Settled. Each starts from regular or clear; only the overrides are listed.
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.1.26 | **Alternate regular seeds: chosen with pass bit 1 set when (F & 6) != 2 (contract V4, V5, V6; the fixture V0 has pass bit 1 set and (F & 6) == 2 and takes the common seed; which a live surface takes is G18); one builder for exact bare base 19, one for every other payload.** both start from the common seed and keep the inner coefficients and clamps; outer height, amount and opacity 0; shadow and bleed opacity endpoints 0; five blur distances 0 and weights 1; blur map(M; 48…160 → 6…12) for bare base 19, 2…4 otherwise; reduced frost 1, or 0 with the same preference as 2.1.2; no frost 1. Face, bare base 19 with F[24] clear: dark YCC black/white (0.15, 0.3) with a transparent black fill; light (0.8, 0.96) with a gray 0.96 fill of alpha 0.04; with F[24] set the common face is kept. Face, other payloads: dark keeps the common black/white with a black fill of alpha 0.35 when F[24] is clear, and takes black 0.4 when F[24] is set; light white 0.95 (0.75 when F[24] is set) and, with F[24] clear, a white fill of alpha 0.35. | settled | GV:213; E3 Q04, Q05, V04; T3 |
+| 2.1.26 | **Alternate regular seeds: chosen with pass bit 1 set when (F & 6) != 2 (contract V4, V5, V6; the fixture V0 has pass bit 1 set and (F & 6) == 2 and takes the common seed, and so does an ordinary surface in an active window, G18); one builder for exact bare base 19, one for every other payload.** both start from the common seed and keep the inner coefficients and clamps; outer height, amount and opacity 0; shadow and bleed opacity endpoints 0; five blur distances 0 and weights 1; blur map(M; 48…160 → 6…12) for bare base 19, 2…4 otherwise; reduced frost 1, or 0 with the same preference as 2.1.2; no frost 1. Face, bare base 19 with F[24] clear: dark YCC black/white (0.15, 0.3) with a transparent black fill; light (0.8, 0.96) with a gray 0.96 fill of alpha 0.04; with F[24] set the common face is kept. Face, other payloads: dark keeps the common black/white with a black fill of alpha 0.35 when F[24] is clear, and takes black 0.4 when F[24] is set; light white 0.95 (0.75 when F[24] is set) and, with F[24] clear, a white fill of alpha 0.35. | settled | GV:213; E3 Q04, Q05, V04; T3 |
 | 2.1.26a | **Alternate regular leaf: resolved bare base 2, chosen after the subvariant 4 delegate and before the primary route.** calls the common regular recipe with pass bit 1 cleared, so the common seed of 2.1.1 to 2.1.11 applies; shadow vibrancy map outputs become (1, 1); Reduce Motion as 2.0.4; Reduce Transparency helper (0, 1) (2.0.5a); Increase Contrast as 2.1.22; Button Shapes: spread π, light amount 0.2, q = F[1] clear only, the same black/white pairs, opaque black dodge, and if contrast did not run HDR white 1 with opacities dark 0.4 / light 0.2 and no per-base table; shared processing with pass mask 0x1380 added; no late tail (2.1.12) | settled | GV:214; E3 J01–J03; MATERIALS.md:23, :76 |
 | 2.1.27 | **Bare base 19 adaptation.** black/white limits and offsets dark (0.07, −0.1, 0.8, 0.3), light (0.3, −0.2, 0.97, 0.55); face fill map dark (l; 0…1 → 0…0), light (l; 0.3…1 → 0.04…0.04), so the fill alpha is 0 in dark and 0.04 in light; the shadow map of 2.1.19 is kept | settled | GV:215; E3 AD05; T5 |
 | 2.1.28 | **Subvariant 12 with pass bit 1 set (priority over the alternate seeds).** common seed with scale 1, blur opacity 0 and blur endpoints and distances 0; face black 0, white 1, saturation 1, opacity 1, no fills; shadow and bleed stay as the common seed; the Increase Contrast and Button Shapes overrides still apply | settled | GV:216; E3 Q04, V08; MATERIALS.md:52 |
@@ -78,6 +78,40 @@ Settled. Each starts from regular or clear; only the overrides are listed.
 | 2.1.30 | **Bare base 1 / subvariant 19 delegate. In this row "x / y" means F[2] clear / F[2] set unless the pair is labelled light / dark.** regular recipe called with pass bit 1 cleared, then: blur constant 1 / 2; first and fifth blur distances −43 and 172; inner clamps made equal, which forces height 13.33 / 5 and amount −40.66 / −18 (Reduce Motion's zero of the normalized height does not undo this); outer (0.136 M, 0.218 M), opacity × 0.7 when F[2]; face black 0, white 1 / 0.86, saturation light 2 / dark 1.2, fill light white alpha 0.75 / dark black alpha 0.6; only when F[2]: shadow opacity map(M; 28.8…96 → 0.15 … light 0.3 / dark 0.24) reversed, shadow radius × 0.6, bleed opacity 0, highlight opacities × 0.4; Reduce Motion blur 4 / 8; Reduce Transparency helper (0, 1) and the whole refraction zero; Increase Contrast and Button Shapes as 2.1.22, with opacities dark 0.4 / light 0.2 if contrast did not run; shared processing with pass bit 3 cleared and 0x13e0 set, so adaptation is disabled; no late tail | settled | GV:218; E3 DG01–DG06 (SUBVARIANT19-LEDGER); MATERIALS.md:78 |
 | 2.1.31 | **Coplanar sidebar and inspector (factories 10, 11).** primary regular with pass bits 1 to 3 cleared; shadow radius 0; shadow offset (1, 0) / (−1, 0) | settled | GV:219; E3 CS01, CS02 |
 | 2.1.32 | **Sidebar (factory 9).** ordinary regular, no recipe change | settled | GV:220; E3 CS01 |
+
+## Tab bar
+
+The floating bar of a phone in portrait (compact width, regular height). W is the platter's width, n the number of items, w = max(54, the widest item's own width). The motion of the mark is 2.10.1 to 2.10.10 in [08-press.md](08-press.md).
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.8.1 | **Glass.** Public regular: bare 1, subvariant 0, no tint, flexible. No size is set where the glass is made, so it is automatic, with a short side of 62. It gets a content-lensing option if a preference is on, whose live value was not read (G12) | settled; the size (no later writer was looked for): settled law, input open; the preference open | ED §2, reading 5 |
+| 2.8.2 | **Height and corners.** 62, minimized 48. Capsule, radius 31, not concentric with the screen | settled | ED §2, readings 4 and 5 |
+| 2.8.3 | **Side margin.** At least 21 on each side, the platter centred. With a search button or an accessory: at the leading side, 8 before the other | settled | ED §2, reading 4 |
+| 2.8.4 | **Bottom margin.** max(21, home allowance), from the bottom of the bar | settled; the allowance of each phone open (G30) | ED §2, reading 4 |
+| 2.8.5 | **Width.** 1 to 3 items: W = min(bar − 42, 48 + 32 (n − 1) + n w); 3 items 112 + 3w, with short labels 274. 4 or more: bar − 42 | settled; w of a real label open (G30) | ED §2, reading 4 |
+| 2.8.6 | **Padding.** 1 to 3 items: 24 at the ends, 4 top and bottom, gap 32. 4 items: 24 at the ends; 5 or more: 15; both fill the width, with 12 added to each item's own width. A bar that hosts other elements fills the width with 1 to 3 items too | settled | ED §2, reading 4 |
+| 2.8.7 | **The mark of the chosen tab at rest is not glass and has no edge light.** It is a backdrop at scale 0.25 with a blur of radius 2 and then a matrix M on rgb. Light: M B − 0.2, rows (1.185, −0.05, −0.005), (−0.015, 1.15, −0.005), (−0.015, −0.05, 1.195). Dark: M B + 0.135, rows (1.082, −0.113, −0.011), (−0.034, 1.003, −0.011), (−0.034, −0.113, 1.105). Gray B: light 1.13 B − 0.2, dark 0.958 B + 0.135 | settled | ED §2, reading 5 |
+| 2.8.8 | **Frame of the mark.** 4 from the top, the bottom and the near end; 54 high, w + 40 wide (94 at w = 54); item i, from 0, starts at 4 + i (w + 32). Capsule, radius 27 | settled (1 to 3 items) | ED §2, readings 4 and 5 |
+| 2.8.9 | **Scroll edge effect.** Yes: pocket interaction style 2, over the bar's room at the platter's height, unless a container above has one | settled; its look open (G31) | ED §2, reading 5 |
+| 2.8.10 | **Wide set**, when the width is regular, or when the height is compact and the bar at least 568 wide: side margin 38, bottom 20, height 44, minimized 44. The extra inset when minimized is 7 in the compact set and 0 here | settled | ED §2, reading 4 |
+
+## Fills and buttons on glass
+
+A pill button on the glass of an alert is a fill drawn on the finished glass, not a second glass: no blur, no backdrop of its own, no edge light, no shadow, and no tint on the glass. D is the finished picture under it, encoded rgb per channel.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.9.1 | **System fills on glass.** Each of the four fills becomes a colour matrix on what lies below: identity with bias −1 (light) or +1 (dark), clamped to −0.75…1, mixed in by its level (light / dark): system 0.20 / 0.17, secondary 0.16 / 0.15, tertiary 0.12 / 0.11, quaternary 0.08 / 0.08. It does not react to Increase Contrast. The four label colours are mapped too; every other colour stays flat | settled for the mapping, the matrix and the levels; the blend with what lies below: settled law, input open (G8) | PL Values, reading 1 |
+| 2.9.2 | **Gray (secondary) pill** is the tertiary fill: light D − 0.12 (for D of at least 0.25), dark 0.89 D + 0.11 | settled for the fill and its matrix; the blend: settled law, input open (G8); the light amount open (G27) | PL Values, reading 1 |
+| 2.9.3 | **Accent (preferred) pill.** Opaque, 0, 136, 255 light and 0, 145, 255 dark; an app tint replaces it. A preferred action that destroys keeps the gray pill and red words | settled | PL Values, reading 2 |
+| 2.9.4 | **Words.** Flat colours. On gray 0, 0, 0 light and 255, 255, 255 dark; on accent white; red 255, 56, 60 light and 255, 66, 69 dark. Body style, medium; preferred semibold | settled | PL Values |
+| 2.9.5 | **Disabled.** The pill is the gray one, also for the accent; words 60, 60, 67 at 0.30 light and 235, 235, 245 at 0.30 dark | settled | PL Values |
+| 2.9.6 | **Pressed.** The pill goes to opacity 0.4 in 0.1 s. For gray that composes to light D − 0.048, dark 0.956 D + 0.044, if the opacity acts on the filtered view | settled; the composition: settled law, input open; any other effect of the row open (G32) | PL Values |
+| 2.9.7 | **Shape.** Height at least 48, 16 in from each side, 8 between buttons. Corner half the height, at most 32 at accessibility text sizes, no continuous curve. Used only when the action's title is centred | settled | PL Values |
+| 2.9.8 | **Increase Contrast** (light / dark): blue 30, 110, 244 / 92, 184, 255; red 233, 21, 45 / 255, 97, 101; disabled words at 0.70 / 0.55 | settled | PL reading 2 |
+| 2.9.9 | **Glass of the alert.** Regular variant 0, flexible, no tint; corner 34 continuous, width 320 | settled | PL Values |
+| 2.9.10 | **Action sheet.** The same pill and the same colour rule; where its glass comes from, and so whether its gray is this fill or the flat one, is not known. Flat tertiary fill: 118, 118, 128 at 0.12 light, 0.24 dark | settled; the sheet's glass open (G32) | PL Values, reading 2 |
 
 ## Scrolling
 

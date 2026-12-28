@@ -33,7 +33,7 @@ Worked example, computed, before clipping. Light is from the rows below, dark fr
 | mid red (.5, 0, 0) | .9702, .6702, .6702 | .3817, .0817, .0817 |
 | white | 1.0181, 1.0183, 1.0181; each clips to 1 | .36, .36, .36 |
 
-**Order.** Blur first: the inner and the outer sample of [02-refraction.md](02-refraction.md) are both taken from the blurred backdrop, at their bent positions. Then the two are mixed at the edge, premultiplied, and unpremultiplied. Then comes this matrix. So the blur comes before the matrix, and refraction and the edge mix stand between them. (settled for this one step, CM:110, 114, 429, 483; the pass order of the whole renderer stays open, 2.0.7, GV:163)
+**Order.** Blur first: the inner and the outer sample of [02-refraction.md](02-refraction.md) are both taken from the blurred backdrop, at their bent positions. Then the two are mixed at the edge, premultiplied, and unpremultiplied. Then comes this matrix. So the blur comes before the matrix, and refraction and the edge mix stand between them. (settled for this one step, CM:110, 114, 429, 483; the order of the layers is 2.0.8, the passes inside them stay open, 2.0.7, GV:163)
 
 On the glass itself the matrix replaces main's old tone and `whiteTint` lift (`glassColor`, `ui/GlassTone.kt:219-238`, called at `ui/LensRenderer.kt:182`); it is not added to them. The frosted panels call the same function (`ui/GlassTone.kt:249`) and keep the old tone: broad grading is a separate role (CM:483). The sliders for white tint and contrast are gone before this step: the glass has the model's look only (operator decision of 2026-12-25, glass-config-removed-1225). Light or dark is main's `lightMix` (`ui/LiquidGlass.kt:255-256`, 1 is the dark side); between 0 and 1 the two results are mixed by it. That mix is a choice, not a recovered fact.
 
@@ -104,4 +104,4 @@ The recorded intermediate upper limit 1.06961 is left out on purpose on Android 
 
 ## Open here
 
-The scale, blur kernel and pass order of the reference renderer (2.0.7, G15); the live content opacity (G20); the input clamp (2.1.14a, G21); the live frost (G11).
+The scale, the blur kernel and the passes inside a layer of the reference renderer (2.0.7, G15); the live content opacity (G20); the input clamp (2.1.14a, G21); the live frost (G11).

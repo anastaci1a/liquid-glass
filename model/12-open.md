@@ -12,7 +12,9 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 | Is the clear variant offered? | Yes, at its own step, with dimming 0.35 (the design guideline) over 0.30. Where: by the conditions of 1.4.6. Regular only until then. | 1.4.1 and the rows after it; GV:257, 258 |
 | Which black fill does the shadow have in light appearance? | .12. The unmerged shadow branch, which has .20, changes to it before it lands. | 2.1.9; CM:624, 630 |
 
-## The glass (G1 to G21)
+## The glass (G1 to G21, G27 to G33)
+
+G22 to G26 are left free, because the popup's own list uses those numbers.
 
 | Id | What is open | In force until then | Source |
 | --- | --- | --- | --- |
@@ -22,23 +24,30 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 | G4 | Whether an ordinary surface has the automatic or a dynamic size; whether an automatic element above 64 material units still flips, and from which luminance; what a large element adapts; which field makes a larger element "more opaque". The bounds at 64 are recorded, conditionally (2.1.23a, 2.1.25). | Automatic size; no field for "more opaque" | GV:501 |
 | G5 | When variant, tint, frost or interaction changes on a live surface: which parameters change, whether each uses the basic-animation branch of 2.6.18, and what the admission on the variant id lets through. | 2.6.18 | GV:502 |
 | G6 | Which parameters besides opacity, blur radius and scale are animated while glass appears and disappears, and by what law. | Only those three | GV:503 |
-| G7 | Whether a material unit is a point, a pixel or a scaled unit; the live bounds and members of an element. Recorded conditionally: for one member both distances are min(width, height) of its bounds and the upper dimension is max(width, height); several members follow an ordered recurrence, not a global minimum. pixelLength is an override if present, else the inverse display scale, and 1 when the scale is zero or absent. | One unit is drawn as one dp, and pixelLength is the inverse display scale with no override (BR120). Both are assumptions. | GV:504 |
-| G8 | In which colour space and with which profile conversion the compositor applies the tint matrix, and what a hue rotation other than zero does. The matrix itself is settled (2.5.7a to 2.5.7d). | Hue rotation zero | GV:505 |
+| G7 | Whether a material unit is a point, a pixel or a scaled unit; the live bounds and members of an element. Recorded conditionally: for one member both distances are min(width, height) of its bounds and the upper dimension is max(width, height); several members follow an ordered recurrence, not a global minimum. pixelLength is an override if present, else the inverse display scale, and 1 when the scale is zero or absent. The highlight's height is not multiplied by the screen scale; its unit is a point if the layer has no scale transform, which was not seen on a live frame (2.1.11g). | One unit is drawn as one dp, and pixelLength is the inverse display scale with no override (BR120). Both are assumptions. | GV:504 |
+| G8 | In which colour space and with which profile conversion the compositor applies the tint matrix, and what a hue rotation other than zero does. The matrix itself is settled (2.5.7a to 2.5.7d). The same colour space, and the way the picture below is captured, are open for the fills on glass (2.9.1, 2.9.2). | Hue rotation zero; encoded rgb | GV:505; PL reading 1 |
 | G9 | The numbers of the tab seed (backdrop scale, blur map, face, fill, highlight header), and whether an ordinary button ever selects tab or scrim, so that they are variants, or whether they are states of content inside regular glass. | Not used by a button | GV:506 |
 | G10 | Which values differ between the build that was read and the current release, whose notes mention "more uniform refraction and improved contrast". | The values of the build that was read | GV:507 |
 | G11 | Which frost an ordinary surface has live, and which field the user's clear or tinted look sets. One unverified reading: tinted sets F[24], which raises the fill alpha from 0.4 to 0.8 in light and the saturation to 2 (2.1.7). | Automatic frost; no user look | GV:508 |
-| G12 | The live preferences behind the blur of reduced frost (0 or 2/3), the highlight white (fallback 1.2000000476837158) and the content lens of the loupe (2.3.13). | Preferences absent | GV:509 |
+| G12 | The live preferences behind the blur of reduced frost (0 or 2/3), the highlight white (fallback 1.2000000476837158) and the content lens of the loupe (2.3.13). How the highlight's gain of 1.2 shows on a screen without headroom. | Preferences absent | GV:509; ED §3 |
 | G13 | Which darkening alpha a live light surface with reduced or no frost gets. Recorded conditionally: an updater always updates the owner's glass pocket; an output supplies blur, darkening and lightening, and without an output all three are absent. The settings start at darkeningAlphaL 0.25 and LowD and HighD 0.6; those are starting values only. | Absent | GV:510 |
 | G14 | Which surfaces form one group on a live screen and which region the shared sample covers. Members of one group share one quantized luminance (conditional record). | One surface, one group | GV:511 |
-| G15 | What the blur weights, distances, refraction height and amount, and shadow amount mean in the renderer (kernels, units, order, colour profile, HDR), and whether the single Gaussian of [01-color-filter.md](01-color-filter.md) holds away from M = 48 and for clear glass. | The single Gaussian at M = 48 only; elsewhere the blur is open | GV:512 |
-| G16 | Which variant, subvariant and size a menu, popover, sheet, alert, tab bar, bar button and search field get. | Regular | GV:513 |
+| G15 | What the blur weights, distances, refraction height and amount, and shadow amount mean in the renderer (kernels, units, order inside a layer, colour profile, HDR), and whether the single Gaussian of [01-color-filter.md](01-color-filter.md) holds away from M = 48 and for clear glass. | The single Gaussian at M = 48 only; elsewhere the blur is open. The highlight is no longer part of this: 2.1.11a to 2.1.11g | GV:512; ED §1 |
+| G16 | Which variant, subvariant and size a menu, popover, sheet, bar button and search field get; the subvariant and size of an alert; whether anything sets a size on the tab bar later. The variants of the tab bar and the alert are read (2.8.1, 2.9.9). | Regular; the tab bar automatic, short side 62 | GV:513; ED §2; PL Values |
 | G17 | Whether the stronger shadow over text is the luminance map of 2.1.19 or a separate detector of content. | No reaction to text | GV:514 |
-| G18 | What writes the foreground flag of a surface and its value in an active window, and so whether F[2] is clear, and whether F[1], the window-appears-active value, is supplied or left at its true default. It selects the common or the alternate seed (2.1.26), whether the highlights are removed (2.1.12), the adaptation record (2.1.16a, 2.3.17) and the environment helpers (2.0.3a, 2.2.16d, 2.3.2, 2.3.19). | The fixture: F[1] set, F[2] clear | GV:515 |
+| G18 | Answered for an ordinary surface: the foreground flag comes from the elevation trait, whose default makes it true, so in an active window F[2] is clear and the highlight stays ([00-shared.md](00-shared.md), 2.1.12). Left: whether something writes the trait later, through messages; the live value of F[1], the window-appears-active value; whether a control lens has the default elevation. The pair selects the common or the alternate seed (2.1.26), whether the highlights are removed (2.1.12), the adaptation record (2.1.16a, 2.3.17) and the environment helpers (2.0.3a, 2.2.16d, 2.3.2, 2.3.19). | F[1] set, F[2] clear | GV:515; ED §1, reading 3 |
 | G19 | What sets F[6], F[22] and F[25]. They choose shadow amount 0.625 M with blur 40 or 0.3125 M with 9 (each amount capped at 75), shadow radius 24 or 20, and a third tint distance of 10 or 0. And what sets F[7] (tint mask, 2.5.9), F[10] (one tint group per tint or only the last, 2.5.3, 2.5.4), F[13] and F[18] (chiclet light face white 1 in place of 0.8, 2.4.2; text face opacity 0, 2.4.6) and F[15] (scrim Button Shapes highlight 1, 2.4.7a; the text tint's maximum colour component, 2.5.7c). | All clear: 0.625 M, 40, 24, 10 | GV:516 |
 | G20 | For an ordinary surface: the content effect (0 or 1 is no foreground lens, 2 or more is the lens of 2.1.14), the content-effect selector, the final options word (it starts at 16384, or 16386 with the display-angle preference) and the layer mask. They decide 2.0.6, 2.1.1, 2.1.14 and 2.1.23a. | The fixture: content effect 0, options 0, mask 0x6035f | GV:517 |
 | G21 | What sets bit 21 of the background flags. Clear emits the input clamp of 2.1.14a with hue preservation off; set omits both. | Clear | GV:518 |
+| G27 | How dark the gray pill on an alert is in light appearance. By the reading it is 31 levels of 255 darker than its glass; in the reference pictures, whose origin is unknown, it is about 17, and the flat fill of 2.9.10 comes closer to them. There is no dark picture to compare. | 2.9.2 as read, not fitted to the pictures; it needs a device before the app copies it. CONFLICTS.md, item 14 | PL Answer, Open |
+| G28 | Whether the tab lens really stretches differently to the left and to the right: speeding up to the right makes it wide and low, speeding up to the left narrow and tall (2.10.6). It is what the code says; no device confirmed it. | As read, with the sign | TL §3, Open |
+| G29 | How the lens's 8 points of growth arrive during a drag. The lift (1/.25) and the following (.85/.6 or .85/.3) both write the size; which animation wins is not known. Where it ends is the same. | The end size only; neither spring is preferred | TL Open |
+| G30 | The home allowance of each phone, which the system hands over as display data, and the own width of a tab item with a real label. | Bottom margin 21 where the allowance is 21 or less; w = 54 for short labels | ED §3 |
+| G31 | What the tab bar's scroll edge effect, pocket style 2, draws, and what the platter's smoothness of 6 does. | Neither is drawn | ED §3 |
+| G32 | The glass of an action sheet and its inline style; the buttons at the bottom of a sheet and inside menus and popovers; what a pressed row of an alert adds to the 0.4 opacity. | 2.9.1 to 2.9.9 for the alert only | PL Open |
+| G33 | For the tab lens: the flexible-glass check of each phone, the minimized bar, haptics sent from outside the tab bar's code, and how the bending of 9 for what lies below relates to the lens tuple (2.3.3). | Stretch on; no haptics | TL §3, §5, Open |
 
-G1, G3, G5, G6, G7, G16 and G18 to G21 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
+G1, G3, G5, G6, G7, G16, G18 to G21 and G27 to G33 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
 
 ## The control and its touch (S41 to S61)
 
@@ -69,13 +78,13 @@ The settings and device rows are in [00-shared.md](00-shared.md). These are the 
 | BR34 Configuration adaptivity bit 0 | unknown | static read of the configuration default and constructor adaptive value |
 | BR35 Host type | app-hosted | app-hosted direct-caller witness (RA011) |
 | BR38 Resolved flags F[6] (shadow amount/blur) and F[22] (radius) | clear | producer unrecovered (G01); trace with S41 inputs |
-| BR39 Resolved flags F[1]/F[2] pairing ((F&6)==2) | F[1] set, F[2] clear (V0) | bind glassMaterialForeground G's producer (S41) |
+| BR39 Resolved flags F[1]/F[2] pairing ((F&6)==2) | F[1] set, F[2] clear (V0, and an ordinary surface in an active window) | a later writer of the elevation trait; the live activity value (G18) |
 | BR46 S38 configuration update animated versus direct | deferred press-down appears to take the direct block | static highlight → configuration writer trace (S41) and our own captures |
 | BR47 Configuration delivery timing | unknown | our own side-by-side captures (S44/S46 live joins) |
 | BR51 Current-state presence and global enable | unknown | static action construction → AnimationBox trace (S44/S45) |
 | BR52 Interaction byte in configuration equality | runtime input | configuration delta beyond interactionState (highlight → configuration writer) and primary regular family × interaction byte → Parameters → eleven keys (S41/S44) |
-| BR54 Alternate seed: p[1] and not (F[1] and not F[2]) | common | depends on F[1]/F[2], whose G producer is unbound (BR39) |
-| BR58 Late regular override: (F&6)==2 | return post-common | depends on F[1]/F[2], whose G producer is unbound (BR39) |
+| BR54 Alternate seed: p[1] and not (F[1] and not F[2]) | common | as BR39 |
+| BR58 Late regular override: (F&6)==2 | return post-common | as BR39 |
 | BR60 External adaptation producer | unknown | our own captures (S43) |
 | BR69 Degenerate ramp domain | unknown whether reached | S47 next technique 4 |
 | BR70 Analytic versus cached/generic mask route | unknown | S51 join after S50 root composition |
@@ -90,7 +99,7 @@ The settings and device rows are in [00-shared.md](00-shared.md). These are the 
 | BR99 Luminance tracking admission (flag 12) | unknown (luminance kind unbound) | bind luminance kind from the ordinary configuration (S41/S43) |
 | BR101 Background flag B[21]: clamp keys | clear (V0 B=0) | background flags B are supplied at the presentation boundary; bind their producer (S41) |
 | BR102 Configuration contentEffect selector c (content exclusion 0x100) | unknown | bind c from the ordinary factory (S41) |
-| BR104 Adaptation other-base selection: pAdapt[1] and (F&6)!=2 | common | depends on F[1]/F[2], whose G producer is unbound (BR39) |
+| BR104 Adaptation other-base selection: pAdapt[1] and (F&6)!=2 | common | as BR39 |
 | BR110 Background setter transition kind | runtime input | map insertion/removal only if lifecycle animation is selected |
 | BR114 CA frame snapping | unknown | bind the snapping flag on the selected animation (S44) |
 | BR115 Backdrop luminance sample domain | runtime input | trace the protected-luma route if NaN is reachable on the selected path |

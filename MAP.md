@@ -2,6 +2,8 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
+The readings added on 2026-12-28 (ED, PL, TL in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
+
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
 ## Glass variants, revision D (GV)
@@ -532,56 +534,48 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:591 | 138, 294, 181, 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | CM:3 | 17.7, 17.9 | dropped: scope and department of the old document |
 | CM:7 | 151, 148, 65, 41, 179, 211 | dropped: summaries of its three passes |
-| CM:11 | 27 | dropped: summaries of its three passes |
 | CM:22 | 49 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:23 | 63 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:28 | 366, 830, 536, 189 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:32 | 1005 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:36 | 366 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:42 | 57 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
-| CM:43 | 1005, 27 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
+| CM:43 | 1005 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:44 | 1005 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
-| CM:45 | 77, 27 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
+| CM:45 | 77 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:142 | 1e-9, 978307200 | conversion between the platform's clocks |
 | CM:191 | 53, 49 | layout sizes of the platform's keyboard and bars, not glass |
 | CM:193 | 0.004 | tolerance inside the platform's animation |
-| CM:196 | 27 | ids and counts of the evidence |
-| CM:197 | 168, 175, 27 | ids of the evidence |
+| CM:197 | 168, 175 | ids of the evidence |
 | CM:198 | 283, 284 | ids of the evidence |
 | CM:200 | 0.334 | age of an internal cache |
 | CM:201 | 57, 283, 284 | ids of the evidence |
 | CM:202 | 68 | ids of the evidence |
 | CM:203 | 283, 284, 57, 8193, 512 | ids and bit masks of the platform's renderer |
-| CM:205 | 396, 272, 38, 45, 59 | memory sizes and ids of the platform's mask storage |
-| CM:206 | 38 | ids of the evidence |
-| CM:209 | 62, 32768, 2.2200000286102295, 37, 39 | table sizes and a default gamma that CM says is "not a live constant" |
+| CM:205 | 396, 272, 59 | memory sizes and ids of the platform's mask storage |
+| CM:209 | 32768, 2.2200000286102295, 39 | table sizes and a default gamma that CM says is "not a live constant" |
 | CM:236 | 700 | id of the evidence |
-| CM:274 | 38 | 12-open: E-D01 to E-D04 are the escalation items behind S45, S57, S59 and S60; their substance is in those rows, the ladder is process |
-| CM:275 | 38 | 12-open: E-D01 to E-D04 are the escalation items behind S45, S57, S59 and S60; their substance is in those rows, the ladder is process |
 | CM:412 | 5.166041 | 01-color-filter: the corrected 2x value is in the table; the superseded one is in CONFLICTS.md, item 9 |
 | CM:414 | 0.02 | dropped: how the fit error was measured |
 | CM:458 | 44388684051 | dropped: names of app tests and proofs of the refraction branch; rules for later proposals |
 | CM:467 | 2.97948, 2.31756 | the frequencies of .375/.4 and .625/.262 as computed from them; the presets are in 08 |
-| CM:473 | 94, 79 | dropped: review and revision history of the press branch |
+| CM:473 | 79 | dropped: review and revision history of the press branch |
 | CM:479 | 1118, 170931, 31919 | 08-press: sliders, switches and the selection lens keep their own geometry; named in 08 |
 | CM:490 | 550, 554 | id of the evidence |
 | CM:517 | 430 | dropped: status of the glow branch and its unknown residuals; residuals are in the deviation rows of 08 |
 | CM:521 | 1829, 248, 262, 481, 79, 402, 430, 509 | dropped: status of the glow branch |
 | CM:531 | 10000 | dropped: L29 to L36, a second numbering of laws. L29 to L31 are 2.1.16 to 2.1.25 in 05; L32, L33 and L34 are platform geometry and raster steps the app does not copy; L35 and L36 are S56 and S57 in 12 and the glow in 08 |
-| CM:533 | 45, 59 | dropped: L29 to L36, a second numbering of laws. L29 to L31 are 2.1.16 to 2.1.25 in 05; L32, L33 and L34 are platform geometry and raster steps the app does not copy; L35 and L36 are S56 and S57 in 12 and the glow in 08 |
-| CM:535 | 38 | dropped: L29 to L36, a second numbering of laws. L29 to L31 are 2.1.16 to 2.1.25 in 05; L32, L33 and L34 are platform geometry and raster steps the app does not copy; L35 and L36 are S56 and S57 in 12 and the glow in 08 |
+| CM:533 | 59 | dropped: L29 to L36, a second numbering of laws. L29 to L31 are 2.1.16 to 2.1.25 in 05; L32, L33 and L34 are platform geometry and raster steps the app does not copy; L35 and L36 are S56 and S57 in 12 and the glow in 08 |
 | CM:543 | 179, 211 | dropped: count of law variants per pass; the facts it lists are in the rows S41 to S60 |
 | CM:578 | 17.7 | 00-shared: how the branch table was made. Its rows are mapped below |
-| CM:580 | 151, 148, 65, 41, 94 | 00-shared: how the branch table was made. Its rows are mapped below |
+| CM:580 | 151, 148, 65, 41 | 00-shared: how the branch table was made. Its rows are mapped below |
 | CM:582 | 17.8 | 00-shared: how the branch table was made. Its rows are mapped below |
-| CM:591 | 27 | dropped: counts of laws, app lines and package size at the time |
 | CM:593 | 179, 211 | dropped: counts of laws, app lines and package size at the time |
 | CM:601 | 53, 451, 463 | dropped: counts of laws, app lines and package size at the time |
 | CM:602 | 135, 754, 546 | dropped: counts of laws, app lines and package size at the time |
 | CM:603 | 534, 43871578366, 755137238 | dropped: counts of laws, app lines and package size at the time |
 | CM:624 | 1005 | issue number |
-| CM:644 | 136, 139, 818, 77 | dropped: proof pointers of the shadow branch |
-| FS:330 | 27 | line numbers in a public source file |
+| CM:644 | 139, 818, 77 | dropped: proof pointers of the shadow branch |
 | FS:381 | 11.3 | section number, not a value |
 | FS:387 | 116 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:391 | 76, 1.388, 1.592 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
@@ -592,8 +586,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | FS:550 | 5.1 | dropped: §18, review history |
 | FS:552 | 20.3 | dropped: §18, review history |
 | FS:553 | 1.598 | dropped: §18, review history |
-| FS:574 | 27, 45 | dropped: §19, hashes of the evidence files |
-| FS:589 | 315, 434, 451, 27 | dropped: §20, change log and re-review |
+| FS:589 | 315, 434, 451 | dropped: §20, change log and re-review |
 | FS:590 | 87, 313 | dropped: §20, change log and re-review |
 | FS:594 | 27.2, 27.3 | dropped: §20, change log and re-review |
 | FS:606 | 342 | dropped: §20, change log and re-review |
