@@ -21,11 +21,13 @@
 - **Needs a look at a real device:** how brightness is measured, a few hidden switches, and the exact size unit. Until then the app keeps the normal case.
 - **No value is made up.** Where we do not know, the model says so and says what the app does meanwhile. One assumption is in use everywhere: one size unit of the model is one unit of our screen layout.
 - **Read on 2026-12-28:** the bright line, the tab bar, the buttons of an alert, and glass under a finger. The mark of the chosen tab is not glass until you touch it. A button in an alert is a colour on the glass, not a second glass. A pressed button grows by the same 16 points whatever its size, up to 120; two lights lie over its words and icon, and the glass beside it gets none.
+- **Also read on 2026-12-28: buttons at rest, bars and text.** A glass button is one piece of glass with words on it; its height is its text plus fixed distances, 28, 34 or 50 points. In a bar the glass belongs to the group, not to the button. The toolbar at the bottom of a phone has its own pill, 48 high, where the bar at the top has 44; before, we assumed they were the same. All 13 text styles are listed with size, line height, weight and spacing. The app was not compared with these pages yet.
 - **Still open from those readings:**
   - The gray button of an alert in light mode is about 17 levels darker than its glass in the reference pictures, and 31 by the reading.
   - By the reading, the tab lens does not stretch the same way to the left and to the right. No device has confirmed it.
   - The lens grows by 8 points on every side. How that growth arrives during a drag is not known.
   - The spot of light under the finger can follow one of two rules. We build the one that needs no measuring.
-  - Toolbars at the bottom, action sheets and banners were not read. Until they are, the first two answer a finger and banners do not.
+  - Whether a toolbar at the bottom, an action sheet and a banner answer a finger was not read. Until it is, the first two do and banners do not.
+  - Not known for buttons: how the glass makes their words vibrant, how neighbouring pieces of glass flow together, and the timing of bar buttons that come and go.
 
 The app also has things the model does not: your sliders for blur, white tint, contrast and depth, and the frosted surfaces. You decided on 2026-12-25 that all glass sliders go. They are removed together, before step 1, each at today's default. The choice between Normal and None stays, and so does the setting for the menu's motion. The user choices the real system offers (clear or tinted, less transparency, more contrast, borders) come with the steps that support them. The frosted surfaces keep their look.

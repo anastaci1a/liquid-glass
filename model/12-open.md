@@ -12,7 +12,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 | Is the clear variant offered? | Yes, at its own step, with dimming 0.35 (the design guideline) over 0.30. Where: by the conditions of 1.4.6. Regular only until then. | 1.4.1 and the rows after it; GV:257, 258 |
 | Which black fill does the shadow have in light appearance? | .12. The unmerged shadow branch, which has .20, changes to it before it lands. | 2.1.9; CM:624, 630 |
 
-## The glass (G1 to G21, G27 to G41)
+## The glass (G1 to G21, G27 to G54)
 
 G22 to G26 are left free, because the popup's own list uses those numbers.
 
@@ -29,11 +29,11 @@ G22 to G26 are left free, because the popup's own list uses those numbers.
 | G9 | The numbers of the tab seed (backdrop scale, blur map, face, fill, highlight header), and whether an ordinary button ever selects tab or scrim, so that they are variants, or whether they are states of content inside regular glass. | Not used by a button | GV:506 |
 | G10 | Which values differ between the build that was read and the current release, whose notes mention "more uniform refraction and improved contrast". | The values of the build that was read | GV:507 |
 | G11 | Which frost an ordinary surface has live, and which field the user's clear or tinted look sets. One unverified reading: tinted sets F[24], which raises the fill alpha from 0.4 to 0.8 in light and the saturation to 2 (2.1.7). | Automatic frost; no user look | GV:508 |
-| G12 | The live preferences behind the blur of reduced frost (0 or 2/3), the highlight white (fallback 1.2000000476837158) and the content lens of the loupe (2.3.13). How the highlight's gain of 1.2 shows on a screen without headroom. | Preferences absent | GV:509; ED §3 |
+| G12 | The live preferences behind the blur of reduced frost (0 or 2/3), the highlight white (fallback 1.2000000476837158), the content lens of the loupe (2.3.13) and that of the tab bar (2.8.1). How the highlight's gain of 1.2 shows on a screen without headroom. | Preferences absent | GV:509; ED §3 |
 | G13 | Which darkening alpha a live light surface with reduced or no frost gets. Recorded conditionally: an updater always updates the owner's glass pocket; an output supplies blur, darkening and lightening, and without an output all three are absent. The settings start at darkeningAlphaL 0.25 and LowD and HighD 0.6; those are starting values only. | Absent | GV:510 |
 | G14 | Which surfaces form one group on a live screen and which region the shared sample covers. Members of one group share one quantized luminance (conditional record). | One surface, one group | GV:511 |
 | G15 | What the blur weights, distances, refraction height and amount, and shadow amount mean in the renderer (kernels, units, order inside a layer, colour profile, HDR), and whether the single Gaussian of [01-color-filter.md](01-color-filter.md) holds away from M = 48 and for clear glass. | The single Gaussian at M = 48 only; elsewhere the blur is open. The highlight is no longer part of this: 2.1.11a to 2.1.11g | GV:512; ED §1 |
-| G16 | Which variant, subvariant and size a menu, popover, sheet, bar button and search field get; the subvariant and size of an alert; whether anything sets a size on the tab bar later. The variants of the tab bar and the alert are read (2.8.1, 2.9.9). | Regular; the tab bar automatic, short side 62 | GV:513; ED §2; PL Values |
+| G16 | Which variant, subvariant and size a menu, popover, sheet and search field get; the subvariant and size of an alert and a bar button; whether anything sets a size on the tab bar later. The variants of the tab bar, the alert and the bar button are read (2.8.1, 2.9.9, 2.13.1). | Regular; the tab bar automatic, short side 62 | GV:513; ED §2; PL Values; GB §7 |
 | G17 | Whether the stronger shadow over text is the luminance map of 2.1.19 or a separate detector of content. | No reaction to text | GV:514 |
 | G18 | Answered for an ordinary surface: the foreground flag comes from the elevation trait, whose default makes it true, so in an active window F[2] is clear and the highlight stays ([00-shared.md](00-shared.md), 2.1.12). Left: whether something writes the trait later, through messages; the live value of F[1], the window-appears-active value; whether a control lens has the default elevation. The pair selects the common or the alternate seed (2.1.26), whether the highlights are removed (2.1.12), the adaptation record (2.1.16a, 2.3.17) and the environment helpers (2.0.3a, 2.2.16d, 2.3.2, 2.3.19). | F[1] set, F[2] clear | GV:515; ED §1, reading 3 |
 | G19 | What sets F[6], F[22] and F[25]. They choose shadow amount 0.625 M with blur 40 or 0.3125 M with 9 (each amount capped at 75), shadow radius 24 or 20, and a third tint distance of 10 or 0. And what sets F[7] (tint mask, 2.5.9), F[10] (one tint group per tint or only the last, 2.5.3, 2.5.4), F[13] and F[18] (chiclet light face white 1 in place of 0.8, 2.4.2; text face opacity 0, 2.4.6) and F[15] (scrim Button Shapes highlight 1, 2.4.7a; the text tint's maximum colour component, 2.5.7c). | All clear: 0.625 M, 40, 24, 10 | GV:516 |
@@ -48,14 +48,27 @@ G22 to G26 are left free, because the popup's own list uses those numbers.
 | G33 | For the tab lens: the flexible-glass check of each phone, the minimized bar, haptics sent from outside the tab bar's code, and how the bending of 9 for what lies below relates to the lens tuple (2.3.3). | Stretch on; no haptics | TL §3, §5, Open |
 | G34 | Which dodge level the local light of an ordinary button takes: whether the button has a live brightness of what is behind it (2.11.11). | Dark .85, light .45, which need no extra input | IG §2, Open |
 | G35 | What the touched icon in a pill of several does: its dimming is the law of the system's plain button, but the type of the inner button was not read, nor its tracking when the finger slides off (2.11.19). | The dimming of 2.11.19 | IG §5, Open |
-| G36 | Whether a group in a bottom toolbar uses the pill of the navigation bar. | It does | IG §6, Open |
+| G36 | Whether a group in a bottom toolbar answers a finger. The first half of this point is answered: it does not use the pill of the navigation bar, it has its own (2.13.2; CONFLICTS.md, item 21). | It answers as the group in the navigation bar | IG §6, Open; GB §2, §7 |
 | G37 | Popover and sheet: one branch of the popover does not make its glass interactive, and which background a sheet has at which height was not read. | Interactive | IG §6, Open |
 | G38 | Whether the glass of an action sheet and of a banner answers a finger. A banner is drawn by another process. | Action sheet as the alert; banner not | IG §6, Open |
 | G39 | How SwiftUI draws the light of its interactive glass. | As 2.11.7 to 2.11.16 | IG §1, Open |
 | G40 | Which speed the body has when it is pressed again before it is at rest. The lights are read (2.11.16). | FP-Repress: position and speed are kept | IG, effect on FP-Repress |
-| G41 | Whether the movement limit m of 2.11.6 falls to 5 for large glass. CONFLICTS.md, item 19. | 10 at every size | IG §1; E2 P06 |
+| G41 | Whether the movement limit m of 2.11.6 falls to 5 for large glass. The size blend does not set this field, and by the older size reading the other movement fields keep the small values. CONFLICTS.md, item 19. | 10 at every size | IG §1; E2 P06 |
+| G42 | How the soft edge of the local light falls off (2.11.7). | GG-DiskBlur in [08-press.md](08-press.md) | IG §2 |
+| G43 | The colour matrix that makes the words of a button without a tint vibrant, and whether they flip when the backdrop turns bright or dark. | The plain label colour of the current theme (2.14.8) | GB §3, §9 |
+| G44 | The tint of a prominent clear button that was given no colour. | Always give it a colour | GB §1, §9 |
+| G45 | How a tint's luminance is weighed, in the three rules that use it: black or white words, the words of a selected button, the gray of a switched-off tint. The reading gives the limits and not the weights. | The luma row of 2.5.5 on the encoded channels; for the contrast 1.05/(Y + 0.05) on linear ones. A choice | GB §3, §4 |
+| G46 | A round button whose image is not a symbol. The height of an icon in points, which the size of a round button needs. | The same rule, with the height of the app's own icon | GB §2, §9 |
+| G47 | What gives the back button its glass. | A round icon button of its own, 44 | GB §5, §9 |
+| G48 | How neighbouring pieces of glass merge. | 2.6.11: spacing 8, which is not a threshold | GB §5, §9 |
+| G49 | Buttons of a bar: springs and times in the navigation bar, the look of a named transition in the toolbar, who marks a button to animate its content. | They come and go as in [09-appear-disappear.md](09-appear-disappear.md); no other transition | GB §6, §9 |
+| G50 | SwiftUI: whether a disabled glass button still gets the touch; its own red for a destructive action. | No reaction, as in UIKit; the app's colour | GB §3, §4, §9 |
+| G51 | Bottom toolbar: what the scene test asks that can give 44 on a phone; how its margins combine with the safe area; that words and icon follow the navigation bar was not traced separately. | 48; the margins from the edge of the screen; the same words and icon | GB §2 |
+| G52 | The side margin of an inset list's block, and who sets the flag for wide margins on a page (2.14.13). | The page margin for both: 20, or 16 on a screen 320 wide | TY §6, Open |
+| G53 | Whether the small title is Headline or short Body: a line height of 22 or 20. One line centred in the bar looks the same. | 22 | TY §4, Open |
+| G54 | The word colours marked "–" in the element table of 14-text: the tint or the glass decides them. | The model's colours on glass (2.9.1, the table "Words and icon" in 13-buttons) | TY §4, Open |
 
-G1, G3, G5, G6, G7, G16, G18 to G21 and G27 to G41 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
+G1, G3, G5, G6, G7, G16, G18 to G21 and G27 to G54 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
 
 ## The control and its touch (S41 to S61)
 
@@ -63,7 +76,7 @@ These rows of the control source are open as a whole. Where one of them recorded
 
 | Cell | What is open | In force until then | Source |
 | --- | --- | --- | --- |
-| S41 | Which family, options, tint and membership a live button selects. A press changes none of the values of regular and clear glass (2.11.20) | Regular; the pressed look is the body, the lights and nothing else | CM:190, 230; IG §7 |
+| S41 | Which options and membership a live button selects. Family, flexibility and tint are read (2.12.2). A press changes none of the values of regular and clear glass (2.11.20) | Regular; the pressed look is the body, the lights and a small change of the words | CM:190, 230; IG §7; GB §1, §3 |
 | S42 | The live size of the material (as G7) | 48 for a control | CM:191, 231 |
 | S43 | The live luminance and its history (as G3) | None | CM:192, 232 |
 | S44 | Which optical values animate when a configuration changes, between which ends. For a press on regular or clear glass: none (2.11.20) | 2.6.18 where a value does change | CM:193, 233; IG §7 |
@@ -72,7 +85,7 @@ These rows of the control source are open as a whole. Where one of them recorded
 | S47, S48 | What the renderer does when two knots of an edge or blur ramp are equal | No epsilon and no step is invented; equal knots are not built | CM:196-197, 236-237 |
 | S49 to S51 | The live contour, its transform and its clip and antialiasing route | Main's outline path and its antialiasing | CM:198-200, 238-240 |
 | S52 to S54 | How the background is stored, sampled and scaled | Main's recording at resolution 1 to 0.5 | CM:201-203, 241-243 |
-| S55 to S57 | Answered for a button: which lights, their mask and their centre are 2.11.7 to 2.11.16. Left: how the soft edge of the local light falls off | GG-DiskBlur in [08-press.md](08-press.md) | CM:204-206, 244-246; IG §1 to §3 |
+| S55 to S57 | Answered for a button: which lights, their mask and their centre are 2.11.7 to 2.11.16. Left: G42 | GG-DiskBlur | CM:204-206, 244-246; IG §1 to §3 |
 | S58 to S60 | Answered for a button: colour and blend are 2.11.10, with no texture. Left: the live dodge level (G34), and the prepared image and its destination in the renderer | The adapters of [08-press.md](08-press.md) | CM:207-209, 247-249; IG §2 |
 | S61 | A comparison of the drawn result with public footage | None has been made | CM:210, 250 |
 

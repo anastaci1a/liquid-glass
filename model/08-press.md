@@ -28,8 +28,8 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | 2.11.3 | **Lift.** Held scale (L + lift)/L on both axes, 1 at rest: a round button of 48 goes to 1.33. The whole button grows, words and icon too. The lift is part of the body scale; it has no spring of its own | settled | IG §1; CM:78 |
 | 2.11.4 | **Springs.** Lift, pull and movement add up to one target of scale and shift. It is followed on the tracking spring while the finger is down and on the free spring after, impulse 0 | settled | IG §1; E2 F06 |
 | 2.11.5 | **Pull of the finger.** T is the finger's travel from its first point, U the same with the finger clamped to the bounds. On each axis e = abs(U)/(4 D) + (abs(T) − abs(U))/D. Sideways: scaleX + e, scaleY − e, shift e W towards the finger. Up or down: scaleY + e, scaleX − e, shift e H | settled | IG §1; E2 F02 |
-| 2.11.6 | **Movement of the button itself**, when it is scrolled or carried. n = acceleration/10000, filtered as in 2.10.6. For a side X: lo = max(.9, 1 − m/X), hi = min(1.1, 1 + m/X). Sideways: a = soft(1 + n (hi − 1)) with W, b = soft(1 + n (lo − 1)) with H, soft as in 2.10.6; add a − 1 to scaleX, b − 1 to scaleY and .2 W (1 − a) to the shift. Up or down: axes swapped | settled; m of large glass open (G41) | IG §1; E2 F03 to F05, I01 to I06 |
-| 2.11.7 | **Two lights**, both white. The broad light fills the shape. The local light is a soft disc in a square of side min(1.5 s, 160), its radius half the side | settled | IG §2; S56, CM:205 |
+| 2.11.6 | **Movement of the button itself**, when it is scrolled or carried. n = acceleration/10000, filtered as in 2.10.6. m is the movement limit, 10 (table "By size"). For a side X: lo = max(.9, 1 − m/X), hi = min(1.1, 1 + m/X). Sideways: a = soft(1 + n (hi − 1)) with W, b = soft(1 + n (lo − 1)) with H, soft as in 2.10.6, with its own m = (hi − lo)/3; add a − 1 to scaleX, b − 1 to scaleY and .2 W (1 − a) to the shift. Up or down: axes swapped | settled; m of large glass open (G41) | IG §1; E2 F03 to F05, I01 to I06 |
+| 2.11.7 | **Two lights**, both white. The broad light fills the shape. The local light is a soft disc in a square of side min(1.5 s, 160), its radius half the side | settled; how its soft edge falls off open (G42) | IG §2; S56, CM:205 |
 | 2.11.8 | **Mask.** Both are cut to the button's own shape, with its corner radii and curve | settled | IG §2 |
 | 2.11.9 | **Order.** Glass with its edge light, words and icon, broad light, local light on top | settled; read for a configured `UIButton` | IG §2 |
 | 2.11.10 | **Colour.** out = (1 − a) D + a · clamp(M D, −.75, 1), D what is already drawn, its colour taken straight for M, a = strength · mask. M is a YCC triple (2.5.5), hue 0: broad (.05, 1.05, 1.2), local (0, 1, 1.5) after a dodge of level q (2.5.6). No texture and no noise | settled | IG §2; S58, CM:126, 207 |
@@ -42,8 +42,8 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | 2.11.17 | **Scrolling.** The press neither blocks other gestures nor is blocked by them | settled | IG §3 |
 | 2.11.18 | **Neighbours** get nothing: each piece has its own light, cut to itself, and takes only touches inside itself. No falloff is built. They change only where the grown body touches or merges with them through the shared outline | settled; the merging: settled law, input open | IG §4 |
 | 2.11.19 | **Several icons in one pill.** The pill swells as one, with one local light under the finger and the broad light, both over the icons. An icon has no scale or light of its own. The touched icon dims at once, with strength .2 in light and .4 in dark, and comes back over .47 s; slid off, it loses its highlight while the pill stays lit and grown | settled; the icon's dimming and sliding off: settled law, input open (G35) | IG §5 |
-| 2.11.20 | **Optics.** A press changes no value of the regular or clear recipe. Only the recipe of the focus ring reads the pressed state, and a finger on a phone does not select it. An app can still change its own tint or colours | settled; traced, not executed | IG §7 |
-| 2.11.21 | **Switched off.** No lights with Reduce Highlighting Effects; no interaction at all where flexible glass is not allowed | settled | IG §1 |
+| 2.11.20 | **Optics.** A press changes no value of the regular or clear recipe. Only the recipe of the focus ring reads the pressed state, and a finger on a phone does not select it. An app can still change its own tint or colours. The words of a plain or clear glass button do change: "The same, pressed" in [13-buttons.md](13-buttons.md) | settled; traced, not executed | IG §7; GB §3 |
+| 2.11.21 | **Switched off.** No lights with Reduce Highlighting Effects; no interaction at all where flexible glass is not allowed. A button that is itself switched off: 2.12.11 | settled | IG §1 |
 | 2.11.22 | **SwiftUI's interactive glass** has the same interaction and defaults | settled law, input open: how it draws its light (G39) | IG §1 |
 
 | By size | L below 120 | L from 120 |
@@ -66,8 +66,9 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | --- | --- | --- |
 | Button, every glass style | Yes | settled |
 | Group in the navigation bar | Yes (2.11.19) | settled |
-| Group in a bottom toolbar | As in the navigation bar | open (G36) |
+| Group in a bottom toolbar, a pill of its own (2.13.2) | As in the navigation bar | open (G36) |
 | Platter of the tab bar | Yes; its mark has its own rows (2.10.1) | settled |
+| Floating tab bar and floating sidebar | Yes | settled; from IG's list of places where the interaction is switched on |
 | Accessory of the tab bar | Yes | settled |
 | Background of a segmented control | Yes | settled |
 | Button of a search bar | Yes | settled |
@@ -138,19 +139,19 @@ The menu pulse root: normalization 8000, points 50 and 32, drift ratio .7, conta
 
 ## The mark of the chosen tab under a finger
 
-The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as the mark again. Springs are ζ/r in seconds. W is the platter's width, w the width and x the left edge of a tab's frame (2.8.8), p the shown progress of the lift.
+The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as the mark again. Springs are ζ/r in seconds. W is the platter's width, f the width and x the left edge of a tab's frame (2.8.8: f = w + 40, with w the item's own width), p the shown progress of the lift.
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.10.1 | **Start.** At touch down, with no time or distance threshold, on any enabled tab; only the finger's x counts, and where two tabs overlap the chosen one wins. On another tab, or a plain tap, the mark lifts and travels there at once. With Reduce Motion it moves and never lifts. Not while the bar is being customized. On the minimized bar only a touch on the collapsed platter begins | settled; the minimized bar: settled law, input open (G33) | TL §1 |
 | 2.10.2 | **Lift and release.** All on one spring 1/.25, impulse 0, all starting together: the table below | settled | TL §2 |
 | 2.10.3 | **Landing.** When no tab is highlighted, the shown centre is less than 8 from its target and .22 s have passed since the lift began | settled | TL §2 |
-| 2.10.4 | **Following.** a = (finger x − tab x)/w at touch down, .5 once the finger has crossed to another tab. Mark x = clamp(finger x, a w, W − (1 − a) w) − a w, with w of the tab under the finger; y stays the tab's | settled | TL §3 |
+| 2.10.4 | **Following.** a = (finger x − tab x)/f at touch down, .5 once the finger has crossed to another tab. Mark x = clamp(finger x, a f, W − (1 − a) f) − a f, with f of the tab under the finger; y stays the tab's | settled | TL §3 |
 | 2.10.5 | **Springs of the following.** Finger moving: centre .85/.2, size .85/.3. Touch down, release or set by code: centre .85/.4, size .85/.6. Cancel: centre .85/.4. Reduce Motion: both .9/.2 | settled; the size while lift and following both write it open (G29) | TL §3, Open |
 | 2.10.6 | **Stretch**, from the acceleration of the shown centre, not from its speed; the touch alone gives none. e(new, old) = .3 new + .7 old is applied to position, then velocity, then acceleration; the state resets after a gap above .05 s. q = acceleration x/2500, signed, + to the right. scaleX = soft(1 + .15 q), scaleY = soft(1 − .25 q), shift x = .2 · width · (1 − scaleX). soft(s) = s from lo = .75 to hi = 1.15; above, hi + m tanh(.55 (s − hi)/m); below, lo + m tanh(.55 (s − lo)/m); m = (hi − lo)/3, so .617 and 1.283 are never passed. The result is sprung 1/.5 at rest, .9/.5 while tracking. Values for the lifted height 70 | settled; read, not confirmed on a device: left and right differ (G28) | TL §3 |
 | 2.10.7 | **Stretch at another height.** t = clamp((min(width, height) − 37)/33, 0, 1) blends lo .9 → .75, hi 1.1 → 1.15, 2000 → 2500, rest spring .56/.444 → 1/.5, tracking .56/.444 → .9/.5. It runs only where the flexible-glass check allows it, which includes phones | settled; where it runs: settled law, input open (G33) | TL §3 |
 | 2.10.8 | **Between tabs and at the ends.** No snapping while held. Hard stop at 0 and W, 4 beyond an end tab's own place, no rubber band; only the spring overshoots | settled | TL §4 |
-| 2.10.9 | **Two sets of words and icons.** The bar's set ignores selection and is cut out under the mark, also at rest; the mark shows a second set, always in the selected colours. No colour fades in time: the edge of the mark passes over the glyph | settled | TL §4 |
+| 2.10.9 | **Two sets of words and icons.** The bar's set ignores selection, except while the bar is being customized, and is cut out under the mark, also at rest; the mark shows a second set, always in the selected colours. No colour fades in time: the edge of the mark passes over the glyph | settled | TL §4 |
 | 2.10.10 | **Choosing.** On lift only: the highlighted tab. On the tab already chosen it is a second tap if x never moved 4 or more, else nothing. Off the bar x still picks; if it hits none, the last tab stays. Within 8 of the window's edge or outside, without having moved 8 sideways or 8 up, or on cancel: nothing is chosen. The bar's own code sends no haptics | settled; haptics from elsewhere open (G33) | TL §5 |
 
 | Property (2.10.2) | At rest → lifted |
@@ -170,7 +171,7 @@ The laws are 2.11.7 to 2.11.16. Here is what the older sources add.
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.2.15 | **Touch glow white parameter.** 0.75 for clear, avplayer, Control Center and dock; a separate avplayer equality selects 0.5 | settled | GV:240; E3 P01, P02 |
-| 2.6.19 | Interaction: an interactive effect "scales and bounces" and is lit from within. These belong to the press and glow slices of the canonical model, not to the variant; only the per-variant glow parameter is recorded here (2.2.15). | settled | GV:365; W13 q5; W12 q4; CM S1b-FluidPress, S1b-TouchGlow |
+| 2.6.19 | Interaction: an interactive effect "scales and bounces" and is lit from within (their words; the order is 2.11.9). These belong to the press and glow slices of the canonical model, not to the variant; only the per-variant glow parameter is recorded here (2.2.15). | settled | GV:365; W13 q5; W12 q4; CM S1b-FluidPress, S1b-TouchGlow |
 
 - Local mask blur: sigma over .6 up to 8, support ceil(2.5 sigma), coefficients normalized to 16384 with 8192 added per pass; storage alignment 32/32. (settled law, input open; S56, CM:205)
 - The broad glow's alpha is reset only when the container has no window. The starting velocity of a new local glow is not known. (settled law, input open; S39, CM:188, 312, 314)
@@ -216,4 +217,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-For a button: G34, G35, G39 to G41, and how the soft edge of the local light falls off (GG-DiskBlur). For other surfaces: G36 to G38. For the mark of the chosen tab: G28, G29, G33. Hold-to-open continuity.
+For a button: G34, G35, G39 to G42. For other surfaces: G36 to G38. For the mark of the chosen tab: G28, G29, G33. Hold-to-open continuity.

@@ -41,7 +41,7 @@ How a piece of glass comes and goes, joins another, or changes shape. The popup 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.7.1 | Identity: no effect, content unaffected. | settled | GV:371; W4 q2 |
-| 2.7.2 | System glass switch off: buttons are gray, no glass material is requested. | settled | GV:372; CM S02, line 100 |
+| 2.7.2 | System glass switch off: no glass material is requested. A plain glass button is the gray button, a prominent one the filled button (CONFLICTS.md, item 22). | settled | GV:372; CM S02, line 100; GB §1 |
 | 2.7.3 | Reduce Transparency is a flag branch of each recipe (blur 35 / 50, no refraction, the face and fill helper of 2.0.5a), not a separate flat material. Published: it "makes Liquid Glass frostier and obscures more of the content behind it". | settled | GV:373; 2.0.5, 2.0.5a; W12 q20 |
 | 2.7.4 | The renderer's fallback blur radius 30 is used only on the fallback path. | settled | GV:374; E3 MATERIALS.md:170 |
 
@@ -64,4 +64,4 @@ What the control source adds to rows 2.6.3 to 2.6.11.
 
 ## Open here
 
-How a change that keeps its identity is animated (G5); where the animation starts (G6); matching of identities, scheduling and continuity (above).
+How a change that keeps its identity is animated (G5); where the animation starts (G6); matching of identities, scheduling and continuity (above); the merging of neighbouring glass (G48); the buttons of a bar as they come and go (G49; what is known is 2.13.13 to 2.13.15).

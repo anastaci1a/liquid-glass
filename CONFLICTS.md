@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28
 
-ED, PL, TL and IG as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB and TY as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -43,8 +43,13 @@ ED, PL, TL and IG as in model/README.md. Both sides stand; neither is smoothed o
 | 16 | How a pressed button is lifted | CM:301-304, 467: the lift is a spring of its own, .625/.27 down and .7/.5 up, with a hang time; chosen for the app | IG §1: the lift is part of the body scale, on the body's springs, with no hang time | IG for a button (2.11.2 to 2.11.4). CM's values are the lens's and stay for it alone. IG is later and read the button's own path |
 | 17 | How a held body follows the finger | CM:469: FP-FingerStrain, .05 · (dx² − dy²) clamped to −.22 … .12, and FP-FingerDrift, (sat(point) − .5) · size · max(0, liftScale − 1); choices | IG §1 and E2 F02: a pull from the finger's travel | The pull, 2.11.5. The two choices are dropped |
 | 18 | Dodge level of the local light when nothing is known about the brightness behind it | CM:504 (GG-BackdropLuma): always from the brightness, "no .45 fallback" | IG §2: a fallback exists, dark .85 and light .45; which case a live button is in was not read | The fallback until it is known (G34); GG-BackdropLuma waits |
-| 19 | Movement limit of large glass | IG §1: at most 10, and 5 for large | E2 P06: from 120 on, the blend by size covers named fields only, and the movement limit is not among them, so it stays 10 | Both; 10 in force (G41) |
+| 19 | Movement limit of large glass | IG §1: at most 10, and 5 for large | E2 P06: from 120 on, the blend by size covers named fields only, and the movement limit is not among them, so it stays 10; by the older size reading the other movement fields keep the values of the small preset, and the 5 belongs to a separate large one | Both; 10 in force (G41) |
 | 20 | Where the lift of 16 comes from | CM:155: supplied for the comparison, "not an inferred universal preset" | IG §1: the system's own value below 120, less above | 16 below 120, settled (S06), and the table "By size" in 08 |
+| 21 | The pill of a bottom toolbar on a phone | The model until now (G36, a point IG left open): the pill of the navigation bar, 44 high | GB §2: a pill of its own, 48 high, with its own paddings | GB (2.13.2). The other was an assumption, not a reading. Whether it answers a finger stays open (G36) |
+| 22 | A glass button with the system's glass switch off | GV:108, 372 and CM S02: gray, both kinds | GB §1: the plain kind gray, the prominent kind the filled button | GB (2.7.2): it is later and read each kind. That no glass is drawn is common to both |
+| 23 | What a press changes in a button | IG §7, as S41 had it: the body, the lights and nothing else | GB §3: the words of the plain and clear kinds change colour a little too | Both: IG speaks of the glass, whose values stay (2.11.20); the words are in 13-buttons |
+| 24 | Eight line heights of text styles (page / system) | Apple's public typography page: Title 1 xL 37, xxL 39, AX4 62; Headline AX4 56; Subheadline xxxL 28, AX2 37; Caption 1 AX1 28; Caption 2 AX2 30 | TY §1, the system's own table: 36, 38, 61; 51; 26, 36; 27; 29 | TY (14-text): it is what the system holds. Headline 51 looks like a slip, since Body has 56 at the same size. All sizes, weights and line heights at Large agree |
+| 25 | Line height of a button's words | GB §2: about 18 and 20.3, the usual ones, not read | TY §1, §4: the short styles, 18 and 20 | TY's line heights. They give 28, 34 and 50; the mark of these heights stays as GB has it |
 
 ## E. Looks like a conflict and is not
 
@@ -60,6 +65,9 @@ ED, PL, TL and IG as in model/README.md. Both sides stand; neither is smoothed o
 | A mark at rest that is not glass (2.8.7) against the selection lens (1.4.9) | The lens is there only while the mark is lifted |
 | Glass at rest drawn by the regular recipe against a pill that is only a fill (2.9.2) | The pill lies on the alert's glass; it has none of its own (1.4.14) |
 | Apple's talk (WWDC25, session 219) says the lens "moves in tandem with your interaction"; TL reads a spring (2.10.5) | The spring is short, .85/.2; the talk gives no number |
+| A switched-off accent pill turns gray (2.9.5); a switched-off prominent glass button keeps a faint gray made from its tint (2.12.10) | Two controls: the first is a fill on the alert's glass, the second is glass |
+| The touched icon in a pill dims by .2 or .4 (2.11.19); the words of a pressed button by the table in 13-buttons | Two controls: an icon inside a shared pill, and a button with its own glass |
+| A bottom toolbar item of 44 in the checks of the popup (10) against 48 (2.13.2) | The 44 is an input of the twin, from another build; no number is carried between them |
 | 428 checks of the twin with 4 notes | All four notes are about the fixture, which no stock app shows |
 
 App code cited by FS and GV was read at 9dee2270. The "On main" tables were made anew at c28744cf; differences there are changes in the app, not conflicts.
