@@ -12,7 +12,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 | Is the clear variant offered? | Yes, at its own step, with dimming 0.35 (the design guideline) over 0.30. Where: by the conditions of 1.4.6. Regular only until then. | 1.4.1 and the rows after it; GV:257, 258 |
 | Which black fill does the shadow have in light appearance? | .12. The unmerged shadow branch, which has .20, changes to it before it lands. | 2.1.9; CM:624, 630 |
 
-## The glass (G1 to G21, G27 to G33)
+## The glass (G1 to G21, G27 to G41)
 
 G22 to G26 are left free, because the popup's own list uses those numbers.
 
@@ -46,8 +46,16 @@ G22 to G26 are left free, because the popup's own list uses those numbers.
 | G31 | What the tab bar's scroll edge effect, pocket style 2, draws, and what the platter's smoothness of 6 does. | Neither is drawn | ED §3 |
 | G32 | The glass of an action sheet and its inline style; the buttons at the bottom of a sheet and inside menus and popovers; what a pressed row of an alert adds to the 0.4 opacity. | 2.9.1 to 2.9.9 for the alert only | PL Open |
 | G33 | For the tab lens: the flexible-glass check of each phone, the minimized bar, haptics sent from outside the tab bar's code, and how the bending of 9 for what lies below relates to the lens tuple (2.3.3). | Stretch on; no haptics | TL §3, §5, Open |
+| G34 | Which dodge level the local light of an ordinary button takes: whether the button has a live brightness of what is behind it (2.11.11). | Dark .85, light .45, which need no extra input | IG §2, Open |
+| G35 | What the touched icon in a pill of several does: its dimming is the law of the system's plain button, but the type of the inner button was not read, nor its tracking when the finger slides off (2.11.19). | The dimming of 2.11.19 | IG §5, Open |
+| G36 | Whether a group in a bottom toolbar uses the pill of the navigation bar. | It does | IG §6, Open |
+| G37 | Popover and sheet: one branch of the popover does not make its glass interactive, and which background a sheet has at which height was not read. | Interactive | IG §6, Open |
+| G38 | Whether the glass of an action sheet and of a banner answers a finger. A banner is drawn by another process. | Action sheet as the alert; banner not | IG §6, Open |
+| G39 | How SwiftUI draws the light of its interactive glass. | As 2.11.7 to 2.11.16 | IG §1, Open |
+| G40 | Which speed the body has when it is pressed again before it is at rest. The lights are read (2.11.16). | FP-Repress: position and speed are kept | IG, effect on FP-Repress |
+| G41 | Whether the movement limit m of 2.11.6 falls to 5 for large glass. CONFLICTS.md, item 19. | 10 at every size | IG §1; E2 P06 |
 
-G1, G3, G5, G6, G7, G16, G18 to G21 and G27 to G33 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
+G1, G3, G5, G6, G7, G16, G18 to G21 and G27 to G41 need a read on a live reference device or a new static trace. G2, G4, G8 and G17 can be narrowed from recordings once there is a candidate value. G9 needs the tab seed's field values from the owner of that proof. (GV:520)
 
 ## The control and its touch (S41 to S61)
 
@@ -55,17 +63,17 @@ These rows of the control source are open as a whole. Where one of them recorded
 
 | Cell | What is open | In force until then | Source |
 | --- | --- | --- | --- |
-| S41 | Which family, options, tint and membership a live button selects, and which values change when it is pressed | Regular; the pressed look is the body, the glow and nothing else | CM:190, 230 |
+| S41 | Which family, options, tint and membership a live button selects. A press changes none of the values of regular and clear glass (2.11.20) | Regular; the pressed look is the body, the lights and nothing else | CM:190, 230; IG §7 |
 | S42 | The live size of the material (as G7) | 48 for a control | CM:191, 231 |
 | S43 | The live luminance and its history (as G3) | None | CM:192, 232 |
-| S44 | Which optical values animate on a press, between which ends | 2.6.18 where a value does change | CM:193, 233 |
+| S44 | Which optical values animate when a configuration changes, between which ends. For a press on regular or clear glass: none (2.11.20) | 2.6.18 where a value does change | CM:193, 233; IG §7 |
 | S45 | The start value and velocity of those animations when interrupted | Value kept, no optical velocity | CM:194, 234 |
 | S46 | The clock and the delay with which a press reaches the material | One monotonic clock; no added delay | CM:195, 235 |
 | S47, S48 | What the renderer does when two knots of an edge or blur ramp are equal | No epsilon and no step is invented; equal knots are not built | CM:196-197, 236-237 |
 | S49 to S51 | The live contour, its transform and its clip and antialiasing route | Main's outline path and its antialiasing | CM:198-200, 238-240 |
 | S52 to S54 | How the background is stored, sampled and scaled | Main's recording at resolution 1 to 0.5 | CM:201-203, 241-243 |
-| S55 to S57 | Which glow a live control gets, its mask, and its centre while the finger moves or lets go | The glow of [08-press.md](08-press.md) | CM:204-206, 244-246 |
-| S58 to S60 | The glow's prepared image, its destination and its final blend | The adapters of [08-press.md](08-press.md) | CM:207-209, 247-249 |
+| S55 to S57 | Answered for a button: which lights, their mask and their centre are 2.11.7 to 2.11.16. Left: how the soft edge of the local light falls off | GG-DiskBlur in [08-press.md](08-press.md) | CM:204-206, 244-246; IG §1 to §3 |
+| S58 to S60 | Answered for a button: colour and blend are 2.11.10, with no texture. Left: the live dodge level (G34), and the prepared image and its destination in the renderer | The adapters of [08-press.md](08-press.md) | CM:207-209, 247-249; IG §2 |
 | S61 | A comparison of the drawn result with public footage | None has been made | CM:210, 250 |
 
 ## Inputs with no known live value
@@ -79,7 +87,7 @@ The settings and device rows are in [00-shared.md](00-shared.md). These are the 
 | BR35 Host type | app-hosted | app-hosted direct-caller witness (RA011) |
 | BR38 Resolved flags F[6] (shadow amount/blur) and F[22] (radius) | clear | producer unrecovered (G01); trace with S41 inputs |
 | BR39 Resolved flags F[1]/F[2] pairing ((F&6)==2) | F[1] set, F[2] clear (V0, and an ordinary surface in an active window) | a later writer of the elevation trait; the live activity value (G18) |
-| BR46 S38 configuration update animated versus direct | deferred press-down appears to take the direct block | static highlight → configuration writer trace (S41) and our own captures |
+| BR46 S38 configuration update animated versus direct | appears to be direct; for regular and clear glass a press leaves nothing to animate (2.11.20) | static highlight → configuration writer trace (S41) and our own captures |
 | BR47 Configuration delivery timing | unknown | our own side-by-side captures (S44/S46 live joins) |
 | BR51 Current-state presence and global enable | unknown | static action construction → AnimationBox trace (S44/S45) |
 | BR52 Interaction byte in configuration equality | runtime input | configuration delta beyond interactionState (highlight → configuration writer) and primary regular family × interaction byte → Parameters → eleven keys (S41/S44) |
@@ -90,7 +98,6 @@ The settings and device rows are in [00-shared.md](00-shared.md). These are the 
 | BR70 Analytic versus cached/generic mask route | unknown | S51 join after S50 root composition |
 | BR71 Mask/texture storage route | unknown | S52 join (actual prepared texture route, effective depth and native upload) |
 | BR72 Sampler governance | unknown | S53 join (dedicated AIR pair to the final sampler; no generic bind_image substitution) |
-| BR81 Glow local versus broad | unknown | S55 activation join (caller propagation) |
 | BR84 Glow channel decomposition | false at callback entry | callback-body execution and point transition/tick (S57) |
 | BR89 Prepared image slot | unknown | S58 joins after S59 topology |
 | BR91 Parent attachment lending | unknown | E-D03 rungs |
@@ -108,5 +115,3 @@ The settings and device rows are in [00-shared.md](00-shared.md). These are the 
 | BR139 Destination format source | unknown | S52/S60 joins |
 | BR141 Auxiliary-mask flag | unknown | bind the live flag (S56) |
 | BR142 Single-filter reduction eligibility | unknown | S58 route eligibility join |
-| BR143 Glow texture selector and noise | unknown | S60 selected filter/shader join |
-| BR144 Local glow mask route | unknown | S56 whole-chain mask emitter execution |

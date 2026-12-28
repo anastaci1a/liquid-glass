@@ -27,7 +27,7 @@ The parts are numbered in the order in which they are built. Each one states its
 | [05 Adaptation](model/05-adaptation.md) | Light, dark, brightness behind the glass, accessibility |
 | [06 Size](model/06-size.md) | The same recipe at another size |
 | [07 Clear and tint](model/07-clear-and-tint.md) | Clear glass, dimming, tint |
-| [08 Press](model/08-press.md) | Springs, swelling, the glow under a finger, the mark of a tab bar as it is dragged |
+| [08 Press](model/08-press.md) | What a button does under a finger, which surfaces answer one, springs, the mark of a tab bar as it is dragged |
 | [09 Appear and disappear](model/09-appear-disappear.md) | Coming, going, joining |
 | [10 Popup](model/10-popup.md) | The menu that grows from its button, frame by frame |
 | [11 Families](model/11-families.md) | Controls, slider, loupe, tab bar, buttons of an alert and derived recipes |
@@ -55,7 +55,7 @@ The popup motion also exists as a program, the twin. It prints every frame of th
 cd model/twin && node reference-twin.js | cmp - reference-twin.out
 ```
 
-`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). Three readings of iOS 26 were added later, on 2026-12-28; what they contradict is in CONFLICTS.md too, and the script does not check them. Those three documents are not in this repository, so that check runs only where they are.
+`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). Four readings of iOS 26 were added later, on 2026-12-28; what they contradict is in CONFLICTS.md too, and the script does not check them. Those three documents are not in this repository, so that check runs only where they are.
 
 ## How it changes
 

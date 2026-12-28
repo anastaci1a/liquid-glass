@@ -58,7 +58,7 @@ What the control source adds to rows 2.6.3 to 2.6.11.
 - The two container globals of 2.6.11 can change at run time, and the spacing is not a threshold for joining shapes. (settled, CM:326)
 - Not known: how identities are matched and scheduled, in which coordinates pulse and kick are applied, and whether speed and clock carry over from holding to opening. (open, CM:327, 339, 351)
 
-- On press-down the guard of 2.6.17 appears to fail, because an accepted touch clears the content-animation flag before the delayed configuration arrives; the change is then direct, not animated. The live path is not known. (open; S38, CM:187, BR46, BR47)
+- On press-down the guard of 2.6.17 appears to fail, because an accepted touch clears the content-animation flag before the delayed configuration arrives; the change is then direct, not animated. The live path is not known. For regular and clear glass it does not matter: a press changes none of their values (2.11.20). (open; S38, CM:187, BR46, BR47)
 
 - A tapped button that never showed its highlight keeps it until .12 s after touch down. (settled law, input open; S46, CM:195)
 

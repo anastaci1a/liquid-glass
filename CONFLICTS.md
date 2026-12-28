@@ -34,12 +34,17 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28
 
-ED, PL and TL as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL and IG as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
 | 14 | How much darker than its glass the gray pill of an alert is, light appearance | PL, by the reading: 0.12, 31 levels of 255 | PL, in the reference pictures: about 17 levels, closer to the flat fill of 2.9.10; where the pictures were made is unknown | 2.9.2 as read, its amount open (G27) |
 | 15 | The highlight with Button Shapes on | GV:203, 239 (2.1.22, 2.2.14): the highlight stays, with spread π, amount 0.2 in light, other colours and opacities | ED: a white stroke one pixel wide, with the key's opacity, replaces it | Both: 2.1.22 and 2.2.14 are what the recipe writes, 2.1.11f what the layer draws. Whether the other values of the recipe show anywhere is not known |
+| 16 | How a pressed button is lifted | CM:301-304, 467: the lift is a spring of its own, .625/.27 down and .7/.5 up, with a hang time; chosen for the app | IG §1: the lift is part of the body scale, on the body's springs, with no hang time | IG for a button (2.11.2 to 2.11.4). CM's values are the lens's and stay for it alone. IG is later and read the button's own path |
+| 17 | How a held body follows the finger | CM:469: FP-FingerStrain, .05 · (dx² − dy²) clamped to −.22 … .12, and FP-FingerDrift, (sat(point) − .5) · size · max(0, liftScale − 1); choices | IG §1 and E2 F02: a pull from the finger's travel | The pull, 2.11.5. The two choices are dropped |
+| 18 | Dodge level of the local light when nothing is known about the brightness behind it | CM:504 (GG-BackdropLuma): always from the brightness, "no .45 fallback" | IG §2: a fallback exists, dark .85 and light .45; which case a live button is in was not read | The fallback until it is known (G34); GG-BackdropLuma waits |
+| 19 | Movement limit of large glass | IG §1: at most 10, and 5 for large | E2 P06: from 120 on, the blend by size covers named fields only, and the movement limit is not among them, so it stays 10 | Both; 10 in force (G41) |
+| 20 | Where the lift of 16 comes from | CM:155: supplied for the comparison, "not an inferred universal preset" | IG §1: the system's own value below 120, less above | 16 below 120, settled (S06), and the table "By size" in 08 |
 
 ## E. Looks like a conflict and is not
 

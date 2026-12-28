@@ -11,7 +11,7 @@
 | **5. Light and dark** (glass reacting to what is behind it) | The rules, yes. Not known: how the brightness behind a real button is measured. | No |
 | **6. Size** (bigger glass looks thicker) | Yes | No, one look for nearly all sizes |
 | **7. Clear glass and tint** | The recipes, yes. Two official numbers disagree on how much to darken behind clear glass; LEAD chose 0.35, the design guideline, over 0.30. | No clear glass. Tint is a plain colour. |
-| **8. Press** (swelling and light under the finger) | Yes for the movement, and since 2026-12-28 also for the mark of a tab bar when a finger drags it. The light is partly simplified. | The movement, yes. The light has the right size and timing, but not the right colour, and it follows the finger too slowly. |
+| **8. Press** (swelling and light under the finger) | Yes, since 2026-12-28 for the whole press: how a button grows, follows the finger, lights up and lets go, and the mark of a tab bar when a finger drags it. Not known: how strong the spot of light is on a normal button. | Partly. The button grows, but does not follow the finger as iOS does. The light has the right size and timing, but not the right colour; it follows the finger too slowly and does not spread as it fades. |
 | **9. Appearing and disappearing** | Partly. Fading, blur and scale are known; whether anything else changes is not. | No, a simpler effect |
 | **10. Menu growing out of its button** | Yes, down to each frame, with a program that proves the numbers | Written, but not switched on, and without its own lens effect |
 
@@ -20,10 +20,12 @@
 - **Decided by LEAD on 2026-12-25** (one-model-questions-1225; choices, not facts we found): controls, sliders and menus keep the normal button's recipe until each gets its own glass step. Clear glass will be offered, at its own step. The two numbers in rows 4 and 7 above are part of the same decision.
 - **Needs a look at a real device:** how brightness is measured, a few hidden switches, and the exact size unit. Until then the app keeps the normal case.
 - **No value is made up.** Where we do not know, the model says so and says what the app does meanwhile. One assumption is in use everywhere: one size unit of the model is one unit of our screen layout.
-- **Read on 2026-12-28:** the bright line, the tab bar and the buttons of an alert. The mark of the chosen tab is not glass until you touch it. A button in an alert is a colour on the glass, not a second glass.
+- **Read on 2026-12-28:** the bright line, the tab bar, the buttons of an alert, and glass under a finger. The mark of the chosen tab is not glass until you touch it. A button in an alert is a colour on the glass, not a second glass. A pressed button grows by the same 16 points whatever its size, up to 120; two lights lie over its words and icon, and the glass beside it gets none.
 - **Still open from those readings:**
   - The gray button of an alert in light mode is about 17 levels darker than its glass in the reference pictures, and 31 by the reading.
   - By the reading, the tab lens does not stretch the same way to the left and to the right. No device has confirmed it.
   - The lens grows by 8 points on every side. How that growth arrives during a drag is not known.
+  - The spot of light under the finger can follow one of two rules. We build the one that needs no measuring.
+  - Toolbars at the bottom, action sheets and banners were not read. Until they are, the first two answer a finger and banners do not.
 
 The app also has things the model does not: your sliders for blur, white tint, contrast and depth, and the frosted surfaces. You decided on 2026-12-25 that all glass sliders go. They are removed together, before step 1, each at today's default. The choice between Normal and None stays, and so does the setting for the menu's motion. The user choices the real system offers (clear or tinted, less transparency, more contrast, borders) come with the steps that support them. The frosted surfaces keep their look.

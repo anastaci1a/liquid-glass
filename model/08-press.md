@@ -1,6 +1,6 @@
 # Press response
 
-What happens while a finger is on the glass: the body swells, follows the finger a little and is lit from within. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10.
+What happens while a finger is on the glass: the body swells, follows the finger a little and is lit. The rows 2.11.1 to 2.11.22 are the button, whole; the sections after them hold the numbers they point to and what the app chose. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10.
 
 ## On main at c28744cf
 
@@ -8,13 +8,78 @@ What happens while a finger is on the glass: the body swells, follows the finger
 | --- | --- | --- |
 | Spring solver (P1) | Yes, analytic: `ui/GlassMomentum.kt:41-78`, finish test `:89-91` | nothing |
 | Small preset .375/.4 free and .625/.262 tracking (S08, S09) | Yes: `ui/spec/FlexSpec.kt:8` | nothing |
-| Preset by size, boundary 120 dp (FP-BodySelection) | Yes: `ui/spec/FlexSpec.kt:9-14` | nothing |
-| Lift 16 on the body (S06, S07) | Yes where a body override is passed: `ui/GlassActionButton.kt:41` | nothing |
+| Preset by size, boundary 120 dp (table "By size" below) | Yes: `ui/spec/FlexSpec.kt:9-14` | nothing |
+| Lift on the body (2.11.3) | Yes where a body override is passed, always 16: `ui/GlassActionButton.kt:41`, `ui/LiquidGlass.kt:277` | The smaller lift of large glass |
+| Finger pull and movement (2.11.5, 2.11.6) | No, another strain: `ui/GlassMomentum.kt:135-156` | All of it |
 | Glow size .75 of the short side, at most 80 dp radius (GG-DiskBlur) | Yes: `ui/spec/FlexSpec.kt:19-27` | The disk mask and its blur |
 | Glow show .1 and hide .5 (S57) | Yes: `ui/spec/FlexSpec.kt:19-27`, targets `ui/GlassMomentum.kt:106-114` | nothing |
-| Glow follows the finger at .0015 (GG-SmoothedPoint) | No, a fixed .15: `ui/spec/FlexSpec.kt:19-27` | The smoothed follow |
-| Glow colour from what is behind (GG-BackdropLuma, GG-SDRMatrix) | No, a white tone at gain .12: `ui/GlassRimCache.kt:60-70` | All of it |
-| Separate lift coordinate and drift (S1b-FluidPress) | No | All of it |
+| Spot halves and widens after 50 of travel, grows on release (2.11.14, 2.11.16) | No: `ui/GlassMomentum.kt:106-114` | All of it |
+| Glow follows the finger at .0015 (2.11.13) | No, a fixed .15: `ui/spec/FlexSpec.kt:19-27` | The smoothed follow |
+| Glow colour (2.11.10, 2.11.11) | No, a white tone at gain .12: `ui/GlassRimCache.kt:60-70` | All of it |
+
+## A button under a finger
+
+W and H are the button's size, L its longer and s its shorter side, all unscaled. Springs are ζ/r in seconds, solved as below. What changes with size is in the table after the rows.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.11.1 | **Which glass.** Glass, prominent, clear and prominent clear buttons and every `UIGlassEffect` with `isInteractive` take the same interaction, with contact, movement, lift and flex on. Prominent adds only the tint. None of them takes the lens of 1.4.9 | settled | IG §1 |
+| 2.11.2 | **Start.** At touch down, with no hang time | settled | IG §1 |
+| 2.11.3 | **Lift.** Held scale (L + lift)/L on both axes, 1 at rest: a round button of 48 goes to 1.33. The whole button grows, words and icon too. The lift is part of the body scale; it has no spring of its own | settled | IG §1; CM:78 |
+| 2.11.4 | **Springs.** Lift, pull and movement add up to one target of scale and shift. It is followed on the tracking spring while the finger is down and on the free spring after, impulse 0 | settled | IG §1; E2 F06 |
+| 2.11.5 | **Pull of the finger.** T is the finger's travel from its first point, U the same with the finger clamped to the bounds. On each axis e = abs(U)/(4 D) + (abs(T) − abs(U))/D. Sideways: scaleX + e, scaleY − e, shift e W towards the finger. Up or down: scaleY + e, scaleX − e, shift e H | settled | IG §1; E2 F02 |
+| 2.11.6 | **Movement of the button itself**, when it is scrolled or carried. n = acceleration/10000, filtered as in 2.10.6. For a side X: lo = max(.9, 1 − m/X), hi = min(1.1, 1 + m/X). Sideways: a = soft(1 + n (hi − 1)) with W, b = soft(1 + n (lo − 1)) with H, soft as in 2.10.6; add a − 1 to scaleX, b − 1 to scaleY and .2 W (1 − a) to the shift. Up or down: axes swapped | settled; m of large glass open (G41) | IG §1; E2 F03 to F05, I01 to I06 |
+| 2.11.7 | **Two lights**, both white. The broad light fills the shape. The local light is a soft disc in a square of side min(1.5 s, 160), its radius half the side | settled | IG §2; S56, CM:205 |
+| 2.11.8 | **Mask.** Both are cut to the button's own shape, with its corner radii and curve | settled | IG §2 |
+| 2.11.9 | **Order.** Glass with its edge light, words and icon, broad light, local light on top | settled; read for a configured `UIButton` | IG §2 |
+| 2.11.10 | **Colour.** out = (1 − a) D + a · clamp(M D, −.75, 1), D what is already drawn, its colour taken straight for M, a = strength · mask. M is a YCC triple (2.5.5), hue 0: broad (.05, 1.05, 1.2), local (0, 1, 1.5) after a dodge of level q (2.5.6). No texture and no noise | settled | IG §2; S58, CM:126, 207 |
+| 2.11.11 | **Dodge level q.** Clear, video, Control Center and dock: 2.2.15. With a tint of luminance Y: p = Y^1.25, q = .7 (1 − p) + .25 p. With the brightness Y behind the glass known: the same with .9 for .7. With neither: dark .85, light .45 | settled law, input open (G34): in force dark .85, light .45 | IG §2 |
+| 2.11.12 | **The lights come up** at touch down, the local one at the finger, clamped to the bounds: strength 0 → full, scale 1, on 1/.1 | settled | IG §3; S57, CM:206 |
+| 2.11.13 | **Following.** The centre goes to the clamped finger point on 1/.15 tracking, whose displayed response is .0015: practically at once | settled | IG §3; S57, CM:206, 315 |
+| 2.11.14 | **After more than 50 of raw travel** the local light goes to half its strength and scale 2, on 1/.5, and stays so for the rest of the touch. The broad light does not change | settled | IG §3; S57, CM:206 |
+| 2.11.15 | **Leaving the shape** ends nothing: the local light waits at the nearest edge, the button stays grown, the pull goes on | settled | IG §3 |
+| 2.11.16 | **Release, cancel and failure** are one path. The body goes to rest on the free spring. On 1/.5 the broad light goes to 0, the local one to 0 and scale 4, then it is removed. A new press starts a new local light while the old one still fades | settled; the body's speed on a new press open (G40) | IG §3; S57, CM:206 |
+| 2.11.17 | **Scrolling.** The press neither blocks other gestures nor is blocked by them | settled | IG §3 |
+| 2.11.18 | **Neighbours** get nothing: each piece has its own light, cut to itself, and takes only touches inside itself. No falloff is built. They change only where the grown body touches or merges with them through the shared outline | settled; the merging: settled law, input open | IG §4 |
+| 2.11.19 | **Several icons in one pill.** The pill swells as one, with one local light under the finger and the broad light, both over the icons. An icon has no scale or light of its own. The touched icon dims at once, with strength .2 in light and .4 in dark, and comes back over .47 s; slid off, it loses its highlight while the pill stays lit and grown | settled; the icon's dimming and sliding off: settled law, input open (G35) | IG §5 |
+| 2.11.20 | **Optics.** A press changes no value of the regular or clear recipe. Only the recipe of the focus ring reads the pressed state, and a finger on a phone does not select it. An app can still change its own tint or colours | settled; traced, not executed | IG §7 |
+| 2.11.21 | **Switched off.** No lights with Reduce Highlighting Effects; no interaction at all where flexible glass is not allowed | settled | IG §1 |
+| 2.11.22 | **SwiftUI's interactive glass** has the same interaction and defaults | settled law, input open: how it draws its light (G39) | IG §1 |
+
+| By size | L below 120 | L from 120 |
+| --- | --- | --- |
+| Lift | 16 | 16 → 4 by s |
+| Broad light, full strength | 1 | 1 → 0 by s |
+| Local light, full strength | 1 | .3 → .2 by s |
+| Pull, D | 2000 | 6000 → 24000 by s |
+| Movement, m | 10 | 5 for large glass by IG; in force 10 (G41) |
+| Free spring | S08 | S08 → .6/.36 by L |
+| Tracking spring | S09 | S09 → .625/.314 by L |
+
+"By s" and "by L" blend with t = clamp((s − 44)/(160 − 44), 0, 1), or the same with L. (settled; IG §1; S55, CM:204) So a pill 48 high and 120 or longer has a local light of about .30 and a broad light of about .97.
+
+## Which surfaces answer a finger
+
+"Yes" is the interaction above, on the whole surface as one.
+
+| Surface | Answers | Tag |
+| --- | --- | --- |
+| Button, every glass style | Yes | settled |
+| Group in the navigation bar | Yes (2.11.19) | settled |
+| Group in a bottom toolbar | As in the navigation bar | open (G36) |
+| Platter of the tab bar | Yes; its mark has its own rows (2.10.1) | settled |
+| Accessory of the tab bar | Yes | settled |
+| Background of a segmented control | Yes | settled |
+| Button of a search bar | Yes | settled |
+| Search field | No | settled |
+| Menu | Its own kind: no lift, local light .5, no broad light, a pulse on the menu springs below | settled |
+| Rows of a menu | They highlight; no glass of their own was found | settled law, input open |
+| Popover, sheet | Yes | settled law, input open (G37) |
+| Alert | Yes, unless it is shown as a popover or its style rules glass out | settled |
+| Action sheet | As the alert | open (G38) |
+| Banners | No | open (G38) |
+
+(IG §6)
 
 ## Spring law (P1)
 
@@ -31,20 +96,19 @@ With y = x − T and a = c/2, return x = T + A y + B v and v = C y + D v. (settl
 - sinc(0) = 1. No near-critical band, no substeps, no cap on elapsed time. (settled, CM:74)
 - Retarget: keep x; add (2π/r_new)² · J · (T_new − T_previous) to v, with J the impulse in seconds. (settled, CM:76)
 - Finished when (T − x)² + (v c/k)² ≤ 10⁻⁶; then output the exact target and zero velocity. (settled, CM:76)
-- Body: with L the longer side and l the lift, the held scale is (L + l)/L and the rest scale 1. (settled, CM:78)
-- Body storage d = −.24 (b − 1)/(B − 1), optical depth .24 · tanh(d/.24), thickness exp(depth). (settled as main's storage, not a recovered law; CM:78, S18, S19)
+- Body storage d = −.24 (b − 1)/(B − 1), optical depth .24 · tanh(d/.24), thickness exp(depth). (settled as main's storage, not a recovered law: a press changes no optics, 2.11.20; CM:78, S18, S19)
 
 ## Values of the ordinary control
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| S06 | **Lift increment.** 16 logical units, explicitly supplied | approximation (chosen lift) | CM:155; C-A3; not an inferred universal preset |
-| S07 | **Body targets.** Rest 1; held 1.25 | settled | CM:156; conditional on S05/S06; E2 F01/F06 |
-| S08 | **Free body ζ / r.** .375 / .4 seconds | settled | CM:157; E2 P04; explicit Small selection is A |
-| S09 | **Tracking body ζ / r.** .625 / .262 seconds | settled | CM:158; E2 P04; Ultra-small inherits Small |
+| S06 | **Lift increment.** 16 logical units; for large glass less (2.11.3) | settled | CM:155; C-A3; IG §1 |
+| S07 | **Body targets.** Rest 1; held 1.25, the case of L = 64 (2.11.3) | settled | CM:156; E2 F01/F06; IG |
+| S08 | **Free body ζ / r.** .375 / .4 seconds | settled | CM:157; E2 P04; IG §1 |
+| S09 | **Tracking body ζ / r.** .625 / .262 seconds | settled | CM:158; E2 P04; IG §1 |
 | S10 | **Retarget impulses.** Ordinary and tracking 0 | settled | CM:159; P01/P04 inheritance |
 | S11 | **Smoothing / projection.** Four parameter-smoothing fields 0; smoothing/projection disabled | settled | CM:160; P01/P04; no extra filter |
-| S12 | **Tracking selection.** Active fixture uses tracking; ordinary release uses free | settled | CM:161; conditional; F06/P02/S01; C-A1 |
+| S12 | **Tracking selection.** Finger down uses tracking; release uses free | settled | CM:161; F06/P02/S01; C-A1; IG §1 |
 | S13 | **Mass / coefficients.** Unit mass; k=(2π/r)²; c=2ζ√k | settled | CM:162; S02 |
 | S17 | **Body stop.** Scale metric ≤10⁻⁶; exact target/zero v when eligible | settled | CM:166; metric / A clock eligibility; S05 and R4 |
 
@@ -54,10 +118,12 @@ S04 and S14 to S16 are choices of the comparison, not laws: enabled centred pres
 
 | Element | Free ζ/r/J | Tracking ζ/r/J | Boundary | Line |
 | --- | --- | --- | --- | --- |
-| Large flexible body | .6/.36 s/0 | .625/.314 s/0 | E2 P04; live selection open; P06 interpolates selected fields only | CM:290 |
+| Large flexible body | .6/.36 s/0 | .625/.314 s/0 | E2 P04; the far end of the blend from 120 on (2.11.4) | CM:290 |
 | Loupe body | 1/.5 s/0 | .9/.5 s/0 | E2 P04; not ordinary button | CM:291 |
 | Explicit small loupe | .56/.444 s/.032 s | .56/.444 s/.032 s | E2 P04; dynamic low endpoint does not inherit this impulse | CM:292 |
 | Menu pulse body | .5/.6 s/.016 s | .5/.15 s/.016 s | E2 P04/F07/P08; pulse target and live ownership separate | CM:293 |
+
+The lift of the lens alone. A button has neither this spring nor a hang time (2.11.3; CONFLICTS.md, item 16).
 
 | Parameter | Value | Boundary | Line |
 | --- | --- | --- | --- |
@@ -99,52 +165,43 @@ The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as
 
 ## Touch glow
 
+The laws are 2.11.7 to 2.11.16. Here is what the older sources add.
+
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.2.15 | **Touch glow white parameter.** 0.75 for clear, avplayer, Control Center and dock; a separate avplayer equality selects 0.5 | settled | GV:240; E3 P01, P02 |
 | 2.6.19 | Interaction: an interactive effect "scales and bounces" and is lit from within. These belong to the press and glow slices of the canonical model, not to the variant; only the per-variant glow parameter is recorded here (2.2.15). | settled | GV:365; W13 q5; W12 q4; CM S1b-FluidPress, S1b-TouchGlow |
 
-- Long side under 120: local 1, broad 1, travel 50. Otherwise t = clamp((short − 44)/(160 − 44), 0, 1), blending broad and local from 1 and .3 (small) to 0 and .2 (large); travel 50. (settled law, input open; S55, CM:204)
-- Local diameter D = min(1.5 · min(W, H), 160). (settled law, input open; S56, CM:205)
 - Local mask blur: sigma over .6 up to 8, support ceil(2.5 sigma), coefficients normalized to 16384 with 8192 added per pass; storage alignment 32/32. (settled law, input open; S56, CM:205)
-- Show 1/.1; hide and dissipate 1/.5; centre 1/.15 with tracking response .0015. Dissipating goes to half opacity at scale 2, hiding to 0 at scale 4. (settled law, input open; S57, CM:206)
-- Colour triples: broad (.05, 1.05, 1.2, 0), local (0, 1, 1.5, 0). (settled law, input open; S58, CM:207)
-- Composition: unpremultiply, colour matrix, clamp straight colour to [−.75, L], premultiply, then source over. (settled, CM:126)
-
-- A new local glow starts at alpha 0 at the supplied centre; the broad glow's alpha is reset only when the container has no window. Its starting velocity is not known. (settled law, input open; S39, CM:188, 312, 314)
-- **Main differs on the follow.** It uses a fixed .15 s for the centre. The .15 is only the requested response; the displayed one is the tracking response .0015. (CM:315)
+- The broad glow's alpha is reset only when the container has no window. The starting velocity of a new local glow is not known. (settled law, input open; S39, CM:188, 312, 314)
+- **Main differs on the follow.** It shows the requested .15 s of 2.11.13, not the displayed response. (CM:315)
 
 ## Approximations in force
 
-**Lift (S1b-FluidPress).** Approved, not on main. The lift is its own spring, with the base, large, target and hang values of the lens table above. (settled values, CM:467) The choices around them:
+**Body (S1b-FluidPress).** Approved, not on main. Its separate lift with a hang time, its strain and its drift do not hold for a button: 2.11.3 and 2.11.5 replace FP-FingerStrain and FP-FingerDrift, and the boundary of FP-BodySelection is now read (CONFLICTS.md, items 16 and 17). What is left:
 
 | Name | Choice | Tag | Source |
 | --- | --- | --- | --- |
-| FP-BodySelection | The 120 dp long-side boundary and main's normalization | approximation | CM:469 |
-| FP-Start | A fresh press starts at zero with a first interval of 0 | approximation | CM:469 |
-| FP-Repress | Keep position and speed, cancel the pending wait, apply only the impulse of the changed target | approximation | CM:469 |
-| FP-HangClock | Motion-scaled monotonic time, drag = 1/speed | approximation | CM:469 |
-| FP-FingerStrain | While held, .05 · (dx² − dy²) through the pressure spring, total clamped to −.22 … .12 | approximation | CM:469 |
-| FP-FingerDrift | (sat(point) − .5) · size · max(0, liftScale − 1), from the lift only | approximation | CM:469 |
-| FP-OpticalMap | liftScale = exp(.12 · lift); optical depth, strain and gain unchanged | approximation | CM:469 |
+| FP-Start | For the lens only: a fresh press starts at zero with a first interval of 0 | approximation | CM:469 |
+| FP-HangClock | For the lens only: motion-scaled monotonic time, drag = 1/speed | approximation | CM:469 |
+| FP-OpticalMap | For the lens only: liftScale = exp(.12 · lift); optical depth, strain and gain unchanged | approximation | CM:469 |
+| FP-Repress | Keep the body's position and speed (G40), apply only the impulse of the changed target; for the lens also cancel the pending wait | approximation | CM:469 |
 | FP-BodyAdoption | When bodies merge, raw spring states are weighted, with the age of the governing body | approximation | CM:469 |
 | FP-BackdropRegistration | The backdrop keeps its sampling registration under the drawn transform | approximation | CM:469 |
 
-One transform F(u) = o + A (u − o) + d is applied once around surface and shadow, A = diag(opticalScaleX · liftScale, opticalScaleY · liftScale). (approximation, CM:471)
+One transform F(u) = o + A (u − o) + d is applied once around surface and shadow, A = diag(opticalScaleX · liftScale, opticalScaleY · liftScale). For a button liftScale is 1, and A and d are the scale and shift of 2.11.4. (approximation, CM:471)
 
-**Glow (S1b-TouchGlow).** Approved, not on main. "Residual" is what remains unknown against the reference.
+**Glow (S1b-TouchGlow).** Approved, not on main. "Residual" is what remains unknown against the reference. GG-DefaultAdmission and GG-BroadHide are no longer choices: 2.11.7, 2.11.12, 2.11.16.
 
 | Name | Selected candidate | Residual | Line |
 | --- | --- | --- | --- |
-| GG-DefaultAdmission | Existing size factory: Small below 120 dp long; otherwise independent binary64 FMA broad/local targets. Shared touch-light setting and density. | Native ordinary caller/trait selection remains unbound. | CM:498 |
-| GG-SmoothedPoint | Critical response smoother .15→.0015, response 1; update it before the point. Clamped visual point, raw contact preserved; existing solver and frame admission. Fresh Begin resets point velocity and smoother. | Native initializer/solver/tick/callback admission not bound. | CM:499 |
-| GG-BroadHide | Retained broad identity with its own Show .1 / Hide .5. | Native broad hide selection/timing remains open. | CM:500 |
-| GG-LocalLifetime | Every Begin creates alpha 0/q1, older records retire. Changed raw travel strictly above 50 dp sets absolute half-alpha/q2; terminal alpha0/q4, response .5. Keep every record until both current alpha and future critical envelope round to Float zero. | Native mode-2 admission and removal scheduling remain unbound. No fixed local count cap. | CM:501 |
+| GG-SmoothedPoint | Parameter smoothing with response 1, updated before the point. Raw contact preserved; existing solver and frame admission. Fresh Begin resets point velocity and smoother. | Native tick/callback admission not bound. | CM:499 |
+| GG-LocalLifetime | Keep every record until both current alpha and future critical envelope round to Float zero. No fixed local count cap. | Native removal scheduling remains unbound. | CM:501 |
 | GG-DiskBlur | R=min(.75 short,80) dp as source radius; fixed reduction thresholds2/4/8, analytic Euclidean disk/pixel area, F32 coverage quantization; truncated normalized integer Gaussian, two byte passes, bilinear transport. | Radius→sigma transport, twelve-cubic shape, native raster/padding/sampling not bound. Native spatial residual unknown. | CM:502 |
 | GG-TinyMask | Sigma≤.6 uses direct analytic coverage without convolution. | Outside retained native kernel domain; native residual unknown. | CM:503 |
-| GG-BackdropLuma | Mean linear-sRGB luminance selects w=FMA(1−L^1.25,.9,L^1.25*.25). Actual application background under transparency; no .45 fallback. | Native membership, cadence and traits unbound. | CM:504 |
-| GG-HostMeanGrid | Modern backend records the actual optical host, reduces to8×8, computes linear luminance on GPU, carries one mean texel through the ordered paint chain. | Fixed grid approximates full clipped-area mean and rounded-boundary membership. Adversarial/native residual unknown; only global SDR range≤255 codes is guaranteed. | CM:505 |
-| GG-LegacyBackdropMean | API26 uses its existing optical average sample composited over actual background; unavailable source uses actual background. | Averaging precedes nonlinear decode and may precede optical detail. Native residual unknown; global SDR range≤255 codes. | CM:506 |
+| GG-BackdropLuma | Not in force while G34 is open (CONFLICTS.md, item 18). Mean linear-sRGB luminance of the actual application background always selects the .9 branch of 2.11.11; no .45 fallback. | Native membership, cadence and traits unbound. | CM:504 |
+| GG-HostMeanGrid | For GG-BackdropLuma. Modern backend records the actual optical host, reduces to8×8, computes linear luminance on GPU, carries one mean texel through the ordered paint chain. | Fixed grid approximates full clipped-area mean and rounded-boundary membership. Adversarial/native residual unknown; only global SDR range≤255 codes is guaranteed. | CM:505 |
+| GG-LegacyBackdropMean | For GG-BackdropLuma. API26 uses its existing optical average sample composited over actual background; unavailable source uses actual background. | Averaging precedes nonlinear decode and may precede optical detail. Native residual unknown; global SDR range≤255 codes. | CM:506 |
 | GG-SDRMatrix | Recovered coefficients; separate F32 grayscale decode/encode, q cap255/256, cleaned gain and coefficients. Float32 SDR, no LUT/noise/dither/HDR. Each matrix reads incoming D: broad, oldest retirees, current. Signed component clamp[-.75,1] on modern backend. | Native provider/program/Half/aware helper/capture/display topology unbound. Native colour residual unknown. | CM:507 |
 | GG-LegacySDRClamp | API26 Canvas matrix clamps to[0,1] before blend, with no software readback. Explicit LEAD decision glow-legacy-clamp. | Difference from chosen signed helper≤.75×effective alpha/channel before final clamp; SDR range≤255 codes. Native residual unknown. | CM:508 |
 | GG-BodyAdoption | Same-source adoption deep-copies every channel/epoch. Mixed-source adoption weights alpha/alpha velocity/target and keeps distinct local centres; older records retire. Axis changes affect body strain only. | Native split/rejoin lifetime and weighting joins unbound. | CM:509 |
@@ -159,4 +216,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-The live glow mask, start values and draw order (S55 to S60); the arbitrary-control joins of the lift; hold-to-open continuity. For the mark of the chosen tab: G28, G29, G33.
+For a button: G34, G35, G39 to G41, and how the soft edge of the local light falls off (GG-DiskBlur). For other surfaces: G36 to G38. For the mark of the chosen tab: G28, G29, G33. Hold-to-open continuity.

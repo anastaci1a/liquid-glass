@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Three readings of iOS 26 were added on 2026-12-28 (ED, PL and TL under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Four readings of iOS 26 were added on 2026-12-28 (ED, PL, TL and IG under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -16,7 +16,7 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | [05-adaptation.md](05-adaptation.md) | Light, dark, brightness behind the glass, accessibility |
 | [06-size.md](06-size.md) | The same recipe at another size |
 | [07-clear-and-tint.md](07-clear-and-tint.md) | Clear glass, dimming, tint |
-| [08-press.md](08-press.md) | Springs, swelling, touch glow, the mark of the chosen tab under a finger |
+| [08-press.md](08-press.md) | A button under a finger, which surfaces answer one, springs, touch glow, the mark of the chosen tab under a finger |
 | [09-appear-disappear.md](09-appear-disappear.md) | Coming, going, joining |
 | [10-popup.md](10-popup.md) | The menu that grows from its button. Keeps the section numbers §1 to §16 of the approved motion spec |
 | [11-families.md](11-families.md) | Controls, slider, loupe, tab bar, buttons of an alert and derived recipes. Not needed for the first pieces |
@@ -30,7 +30,7 @@ Files 00, 11, 12 and tables are not build steps. They exist so that a shared rul
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL and TL name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL and IG name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G33 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G41 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -79,5 +79,6 @@ Added on 2026-12-28, each a static reading of build 23G90 with its numbered read
 | ED | Glass edge light and tab bar | 32d77d31c53931eb5a25c9311bd5f6cba864bf3e064763110aef86f507bf74ed |
 | PL | The pill button on the glass of an alert | 1b1627723d9279476b3a65707da1010861d52e4d70713fc98bca8ccc4e4b03bf |
 | TL | The tab bar selection under a finger | 1f44bea37f3c29e1626faf8f2152923cbea3c7b1ae4d8916c8bc9c65d469a203 |
+| IG | What interactive glass does under a finger | 78e37903be45ef3be1e2d2d1376535e29fa1e74c3a748f1406b19b35656f83b6 |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

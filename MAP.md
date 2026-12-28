@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 (ED, PL, TL in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 (ED, PL, TL, IG in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -152,7 +152,7 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | S1b-Refraction | 430-432 | ID | 02-refraction: the reflection note is D-highlight-normal |
 | S1b-Refraction | 434-451 | D1 K-density … C-silhouette (18 rows) | 02-refraction |
 | S1b-Refraction | 453-462 | text | **dropped:** names of app tests and proofs of the refraction branch; rules for later proposals |
-| S1b-FluidPress | 465-471 | heading | 08-press |
+| S1b-FluidPress | 465-471 | heading | 08-press; what no longer holds for a button is in CONFLICTS.md, items 16 and 17 |
 | S1b-FluidPress | 473-476 | text | **dropped:** review and revision history of the press branch |
 | S1b-FluidPress | 479 | text | 08-press: sliders, switches and the selection lens keep their own geometry; named in 08 |
 | S1b-ColourFill | 481-490 | Named deviation, D-FILL-EXT, D-FILL-SPACE | 01-color-filter |
@@ -322,7 +322,7 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | BR42 | Control state priority | 08-press, "Values of the ordinary control" |
 | BR43 | tintAdjustmentMode | **dropped:** dimmed tint state of the platform's controls; no recorded value |
 | BR44 | Body spring tracking versus free | 08-press, S08 and S09 |
-| BR45 | Body preset by size class | 08-press, FP-BodySelection |
+| BR45 | Body preset by size class | 08-press, table "By size" |
 | BR46 | S38 configuration update animated versus direct | 12-open |
 | BR47 | Configuration delivery timing | 12-open |
 | BR48 | Enclosing or custom animator | **dropped:** how the platform schedules and delivers its own animations; the app has one clock |
@@ -357,10 +357,10 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | BR77 | Render frame path | **dropped:** internal step of the platform's renderer; no visible rule |
 | BR78 | Interface rotation | **dropped:** internal step of the platform's renderer; no visible rule |
 | BR79 | Clip plane classification | **dropped:** internal step of the platform's renderer; no visible rule |
-| BR80 | Glow size class | 08-press, "Touch glow" |
-| BR81 | Glow local versus broad | 12-open |
+| BR80 | Glow size class | 08-press, table "By size" |
+| BR81 | Glow local versus broad | 08-press, 2.11.7 and table "By size" |
 | BR82 | Glow container window | **dropped:** internal step of the platform's renderer; no visible rule |
-| BR83 | Glow travel threshold | 08-press, "Touch glow" |
+| BR83 | Glow travel threshold | 08-press, 2.11.14 |
 | BR84 | Glow channel decomposition | 12-open |
 | BR85 | Glow scalar velocity carry | 08-press, "Touch glow" |
 | BR86 | Glow scalar tick | 08-press, "Touch glow" |
@@ -420,8 +420,8 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | BR140 | Blur-group bounds: pure versus mixed | **dropped:** internal step of the platform's renderer; no visible rule |
 | BR141 | Auxiliary-mask flag | 12-open |
 | BR142 | Single-filter reduction eligibility | 12-open |
-| BR143 | Glow texture selector and noise | 12-open |
-| BR144 | Local glow mask route | 12-open |
+| BR143 | Glow texture selector and noise | 08-press, 2.11.10 |
+| BR144 | Local glow mask route | 08-press, 2.11.8 |
 | BR145 | Glow lifecycle phase | 08-press, "Touch glow" |
 | BR146 | Glow target smoothing | 08-press, "Touch glow" |
 | BR147 | Compiler load-address feature (bit 51) | 00-shared |
@@ -524,7 +524,6 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:388 | 1005 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:410 | 391, 412, 5.1656 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:425 | 385 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
-| GV:426 | 1.33 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:429 | 622 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:432 | 481 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:433 | 0.018, 0.26 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
@@ -564,7 +563,6 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:490 | 550, 554 | id of the evidence |
 | CM:517 | 430 | dropped: status of the glow branch and its unknown residuals; residuals are in the deviation rows of 08 |
 | CM:521 | 1829, 248, 262, 481, 79, 402, 430, 509 | dropped: status of the glow branch |
-| CM:531 | 10000 | dropped: L29 to L36, a second numbering of laws. L29 to L31 are 2.1.16 to 2.1.25 in 05; L32, L33 and L34 are platform geometry and raster steps the app does not copy; L35 and L36 are S56 and S57 in 12 and the glow in 08 |
 | CM:533 | 59 | dropped: L29 to L36, a second numbering of laws. L29 to L31 are 2.1.16 to 2.1.25 in 05; L32, L33 and L34 are platform geometry and raster steps the app does not copy; L35 and L36 are S56 and S57 in 12 and the glow in 08 |
 | CM:543 | 179, 211 | dropped: count of law variants per pass; the facts it lists are in the rows S41 to S60 |
 | CM:578 | 17.7 | 00-shared: how the branch table was made. Its rows are mapped below |
