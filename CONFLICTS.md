@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28
 
-ED, PL, TL, IG, GB, TY, SW and OP as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP and GP as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -52,12 +52,15 @@ ED, PL, TL, IG, GB, TY, SW and OP as in model/README.md. Both sides stand; neith
 | 25 | Line height of a button's words | GB §2: about 18 and 20.3, the usual ones, not read | TY §1, §4: the short styles, 18 and 20 | TY's line heights. They give 28, 34 and 50; the mark of these heights stays as GB has it |
 | 26 | A light under the finger on the thumbs and on the lens of the tab bar | CM:512, 513: slider, switch and selectors carry the touch glow in their lens bounds, a choice. Apple's talk (WWDC25, session 219): glass responds "by instantly flexing and energizing with light" | SW §5: the two lights are shown only in the flex mode that starts from touch, which the lens never asks for | SW (2.16.4). The talk speaks of glass in general; the light of the platter round the tab lens stays (2.11.7) |
 | 27 | Whether anything writes the elevation of a surface | ED §1, G18: the default leaves F[2] clear; a later writer was not found | OP §5: a sheet that dims writes 0 on everything below it | Both: the default holds, except below such a sheet (2.17.33) |
-| 28 | What elevation 0 does to regular glass | OP §5: it loses its bright edge "and its helpers run" | GV:153 (2.0.3a): after the primary regular recipe no helper runs, whatever the flags. GV:213 (2.1.26): with F[2] set another seed is taken, with another blur and fill and no shadow. For clear glass 2.2.16d agrees with OP | The edge is lost, on which all agree (2.1.12). The rest is open (G67) |
+| 28 | What elevation 0 does to regular glass | OP §5: it loses its bright edge "and its helpers run" | GV:153 (2.0.3a): after the primary regular recipe no helper runs, whatever the flags. GV:213 (2.1.26): with F[2] set another seed is taken, with another blur and fill and no shadow. For clear glass 2.2.16d agrees with OP | GV, for regular glass: GP §6 followed the live route. The other seed is taken, the edge is lost and no helper runs, so OP is wrong on the helpers, and so was the choice built until now, that only the edge is lost (2.17.33). Clear glass was not read again: 2.2.16d (G67) |
 | 29 | Damping of an action sheet or popover as it shrinks | CM:348, GV:351 (2.6.10): shrinking content .9 | OP §3: .8/.3 both ways | OP for these two (2.17.25): it read their own path. 2.6.10 stays as recorded |
 | 30 | Glass on glass | Apple's pages (1.4.14): avoided, one floating layer | OP §4: no general ban; the buttons in a sheet's bar have glass of their own, whatever they stand on | Both: the first is advice for apps, the second what the system does (2.17.32) |
-| 31 | How a sheet becomes opaque | Apple's talk (WWDC25, session 356): dragged up it becomes "more opaque and gently growing in size"; 1.5.5 | OP §2: the growing is the scale of 2.17.12; the opacity is an exchange at L = .5, not a value that slides with the finger | OP (2.17.11). How the exchange looks is open (G60) |
+| 31 | How a sheet becomes opaque | Apple's talk (WWDC25, session 356): dragged up it becomes "more opaque and gently growing in size"; 1.5.5 | OP §2: the growing is the scale of 2.17.12; the opacity is an exchange at L = .5, not a value that slides with the finger | OP (2.17.11). How the exchange looks: item 34 |
 | 32 | The track of a slider past its end | SW §4, the values as written: length W + .73 e, shift .77 e | SW Open, what it would build: outer end at e, far end moved by .27 e. The length is the same, the middle moves by .635 e | The values stand in 2.16.12; the second is built until it is known where they act from (G58) |
 | 33 | An action sheet | The model until now (G38, a point IG left open): as the alert | OP §3: with a source a popover, only without one an alert | OP (2.17.21). The other was an assumption, not a reading |
+| 34 | Glass and solid of a sheet during the exchange | OP Open, what it would build, and the model until now (G60): the solid one fades in over the glass, and out the same way | GP §1: the solid colour lies below the glass and fades; the glass does not fade, it is taken away or put in in one step | GP (2.17.11). The other was advice for what had not been followed |
+| 35 | The switch when a touch is cancelled or leaves it | SW §2: leaving ends the press, with no word of a flip; a cancel flips, but without a second check, so its advice was not to flip, and the model built that (G55) | GP §2: both flip it, unless a drag already did | GP (2.16.7): it read both paths. SW was right on the cancel, its advice was not |
+| 36 | Width and place of an action sheet at its source | OP §3: it covers its button. The model until now (G68), a choice: 320 wide, centred on the button, inside the page margin | GP §5: 240 wide, at the side with the largest visible area, pushed inside the safe area less 10; it may cover the button | GP (2.17.24, 2.17.24a). The width and the centring were assumptions, and "covers" said too much |
 
 ## E. Looks like a conflict and is not
 

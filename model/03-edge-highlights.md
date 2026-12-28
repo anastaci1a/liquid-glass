@@ -45,4 +45,4 @@ D-highlight-normal in [02-refraction.md](02-refraction.md): the highlight keeps 
 
 ## Open here
 
-What besides a sheet can write the elevation of a surface (2.1.12, G18), and what else changes in the glass below one (G67); the live highlight white and how it shows on a screen without headroom (G12); the unit on a live surface (G7).
+What besides a sheet can write the elevation of a surface (2.1.12, G18), and how the glass below one passes over (G67); the live highlight white and how it shows on a screen without headroom (G12); the unit on a live surface (G7).
