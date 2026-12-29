@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Twenty readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW and SB under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Twenty-two readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG and LG under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW and SB name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG and LG name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G96 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G97 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -100,5 +100,7 @@ Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90
 | ML | A held menu item in light over a white page | ddefa0c7d89ee25fb33ea9f549a2f651d55dd816b61637233f9088b5e4261032 |
 | AW | Alert, action sheet, popover: distances and small rules. It continues OP and GP | 6511014a049bea7ecb64336d2e1fdc801caaae0f9f852fc85ec24843502bb94b |
 | SB | The words and icons of the status bar over a scrolling page | 65c0576798e558af3586c756808d156106738971c104161152136951e4279821 |
+| RG | A list row on glass under a finger | aa93311ccceaa7c11ea2285b695f8d9956858283355f0818aa6d31624aa81a5f |
+| LG | The thumb's lens on glass | 38dc51806831cb9abc2823d932a44509400fb41c3fb4de504641b3bdad549eac |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

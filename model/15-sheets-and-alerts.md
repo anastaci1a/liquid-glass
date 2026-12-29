@@ -113,7 +113,7 @@ This is not the menu's morph. The menu has two bodies, springs of its own, a kic
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a plain list: their background becomes clear; under a finger 2.19.14, and the light of the glass over all of them 2.19.15. No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4 |
+| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a list: clear in a plain one, a fill in a grouped one; at rest and under a finger 2.19.17 to 2.19.22, and the light of the glass over all of them 2.19.15. The thumb of a switch or a slider: its lens, as on a page (2.16.3a, 2.15.10a). No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4; RG; LG 1 |
 
 ## One over another
 
