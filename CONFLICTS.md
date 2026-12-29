@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28 and 2026-12-29
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML and AW as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW and SB as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML and AW as
 | Backdrop scale 0.25 (GV:171, CM:171) against 0.5 (CM:385, FS §11.2) | 0.25 is the recipe. 0.5 is the resolution of the app's own recording, whose blur is converted for it |
 | Brightness spring 0.5 s against 0.6 s (GV:206, CM:194) | 0.6 s applies only if a named duration is absent. Both are in 2.1.24 |
 | Brightness spring .5 s (2.1.24) against .6 s in a bar (2.18.8, 2.18.23) | The first is the glass that adapts by itself; the second belongs to the scroll edge effect and the bar above it |
+| Status bar white from .4 down and black from .7 up, in .21 s, against .7 L and .9 L in .6 s (2.18.28, 2.18.31; 2.18.5) | Two ways: the first is a page without a navigation bar, which the system measures; the second a page with one, whose title and status bar turn together |
 | Fifth blur distance 96 against 9.6 (GV, CM:173) | Seed value and presented value |
 | Shadow height 19.2 against 0; bleed blur 33.6 against 0 (GV:179, 181; CM:177, 178) | Before and after the normalization that applies at M ≤ 64 |
 | Shadow radius 24, blur 40 against support 48 (GV:179, CM:624) | 48 is the shift of 8 plus the blur of 40 |

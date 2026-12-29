@@ -13,7 +13,7 @@ The app was not compared with this page yet, so there is no "On main" table. All
 | Action sheet without a source | As the alert | As the alert | As the alert | Middle of the screen |
 | Popover on a phone, unless the app says otherwise | As the sheet | As the sheet | As the sheet | Lower edge |
 
-(settled; OP, In short; AW, The laws) An alert and a sheet do not materialize (2.6.1): their glass is finished from the first frame. All of them, while they are glass, answer a finger as one piece: "Which surfaces answer a finger" and "Glass that holds rows and buttons" in [08-press.md](08-press.md).
+(settled; OP, In short; AW, The laws) An alert and a sheet do not materialize (2.6.1): their glass is finished from the first frame. All of them, while they are glass, answer a finger as one piece: "Which surfaces answer a finger" and "Glass that holds rows and buttons" in [08-press.md](08-press.md). Who has the status bar meanwhile: 2.18.34, 2.18.35 in [16-scroll-edge.md](16-scroll-edge.md).
 
 ## Alert
 
