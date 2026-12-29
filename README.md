@@ -19,7 +19,7 @@ Parts 01 to 10 are numbered in the order in which they are built. Each one state
 
 | Part | What it covers |
 | --- | --- |
-| [00 Shared](model/00-shared.md) | Symbols, variants, inputs, order of evaluation, what a screen without headroom changes, settings |
+| [00 Shared](model/00-shared.md) | Symbols, variants, inputs, order of evaluation, what a screen without headroom changes, soft edges without steps, settings |
 | [01 Color filter](model/01-color-filter.md) | Blur, color change and fill behind a button |
 | [02 Refraction](model/02-refraction.md) | How the edge bends the picture |
 | [03 Edge highlights](model/03-edge-highlights.md) | The bright line and the colored bleed |
@@ -59,7 +59,7 @@ The popup motion also exists as a program, the twin. It prints every frame of th
 cd model/twin && node reference-twin.js | cmp - reference-twin.out
 ```
 
-`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). The three documents are not in this repository, so that check runs only where they are. Twenty-five readings of iOS 26 were added later, on 2026-12-28 and 2026-12-29; what they contradict is in CONFLICTS.md too, and the script does not check them.
+`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). The three documents are not in this repository, so that check runs only where they are. Thirty-one readings of iOS 26 were added later, on 2026-12-28 and 2026-12-29; what they contradict is in CONFLICTS.md too, and the script does not check them.
 
 ## How it changes
 

@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text, SB in 16-scroll-edge, RG in 08-press, 11-families and 15-sheets-and-alerts, LG in 08-press, 11-families, 15-sheets-and-alerts and 00-shared, TN in 07-clear-and-tint, 13-buttons, 05-adaptation and 00-shared, NB in 13-buttons, SR in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text, SB in 16-scroll-edge, RG in 08-press, 11-families and 15-sheets-and-alerts, LG in 08-press, 11-families, 15-sheets-and-alerts and 00-shared, TN in 07-clear-and-tint, 13-buttons, 05-adaptation and 00-shared, NB in 13-buttons, SR in 08-press, QT in 08-press, 11-families and 00-shared, GR in 08-press, PS in 08-press and 09-appear-disappear, SD in 08-press and 11-families, TG in 08-press, DT in 00-shared and 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -539,7 +539,6 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:36 | 366 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:43 | 1005 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:44 | 1005 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
-| CM:45 | 77 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:142 | 1e-9, 978307200 | conversion between the platform's clocks |
 | CM:193 | 0.004 | tolerance inside the platform's animation |
 | CM:197 | 168, 175 | ids of the evidence |
@@ -566,14 +565,13 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:602 | 754, 546 | dropped: counts of laws, app lines and package size at the time |
 | CM:603 | 534, 43871578366, 755137238 | dropped: counts of laws, app lines and package size at the time |
 | CM:624 | 1005 | issue number |
-| CM:644 | 139, 818, 77 | dropped: proof pointers of the shadow branch |
+| CM:644 | 139, 818 | dropped: proof pointers of the shadow branch |
 | FS:381 | 11.3 | section number, not a value |
 | FS:391 | 76, 1.388, 1.592 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:400 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:401 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:403 | 83.3 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:546 | 11.1 | dropped: §18, review history |
-| FS:550 | 5.1 | dropped: §18, review history |
 | FS:552 | 20.3 | dropped: §18, review history |
 | FS:553 | 1.598 | dropped: §18, review history |
 | FS:589 | 315, 434, 451 | dropped: §20, change log and re-review |

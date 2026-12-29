@@ -118,7 +118,7 @@ Size change is 1.5.4 in [06-size.md](06-size.md).
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 1.5.1 | **Interaction on a thumb.** resting state is not glass; the element "lifts up into" glass while touched. A tap on a switch shows it too (2.16.8) | settled | GV:129; W12 q3; W1 q3; SW §2 |
+| 1.5.1 | **Interaction on a thumb.** resting state is not glass; the element "lifts up into" glass while touched. A tap on a switch shows it too (2.16.8) | settled | GV:129; W12 q3; W1 q3; QT |
 | 1.5.2 | **Backdrop luminance, small elements.** appearance adapts continuously and flips between light and dark | settled | GV:130; W12 q8; W2 q2; W13 q1 |
 | 1.5.3 | **Backdrop luminance, large elements.** adapts but does not flip | settled | GV:131; W12 q9 |
 | 1.5.5 | **Sheet moving from half to full height.** "transitions to a more opaque appearance": its glass is exchanged for a solid background (2.17.9, 2.17.11; CONFLICTS.md, item 31) | settled | GV:133; W3 q5; OP §2 |
@@ -148,8 +148,29 @@ The order inside those stages: common seed, guarded alternate seed, motion, tran
 | 2.0.5a | Reduce Transparency, face and fill: one shared helper with two arguments (a, b), called by each leaf as clear (1, 1), dock (1, 1), chiclet (1, 1), Control Center on a phone (1, 1), regular (0, 1), the alternate regular leaf (0, 1), the bare base 1 / subvariant 19 delegate (0, 1) and the subvariant 4 delegate (1, 0). Dark: a true adds −0.3 to face white and keeps black; a false sets black and white both to 0.2; saturation 0.7 either way. Light: a true adds −0.3 to black and −0.5 to white; a false sets both to 0.9; saturation 0.9 either way. Fill: the threshold is 0.4 if a, else 0.55; a present fill whose alpha is at or below the threshold is raised to it and a larger alpha is kept; with b false an absent fill stays absent and a present one keeps its colour; with b true the fill is constructed or replaced in black (dark) or white (light) at the selected alpha. | settled | GV:159; E3 J08, J09; callers in DK04, CH03, CC03, J02, J04–J07, DG05 |
 | 2.0.6 | The exclusion step runs only when pass bit 2 is set; with the bit clear the parameters are copied unchanged and normalization (2.0.6a) does not run either. When it runs it zeroes fields whose layer bit is absent (shadow, blur, face, inner/outer refraction, bleed, highlights, glow, radiosity, SDR shifts). These are parameter edits, not proof of what is drawn during an animation. Pass bit 2 is set on the layer route, which supplies pass flags 0x06 or 0x0e (2.2.16e, 2.3.16); the record does not generalize this to other callers. The fixture has pass flags 6 and layer mask 0x6035f. The mask is a fixture input, not a recorded default: how it is built from the resolved content effect, the options word and two preferences is recorded, and the values of those inputs on an ordinary surface are not (G20). | settled law, input open | GV:160; E3 E09–E20, X01; MATERIALS.md:31, :168; CONTROL-CONTRACT.md RC03; BR56, BR57; G20 |
 | 2.0.6a | Normalization, the last step of the exclusion path. Let gs = 1 if the shadow opacity is nonzero, gb = 1 if the bleed amount, height and opacity are all nonzero, gBlur = 1 if the blur radius and overall opacity are nonzero, each else 0. Shadow height, shadow radius and shadow opacity are multiplied by gs. Shadow vibrancy is multiplied by gb, and if the result is zero the shadow height becomes zero. Bleed blur and bleed opacity are multiplied by gb. Blur radius and overall opacity are multiplied by gBlur. Then the blur distance tail is trimmed to the outer refraction: with a = the outer amount when outer amount, height and opacity are all nonzero, else 0, and distances d0 … d4: if a ≥ d4 nothing changes; if a < d3 the fourth weight is interpolated and d3 = d4 = a; otherwise the fifth weight is interpolated on [d3, d4] and d4 = a. | settled | GV:161; E3 CV07, N09, N10; CONTROL-CONTRACT.md:181–187 (RC14) |
-| 2.0.7 | What the renderer does with the parameter record (kernels, sampling, pass order, colour profile, HDR) is not recorded, except the order of the layers (2.0.8), the drawing of the highlight (2.1.11a to 2.1.11g) and what a screen without headroom changes (2.1.13a). | open | GV:163; E3 GAPS G03, G05; G15 |
+| 2.0.7 | What the renderer does with the parameter record (kernels, sampling, pass order, colour profile, HDR) is not recorded, except the order of the layers (2.0.8), the drawing of the highlight (2.1.11a to 2.1.11g), the last rounding (2.0.9) and what a screen without headroom changes (2.1.13a). | open | GV:163; E3 GAPS G03, G05; G15 |
 | 2.0.8 | Order in which the layers of one glass are drawn: shadow, bleed, background (blur, face, bending), tint, content or control lens, foreground lens, inner glow, highlight, contrast edge. The lights of a touch come after all of these and after all that the glass holds (2.11.9). | settled | ED §1, reading 2; IG §2; TN 3 |
+
+### Soft edges without steps
+
+A soft edge over many points has fewer levels than pixels and would show bands. iOS scatters the last rounding for some layers and not for others.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.0.9 | **The scatter.** n = noise − .5 from one constant picture of 32 × 32 pixels, repeated, not smoothed. Kind: blue noise, each of the four channels on its own, spread about like a triangle. alpha gets n A added, only where it lies between 0 and 1; premultiplied rgb gets n A · alpha; then alpha is cut to 0 to 1 and rgb to 0 to alpha. It is the last step before the layer is blended, fixed to the pixels of the target, the same in every frame | settled | DT |
+| 2.0.9a | **Its size A**, by the target: 8 bits 2/255, 10 bits 2/1023, extended 10 bits 1/255, half float 1/8192. So at most one level up or down in every format | settled | DT |
+| 2.0.9b | **Formats.** Glass is computed in premultiplied half float and rounded once, into its target. The target is chosen for each display: half float, extended 10 bits, else 8 bits | settled; which phones take which open (G102) | DT |
+
+| Layer | Scatter | Tag |
+| --- | --- | --- |
+| Shadow of the glass (2.1.8), tint, edge light | none | settled |
+| Shadow of a layer with a shape or a path | yes | settled |
+| Shadow of a layer from its blurred contents, or from the prepared picture of a corner in a group | none | settled |
+| Light of a touch (2.11.7), which is such a shadow of a shape, in white | yes | settled |
+| Gradient of a layer or of SwiftUI | yes; its colour table is half float | settled law, input open |
+| SwiftUI drawing group and canvas | always, up to 1/255 either way on rgb times alpha; the alpha is not scattered | settled |
+| Fading of the page at a bar (2.18.2) | yes, in the mask, before it meets the page colour | settled law, input open |
+| Dimming behind an alert | none; it is flat, so it has no bands | settled |
 
 2.0.2 (conversion of refraction) is in [02-refraction.md](02-refraction.md), 2.0.3d (when adaptation is allowed) in [05-adaptation.md](05-adaptation.md), 2.0.6b (what normalization does to each size) in [06-size.md](06-size.md).
 
