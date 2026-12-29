@@ -84,7 +84,7 @@ The other text sizes, size/line height:
 | Section header, extra prominent | Title 2, emph.; second text Subheadline | bold; regular | – |
 | Section footer | Short Footnote | regular | secondary |
 | Tab label | Size 10, not one of the styles; does not follow the text size | medium; selected semibold | – |
-| Menu item | Short Body | regular; emphasized semibold | label |
+| Menu item | Short Body | regular; emphasized semibold | label at opacity .96; one that destroys, the red of 2.9.4 |
 | Menu item: subtitle | Footnote | regular | – |
 | Menu: title and section header | Footnote | medium | – |
 | Alert: title | Headline; without a message Body | semibold; regular | label |
@@ -93,7 +93,7 @@ The other text sizes, size/line height:
 | Button in a bar | 2.13.4 | | |
 | Button of an alert | 2.9.4 in [11-families.md](11-families.md) | | |
 
-(settled; the small title's line height, and the sheet's title, which holds for a sheet with a navigation bar: settled law, input open; TY §4)
+(settled; the small title's line height, and the sheet's title, which holds for a sheet with a navigation bar: settled law, input open; TY §4; the colour of a menu item: PR §2)
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |

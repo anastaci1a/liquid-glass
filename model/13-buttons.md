@@ -1,8 +1,8 @@
 # Buttons and bars at rest
 
-How a glass button is put together, from bottom to top, and how a bar groups its buttons. A page of its own, because it is neither a step of the material (01 to 07) nor a recipe of another family (11): it says which of those recipes a button takes, how large it is and what stands on it. Under a finger: 2.11.1 to 2.11.22 in [08-press.md](08-press.md). The buttons of an alert are another kind, 2.9.1 to 2.9.10 in [11-families.md](11-families.md).
+How a glass button is put together, from bottom to top, and how a bar groups its buttons. A page of its own, because it is neither a step of the material (01 to 07) nor a recipe of another family (11): it says which of those recipes a button takes, how large it is and what stands on it. Under a finger: 2.11.1 to 2.11.22 in [08-press.md](08-press.md). The buttons of an alert are another kind, 2.9.1 to 2.9.10 in [11-families.md](11-families.md). Buttons without glass under a finger: 2.19.1 to 2.19.11 in 08.
 
-The app was not compared with this page yet, so there is no "On main" table. All sizes are points. Text styles are those of [14-text.md](14-text.md); "short" is its 2.14.2. With the glass switch of the system off there is no glass button: 2.7.2; how the gray and the filled button look was not read (G71). The page under a bar fades, and gives the glass of the bar its brightness: [16-scroll-edge.md](16-scroll-edge.md).
+The app was not compared with this page yet, so there is no "On main" table. All sizes are points. Text styles are those of [14-text.md](14-text.md); "short" is its 2.14.2. With the glass switch of the system off there is no glass button: 2.7.2; the gray and the filled button that stand in for it: 2.19.11, G71. The page under a bar fades, and gives the glass of the bar its brightness: [16-scroll-edge.md](16-scroll-edge.md).
 
 ## A button, from bottom to top
 
@@ -49,7 +49,7 @@ At the accessibility text sizes AX1 to AX5 the insets left and right grow by 2, 
 | Prominent, pressed | No change | No change |
 | Switched off, every kind | Tertiary label (G70) | Tertiary label (G70) |
 
-(settled; how the luminance is weighed open, G45; the switched-off words with Increase Contrast open, G70; GB §3. The label colours are 2.14.8.) No glass kind has a colour for a destructive action; the role decides only the weight. (settled for UIKit, SwiftUI open: G50; GB §3)
+(settled; how the luminance is weighed open, G45; the switched-off words with Increase Contrast open, G70; GB §3. The label colours are 2.14.8.) "Pressed" is for words on glass; a button without glass has other values (2.19.11). No glass kind has a colour for a destructive action; the role decides only the weight. (settled for UIKit, SwiftUI open: G50; GB §3)
 
 ## Bars and their groups
 

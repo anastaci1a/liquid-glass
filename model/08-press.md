@@ -1,6 +1,6 @@
 # Press response
 
-What happens while a finger is on the glass: the body swells, follows the finger a little and is lit. The rows 2.11.1 to 2.11.22 are the button, whole; the sections after them hold the numbers they point to and what the app chose. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10, and so have the thumbs of a switch and a slider, 2.16.1 to 2.16.15.
+What happens while a finger is on the glass: the body swells, follows the finger a little and is lit. Rows of lists and menus, and buttons that are not glass, do none of it; what they do is in one place, 2.19.1 to 2.19.16. The rows 2.11.1 to 2.11.22 are the button, whole; the sections after them hold the numbers they point to and what the app chose. The mark of a tab bar's chosen tab has its own rows, 2.10.1 to 2.10.10, and so have the thumbs of a switch and a slider, 2.16.1 to 2.16.15.
 
 ## On main at c28744cf
 
@@ -41,7 +41,7 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | 2.11.16 | **Release, cancel and failure** are one path. The body goes to rest on the free spring. On 1/.5 the broad light goes to 0, the local one to 0 and scale 4, then it is removed. A new press starts a new local light while the old one still fades | settled; the body's speed on a new press open (G40) | IG §3; S57, CM:206 |
 | 2.11.17 | **Scrolling.** The press neither blocks other gestures nor is blocked by them | settled | IG §3 |
 | 2.11.18 | **Neighbours** get nothing: each piece has its own light, cut to itself, and takes only touches inside itself. No falloff is built. They change only where the grown body touches or merges with them through the shared outline | settled; the merging: settled law, input open | IG §4 |
-| 2.11.19 | **Several icons in one pill.** The pill swells as one, with one local light under the finger and the broad light, both over the icons. An icon has no scale or light of its own. The touched icon dims at once, with strength .2 in light and .4 in dark, and comes back over .47 s; slid off, it loses its highlight while the pill stays lit and grown | settled; the icon's dimming and sliding off: settled law, input open (G35) | IG §5 |
+| 2.11.19 | **Several icons in one pill.** The pill swells as one, with one local light under the finger and the broad light, both over the icons. An icon has no scale or light of its own. The touched icon dims as a UIKit system button without glass does (2.19.4 to 2.19.8, 2.19.11); slid off, the icon alone lets go, and the pill stays lit and grown | settled; that the icon is such a button: settled law, input open (G35) | IG §5; PR §3; CONFLICTS.md, item 48 |
 | 2.11.20 | **Optics.** A press changes no value of the regular or clear recipe. Only the recipe of the focus ring reads the pressed state, and a finger on a phone does not select it. An app can still change its own tint or colours. The words of a plain or clear glass button do change: "The same, pressed" in [13-buttons.md](13-buttons.md) | settled; traced, not executed | IG §7; GB §3 |
 | 2.11.21 | **Switched off.** No lights with Reduce Highlighting Effects; no interaction at all where flexible glass is not allowed. A button that is itself switched off: 2.12.11 | settled | IG §1 |
 | 2.11.22 | **SwiftUI's interactive glass** has the same interaction and defaults | settled law, input open: how it draws its light (G39) | IG §1 |
@@ -70,12 +70,12 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | --- | --- | --- | --- |
 | Clear, video, Control Center, dock | none | .75 (2.2.15); video also adds .5 to each channel | settled |
 | Prominent button, in a bar too | its tint alone: Y = luminance (.2126, .7152, .0722) of the encoded colour, times its alpha | .7 (1 − p) + .25 p, p = Y^1.25 | settled |
-| Plain bar button, platter of the tab bar | the brightness l that the scroll edge effect gives the bar (2.18.22), encoded | .9 (1 − p) + .25 p, p = l^1.25: light .25 to .45, dark .69 to .90 | settled law, input open (G34) |
+| Plain bar button, platter of the tab bar | the brightness z that the scroll edge effect gives the bar, the result of 2.18.22, encoded | .9 (1 − p) + .25 p, p = z^1.25: light .25 to .45, dark .69 to .90 | settled law, input open (G34) |
 | The same without that effect | light or dark style | dark .85, light .45 | settled law, input open (G34) |
 | Plain button in the content of a page | light or dark style; no brightness reaches it | dark .85, light .45 | settled |
 | Sheet, alert, menu | light or dark style | dark .85, light .45 | settled law, input open (G34) |
 
-Two checks, computed: tint (.82, .74, 1) gives Y = .776, q = .37 and a gain of 1.59. A plain dark button over mid gray, .24 at rest, shows .95 at the finger, .89 half way to R and .73 at R; a limit before the mix would make that .57, .55 and .48. So the coverage and the missing limit belong together: one without the other is wrong.
+Two checks, computed: tint (.82, .74, 1) gives Y = .776, q = .37 and a gain of 1.59. A plain dark button over mid gray, .24 at rest, shows .94 at the finger, .88 half way to R and .73 at R; a limit before the mix would make that .57, .55 and .48. So the coverage and the missing limit belong together: one without the other is wrong.
 
 ## Which surfaces answer a finger
 
@@ -94,14 +94,14 @@ Two checks, computed: tint (.82, .74, 1) gives Y = .776, q = .37 and a gain of 1
 | Search field | No | settled |
 | Thumb of a switch or a slider, mark of the tab bar while lifted | Their own kind: the lens (2.16.1, 2.10.1), without the two lights (2.16.4) | settled |
 | Menu | Its own kind: no lift, local light .5, no broad light, a pulse on the menu springs below | settled |
-| Rows of a menu | They highlight; no glass of their own was found | settled law, input open |
+| Rows of a menu | No glass of their own: one gray shape behind them follows the finger (2.19.1) | settled |
 | Popover | Yes; glass of the app's own as the app gave it | settled (G37) |
 | Sheet | Yes, while it is glass (2.17.9) | settled (G37) |
 | Alert | Yes, unless it is shown as a popover or its style rules glass out | settled |
 | Action sheet | With a source as the popover, without one as the alert (2.17.21) | settled |
 | Banners | No | open (G38) |
 
-(IG §6; the thumbs and the mark: SW §5; popover, sheet and action sheet: IG §6 with OP §2, §3)
+(IG §6; the thumbs and the mark: SW §5; popover, sheet and action sheet: IG §6 with OP §2, §3; rows of a menu: PR §2)
 
 ## Spring law (P1)
 
@@ -207,6 +207,46 @@ At rest: 2.15.1 to 2.15.10 in [11-families.md](11-families.md). Both thumbs are 
 | 2.16.14 | **Slider, haptics.** At an end, and at each new tick between the ends, at most every .04 s; none at touch down. Strengths: lower end .3, upper end .6, tick .4 | settled; the kinds open (G59) | SW §4 |
 | 2.16.15 | **Reduce Motion.** The slider's thumb neither lifts nor grows | settled; the switch open (G57) | SW §4 |
 
+## Rows and buttons that are not glass
+
+Lists, and buttons on a plain page, are not glass; the model holds them because the things that lie on glass and beside it answer a finger by these rows. Nothing spreads from the finger. "a / b" is light / dark, springs are ζ/r in seconds. The app was not compared with this section yet.
+
+| # | | Row of a list, plain or inset | Row of a menu | Button without glass | Pill of an alert or an action sheet | Tag |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2.19.1 | **What changes** | The row's background becomes systemGray4, opaque: 209, 209, 214 / 58, 58, 60, on a page and on glass. The lines above and below the row go | One gray shape lies behind the rows: 1.008 D − .084 / .968 D + .12 for a gray D below it (2.19.12) | Its words, icon and fill, by kind: 2.19.11 | The pill's opacity: .4. In the inline style of an action sheet nothing | settled; how the menu's gray is drawn: as in 2.9.1 (G8) |
+| 2.19.2 | **What stays** | Picture, title, second line | Words and icon | Size | Words, red ones too | settled |
+| 2.19.3 | **Shape** | The whole row, edge to edge, corner 0; an inset group cuts it with its own corner (2.14.16) | 10 in from the left and right, full height of the row, corner 22 (the menu's 32 − 10) | The button's | The pill's (2.9.7) | settled |
+| 2.19.4 | **Wait** | .15 s, in case the list scrolls. A quicker tap shows it at the lift | .15 s, or the lift if that is sooner | None; in a scroll view .15 s. In UIKit a very quick tap still shows for .12 s | None; if the buttons scroll .15 s | settled |
+| 2.19.5 | **Comes** | At once | On the first row: in its place at once, fading in on 1/.3 | At once | In .1 s | settled |
+| 2.19.6 | **Goes** | At once; after a lift as in 2.19.9 | Fades out on 1/.3 | UIKit system button .47 s. UIKit plain, gray, tinted and filled .25 s, default ease: the fill blends, words and icon cross-fade. SwiftUI at once | In .1 s | settled; SwiftUI: settled law, input open (G93) |
+| 2.19.7 | **Scrolling** | When it starts, the gray goes at once | In a menu that scrolls, 10 up or down before the gray is there scrolls instead. In one that fits, no limit | Not read (G93) | Not read (G93) | settled; buttons and pills open (G93) |
+| 2.19.8 | **Sliding off** | Goes at once; on the same row again it is back. It never moves to another row | On another row: place, size and corner glide there on 1/.18. Off all rows: it goes | Lets go 70 outside the edge, 25 on a tablet, and is back inside that line; in UIKit both take the time of 2.19.6 | Moves from pill to pill. Off all of them: not read (G93) | settled; off all pills open (G93) |
+| 2.19.9 | **Lifting** | The gray stays, now as "chosen", while the page opens. On the way back it fades with the time and curve of that transition, also under a finger that swipes back | On a row: does it. Off the rows: nothing. A row that keeps the menu open loses the gray after .1 s | Goes as in 2.19.6 | Does what the pill under the finger says | settled; the curve of the way back: settled law, input open (G89) |
+| 2.19.10 | **Haptic** | Not read (G93) | Selection tick, volume .4, at each new row, at least .04 s apart; none at the first | Not read (G93) | A tick at each new pill; none at the first | settled; lists and buttons open (G93) |
+
+(PR §1 for lists, §2 for menus, §3 for buttons, §4 for pills. The menu's gray, its fading and its gliding were read once, in the code: G92.)
+
+**2.19.11 What a press makes of a button without glass.** "x .75" is alpha times .75, "white .1" is white mixed in at .1:
+
+| Kind | Words and icon, light / dark | Fill, light / dark |
+| --- | --- | --- |
+| UIKit system button; SwiftUI borderless | opacity .2 / .4 | none |
+| UIKit plain | x .75 / white .2 | none |
+| SwiftUI plain | opacity .75 / .75 | none |
+| Gray: UIKit gray, SwiftUI bordered | x .75 / white .1 | 120, 120, 128 at .16 / .32, the secondary system fill, becomes x .75 / white .05 |
+| Tinted: UIKit tinted, SwiftUI bordered with a tint | x .75 / white .1 | the tint at .18 → .117 / .25 → .175, in SwiftUI .25 → .35. In UIKit yellow in light .2 → .13, red and pink in dark .2 → .14 |
+| Filled: UIKit filled, SwiftUI prominent | x .75 / x .75 | x .75 / white .2 |
+
+(settled; PR §3 and addresses)
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.19.12 | **The menu's gray** is a colour matrix on the encoded rgb below it, alpha 1. Light, rows for r, g, b: (1.177642, −.142601, −.027040), (−.072188, 1.107983, −.027796), (−.072943, −.141469, 1.222412), each − .084. Dark: (1.060532, −.077966, −.014566), (−.039318, 1.022549, −.015231), (−.039983, −.076969, 1.084952), each + .12 | settled; how it is drawn: as in 2.9.1 (G8) | PR §2 and addresses |
+| 2.19.13 | **A menu row with a submenu** opens by itself when the finger rests on it, after .5 s or .1 s by the style of the menu | settled; which style a phone uses open (G91) | PR Open and addresses |
+| 2.19.14 | **On a glass sheet** a row and a button do the same as on a page. A plain row is clear at rest and gets the opaque gray. A gray button has a vibrant fill at rest (2.9.1); pressed, a finished colour is handed over, which would be the flat gray of 2.19.11 | settled; the gray button: settled law, input open (G90) | PR §4 |
+| 2.19.15 | **The light of the glass** (2.11.7) shows as well, at any point of a glass that answers, whatever lies there, and from the touch itself (2.11.2). So in a sheet that scrolls it is there .15 s before the gray of the row | settled; traced, not executed | PR §4 |
+| 2.19.16 | **SwiftUI's lists** run on the same lists and states | settled law, input open: rows that hold a button (G93) | PR §1 |
+
 ## Touch glow
 
 The laws are 2.11.7 to 2.11.16. Here is what the older sources add.
@@ -247,7 +287,7 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 | GG-HostMeanGrid | Not in force, with GG-BackdropLuma. It was: Modern backend records the actual optical host, reduces to8×8, computes linear luminance on GPU, carries one mean texel through the ordered paint chain. | Fixed grid approximates full clipped-area mean and rounded-boundary membership. Adversarial/native residual unknown; only global SDR range≤255 codes is guaranteed. | CM:505 |
 | GG-LegacyBackdropMean | Not in force, with GG-BackdropLuma. It was: API26 uses its existing optical average sample composited over actual background; unavailable source uses actual background. | Averaging precedes nonlinear decode and may precede optical detail. Native residual unknown; global SDR range≤255 codes. | CM:506 |
 | GG-SDRMatrix | Recovered coefficients; separate F32 grayscale decode/encode, q cap255/256, cleaned gain and coefficients. Float32 SDR, no LUT/noise/dither/HDR. Each matrix reads incoming D: broad, oldest retirees, current. No clamp before the blend (2.11.10; CONFLICTS.md, item 42); it was: signed component clamp[-.75,1] on modern backend. | Native provider/program/Half/aware helper/capture/display topology unbound. Native colour residual unknown. | CM:507 |
-| GG-LegacySDRClamp | API26 Canvas matrix clamps to[0,1] before blend, with no software readback. Explicit LEAD decision glow-legacy-clamp. | Without the limit of 2.11.10 the gap is larger than reckoned here: .57 for .95 in the check under "By size". It was: difference from chosen signed helper≤.75×effective alpha/channel before final clamp; SDR range≤255 codes. Native residual unknown. | CM:508 |
+| GG-LegacySDRClamp | API26 Canvas matrix clamps to[0,1] before blend, with no software readback. Explicit LEAD decision glow-legacy-clamp. | Without the limit of 2.11.10 the gap is larger than reckoned here: .57 for .94 in the check under "By size". It was: difference from chosen signed helper≤.75×effective alpha/channel before final clamp; SDR range≤255 codes. Native residual unknown. | CM:508 |
 | GG-BodyAdoption | Same-source adoption deep-copies every channel/epoch. Mixed-source adoption weights alpha/alpha velocity/target and keeps distinct local centres; older records retire. Axis changes affect body strain only. | Native split/rejoin lifetime and weighting joins unbound. | CM:509 |
 | GG-FluidTransport | Glow inherits exactly one shared body affine transform, independently expands mask q and inverse-places the centre. Fluid owns A and drift d; no new oscillator. | Frozen shared fluid helper integrated; native affine inheritance/optical map unbound. | CM:510 |
 | GG-NoExtraWave | Extra non-affine wave amplitude0 dp; use the shared body transform only. | No recovered producer for an additional wave. | CM:511 |
@@ -260,4 +300,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-For a button: G34, G35, G39 to G41, G87. For other surfaces: G36, G38. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G56 to G59. For the edge of both lenses: G86. Hold-to-open continuity.
+For a button: G34, G35, G39 to G41, G87. For other surfaces: G36, G38. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G56 to G59. For the edge of both lenses: G86. For rows and buttons that are not glass: G89 to G93. Hold-to-open continuity.

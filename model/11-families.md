@@ -49,11 +49,11 @@ Every element keeps the regular button's recipe (C-rows of [02-refraction.md](02
 
 ## The edge of the clear lens, from bottom to top
 
-What the mark of the tab bar and the thumbs of a switch and a slider draw while they are lifted. With the bend of the lens (2.3.3, content slider for the thumbs and control for the mark) this section is enough to draw it. m is the short side of the lifted lens, depth the distance inward from the outline, x runs to the right and y down.
+What the mark of the tab bar and the thumbs of a switch and a slider draw while they are lifted. With the bend of the lens (2.3.3) and its face, shadow, highlights and tint (2.3.7 to 2.3.11), content slider for the thumbs and control for the mark, this section is enough to draw it. m is the short side of the lifted lens, depth the distance inward from the outline, x runs to the right and y down.
 
 | # | Layer or law | Value | Tag | Source |
 | --- | --- | --- | --- | --- |
-| 2.3.21 | **Order**, from the bottom | the page, for the tab mark alone bent once already (2.3.29); the shadow and the bent, blurred picture; the tint; the split copy; the highlights; the lens's own content; the inner shadow | settled | LE §3 |
+| 2.3.21 | **Order**, from the bottom | the page, for the tab mark alone bent once already (2.3.29); the shadow (2.3.8) and the bent, blurred picture; the tint (2.3.11); the split copy; the highlights (2.3.10); the lens's own content; the inner shadow | settled | LE §3 |
 | 2.3.22 | **Split copy: of what** | The picture behind the lens, already bent, blurred and tinted, drawn a second time in seven samples. Never the lens's own content. On by default on all three lenses | settled | LE §1 |
 | 2.3.23 | **Its strength** | s = max(0, 1 − depth/(.2 m)), times the coverage of the outline; all four channels are multiplied, then it is laid over the picture. Of the way from the outline to the middle: 0 % 1, 5 % .875, 10 % .75, 25 % .375, from 40 % on 0 | settled | LE §1 |
 | 2.3.24 | **Its shift** | P = m/19 everywhere; only the strength falls inward. With g the outward direction of the edge, of length 1, and W × H the captured picture: shift x = P (cos 15° · g_y − sin 15° · g_x) W/H, shift y = P (cos 15° · g_x + sin 15° · g_y) H/W. So it runs mostly along the edge: upright lines that cross the top edge get coloured, lines along it hardly | settled; W and H: settled law, input open (G86), taken as the lens and m/19 more on every side | LE §1 |
@@ -168,11 +168,11 @@ A pill button on the glass of an alert is a fill drawn on the finished glass, no
 | 2.9.3 | **Accent (preferred) pill.** Opaque, 0, 136, 255 light and 0, 145, 255 dark; an app tint replaces it. A preferred action that destroys keeps the gray pill and red words | settled | PL Values, reading 2 |
 | 2.9.4 | **Words.** Flat colours. On gray 0, 0, 0 light and 255, 255, 255 dark; on accent white; red 255, 56, 60 light and 255, 66, 69 dark. Body style, medium; preferred semibold | settled | PL Values |
 | 2.9.5 | **Disabled.** The pill is the gray one, also for the accent; words 60, 60, 67 at 0.30 light and 235, 235, 245 at 0.30 dark. A glass button has another rule, 2.12.10 | settled | PL Values |
-| 2.9.6 | **Pressed.** The pill goes to opacity 0.4 in 0.1 s. For gray that composes to light D − 0.048, dark 0.956 D + 0.044, if the opacity acts on the filtered view | settled; the composition: settled law, input open; any other effect of the row open (G32) | PL Values |
+| 2.9.6 | **Pressed.** Only the pill fades, there and back: 2.19.1 to 2.19.10 in [08-press.md](08-press.md), last column. For gray its opacity there composes to light D − 0.048, dark 0.956 D + 0.044, if the opacity acts on the filtered view | settled; the composition: settled law, input open (G8) | PL Values; PR §4 |
 | 2.9.7 | **Shape.** Height at least 48, 16 in from each side, 8 between buttons. Corner half the height, at most 32 at accessibility text sizes, no continuous curve. Used only when the action's title is centred | settled | PL Values |
 | 2.9.8 | **Increase Contrast** (light / dark): blue 30, 110, 244 / 92, 184, 255; red 233, 21, 45 / 255, 97, 101; disabled words at 0.70 / 0.55. The flat tertiary fill at 0.20 / 0.32; it matters only where the fill is flat (2.9.10) | settled | PL reading 2 |
 | 2.9.9 | **Glass of the alert.** Regular variant 0, flexible, no tint; corner 34 continuous. Width 320; at accessibility text sizes, or if a button is wider than that, the short side of the screen − 36, at least 270. Height, scrolling and how the buttons stand: 2.17.6a to 2.17.6c | settled | PL Values; GP §4 |
-| 2.9.10 | **Action sheet.** The same pill and the same colour rule, on regular glass (2.17.23). Whether its gray is this fill or the flat one follows from 2.9.1 and was not read by itself. Flat tertiary fill: 118, 118, 128 at 0.12 light, 0.24 dark | settled; the gray: settled law, input open | PL Values, reading 2; OP §3 |
+| 2.9.10 | **Action sheet.** The same pill and the same colour rule, on regular glass (2.17.23). The inline style has no pill. Whether its gray is this fill or the flat one follows from 2.9.1 and was not read by itself. Flat tertiary fill: 118, 118, 128 at 0.12 light, 0.24 dark | settled; the gray: settled law, input open | PL Values, reading 2; OP §3; PR §4 |
 
 ## Scrolling
 

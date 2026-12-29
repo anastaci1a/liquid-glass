@@ -75,7 +75,7 @@ This is not the menu's morph. The menu has two bodies, springs of its own, a kic
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a plain list: their background becomes clear. No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4 |
+| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a plain list: their background becomes clear; under a finger 2.19.14. No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4 |
 
 ## One over another
 
@@ -90,4 +90,4 @@ This is not the menu's morph. The menu has two bodies, springs of its own, a kic
 
 ## Open here
 
-G60 to G69, G75 and G76 in [12-open.md](12-open.md), each with what is built until then; the live size (G16); the inline style of an action sheet and a pressed row (G32).
+G60 to G69, G75 and G76 in [12-open.md](12-open.md), each with what is built until then; the live size (G16); the buttons at the bottom of a sheet (G32); a gray button pressed on glass (G90).
