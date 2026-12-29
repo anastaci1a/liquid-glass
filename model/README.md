@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Eighteen readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL and ML under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Nineteen readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML and AW under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -23,7 +23,7 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | [12-open.md](12-open.md) | Everything unknown, and what holds until it is known |
 | [13-buttons.md](13-buttons.md) | Glass buttons at rest, of each kind and size; bars and their groups |
 | [14-text.md](14-text.md) | Text styles, which element uses which, the title of a page, distances |
-| [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, size and place, coming and going, one over another |
+| [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, distances, size and place, coming and going, one over another, a tap beside it |
 | [16-scroll-edge.md](16-scroll-edge.md) | How the page fades out under a bar, and what the glass above it takes from that |
 | [tables.md](tables.md) | Worked numbers by size and brightness |
 | [twin/](twin/) | The popup motion as a program, with its expected output |
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL and ML name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML and AW name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -98,5 +98,6 @@ Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90
 | PR | Pressed rows and buttons that are not glass | 157ca49aadca689baaee7f1d04da7c38eaa7ac03874fb066fe7475d47ce5612c |
 | SL | The light under a finger on large glass that holds things | 198c9422a1246ff37041ce7cf2d40e590c9b1d20bb43a3ce56516dd478174193 |
 | ML | A held menu item in light over a white page | ddefa0c7d89ee25fb33ea9f549a2f651d55dd816b61637233f9088b5e4261032 |
+| AW | Alert, action sheet, popover: distances and small rules. It continues OP and GP | 6511014a049bea7ecb64336d2e1fdc801caaae0f9f852fc85ec24843502bb94b |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

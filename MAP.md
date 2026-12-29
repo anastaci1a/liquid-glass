@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -532,7 +532,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:446 | 385, 10.33 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:589 | 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | GV:591 | 294, 181, 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
-| CM:3 | 17.7, 17.9 | dropped: scope and department of the old document |
+| CM:3 | 17.7 | dropped: scope and department of the old document |
 | CM:7 | 151, 148, 179, 211 | dropped: summaries of its three passes |
 | CM:23 | 63 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:28 | 366, 830, 536, 189 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
@@ -569,7 +569,6 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:624 | 1005 | issue number |
 | CM:644 | 139, 818, 77 | dropped: proof pointers of the shadow branch |
 | FS:381 | 11.3 | section number, not a value |
-| FS:387 | 116 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:391 | 76, 1.388, 1.592 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:400 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:401 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |

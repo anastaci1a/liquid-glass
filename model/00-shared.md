@@ -10,7 +10,7 @@ What every glass part relies on: which kinds of glass exist, which one a surface
 | Two public variants, regular the default in a capsule (1.1) | Capsule default `ui/LiquidGlass.kt:267`; one unnamed material | A clear variant |
 | Variant chosen by the component, never by the screen (1.4) | Screens choose depth scales: `ui/LiquidGlass.kt:48-49`, `ui/SlidingTabs.kt:185, 295`, `ui/GlassMorph.kt:135, 434, 1068, 1232` | The selection rule |
 | Accessibility branches (2.0.4 to 2.0.5a, 2.1.21, 2.1.22) | Reduced motion only (`ui/InterfaceMotion.kt:86-89`, `ui/LiquidGlass.kt:269, 278`) | Reduce Transparency, Increase Contrast, Button Shapes |
-| A screen without headroom (2.1.13a) | No | The .97 on the glass |
+| A screen without headroom (2.1.13a) | No | The .97 on the glass, the shift of the shadow |
 | Platform floor | Lens only on API 33 and later (`ui/LiquidGlass.kt:285, 315`) | nothing |
 
 ## Five responsibilities
@@ -155,21 +155,21 @@ The order inside those stages: common seed, guarded alternate seed, motion, tran
 
 ## A screen without headroom
 
-The headroom H is how far above white a display can show: 1 is not at all, 1.2 is what the recipe is made for. An Android app that does not ask for more has H = 1. What is then different, on regular glass:
+The headroom H is how far above white a display can show: 1 is not at all, 1.2 is what the recipe is made for. An Android app that does not ask for more has H = 1, and Localica draws so: the column "At H = 1" is in force (LEAD decision, [12-open.md](12-open.md)). What is then different, on regular glass:
 
 | | From H = 1.2 | At H = 1 | How sure |
 | --- | --- | --- | --- |
 | **Glass with its fill**, before the tint and the edge light | as the recipe gives it | times .97, light and dark | 2.1.13a: settled law, input open (G20) |
 | **At the edge** | | the .97 is whole deeper than 2 pixelLength inside, and gone from 1 pixelLength outwards | the same |
-| **Alpha of the shadow's black fill**, light | .12 (2.1.9) | .12 + .08 = .20 at M = 48, .12 + .24 = .36 at M = 160 | the same; the app keeps .12 until G95 is decided |
+| **Alpha of the shadow's black fill**, light | .12 (2.1.9) | .12 + .08 = .20 at M = 48, .12 + .24 = .36 at M = 160 | the same |
 | **Light under a finger** | can pass white, up to H^(1/2.22) encoded | cut at white | settled (2.11.10) |
 
-Worked, of 255, a menu in light over a white page at H = 1, glass / the gray of a held row: at rest 252 / 232, at the finger 255 / 255, so there the gray cannot be seen (2.19.12). (computed)
+Worked, of 255, a menu in light over a white page at H = 1, glass / the gray of a held row: at rest 252 / 232, at the finger 255 / 255, so there the gray cannot be seen (2.19.12). (computed) The app limits its light there: "Held row of a menu in light" in [08-press.md](08-press.md).
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.1.13 | **SDR/HDR, the values.** headroom 1.2; shadow opacity shift map(M; 48…160 → 0.08…0.24); white-point shift 0.97; distances (−2, −1) × pixelLength, which is (−1, −0.5) at the fixture's pixelLength 0.5 | settled | GV:184; E3 CV04; CM S31; T1 |
-| 2.1.13a | **What they do.** x = (clamp(H, 1, 1.2) − 1)/.2. The rgb of the glass, after face and fill, is multiplied by 1 − .03 (1 − x); this is the end of the background step of 2.0.8, so the tint, the edge light and the touch lights come after it and are not multiplied themselves. And (1 − x) · the shadow shift is added to the alpha of the shadow's fill. The factor fades out in a straight line between the two distances. Nothing of this where 2.1.12 takes the values away, as below a sheet that dims. Not read: whether the shift does anything in dark, where the shadow has no fill, and whether clear glass has these values; until then neither gets anything, a choice (G15) | settled law, input open: the layer mask and the flags of a live surface (G20) | ML 7; for the shadow also `1005-ios-interaction-parity/astra-1005-shadow/FINDINGS.md` |
+| 2.1.13a | **What they do.** x = (clamp(H, 1, 1.2) − 1)/.2. The rgb of the glass, after face and fill, is multiplied by 1 − .03 (1 − x); this is the end of the background step of 2.0.8, so the tint, the edge light and the touch lights come after it and are not multiplied themselves. And (1 − x) · the shadow shift is added to the alpha of the shadow's fill. The factor fades out in a straight line between the two distances. Nothing of this where 2.1.12 takes the values away, as below a sheet that dims. Not read: whether the shift does anything in dark, where the shadow has no fill, and whether clear glass has these values; until then neither gets anything, a choice (G15) | settled law, input open: the layer mask and the flags of a live surface (G20) | ML 7; for the shadow also the shadow reading behind CM:630 |
 | 2.1.13b | **Where H comes from.** From the display service; it starts at 1. The system asks that service for the highest value any visible layer wants, limited by what the display can do, and switches the extended range off if that is not above 1. The light under a finger asks for nothing. Of the glass only its bright edge would ask, for the 1.2 of 2.1.11, so with only glass on the screen H is at most 1.2 | settled; that the service then reports 1 and stays within the request, and that the edge of a live surface carries the 1.2: settled law, input open; what a phone grants: open (G87) | ML 8 to 10 |
 
 ## The reference device and the selected control
