@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Nine readings of iOS 26 were added on 2026-12-28 (ED, PL, TL, IG, GB, TY, SW, OP and GP under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Eleven readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA and SE under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -24,16 +24,17 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | [13-buttons.md](13-buttons.md) | Glass buttons at rest, of each kind and size; bars and their groups |
 | [14-text.md](14-text.md) | Text styles, which element uses which, the title of a page, distances |
 | [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, size and place, coming and going, one over another |
+| [16-scroll-edge.md](16-scroll-edge.md) | How the page fades out under a bar, and what the glass above it takes from that |
 | [tables.md](tables.md) | Worked numbers by size and brightness |
 | [twin/](twin/) | The popup motion as a program, with its expected output |
 
-Files 00, 11 to 15 and tables are not build steps. They exist so that a shared rule, an unknown or a table is stated once and the parts stay short. 13 to 15 were added last and stand after 12 so that no number changes. Each build step starts with what main has at commit c28744cf and what is missing; 13 to 15 were not compared yet.
+Files 00, 11 to 16 and tables are not build steps. They exist so that a shared rule, an unknown or a table is stated once and the parts stay short. 13 to 16 were added last and stand after 12 so that no number changes. Each build step starts with what main has at commit c28744cf and what is missing; 13 to 16 were not compared yet.
 
 ## How to read a row
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP and GP name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA and SE name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -47,7 +48,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G76 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G85 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -75,7 +76,7 @@ All in Localica's working notes, outside this repository, frozen; needed only to
 | FS | `0-fable-localica-fluid-spec-f-1223/FLUID-SPEC.md`, revision F | 87191e56ad550a60fa90696e4c0db6af04fed323bc5039149f99fab838486f3c |
 | CM | `1005-ios-interaction-parity/astra-1005-canonical/CANONICAL-MODEL.md`; `BRANCHES.tsv` beside it | ad0ae49b01603c9994e3a97373fe317addfa31ad9b7caffa8c82a7f2f42c4f28 |
 
-Added on 2026-12-28, each a static reading of build 23G90 with its numbered readings; nothing was run or measured. Named by title, with the sha256 of the result. Their marks S, C and O are settled, settled law with input open, and open here.
+Added on 2026-12-28, GA and SE on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA replayed the law of 2.6.12 in an emulator). Named by title, with the sha256 of the result. Their marks S, C (in SE: L) and O are settled, settled law with input open, and open here.
 
 | Name | Reading | sha256 |
 | --- | --- | --- |
@@ -88,5 +89,7 @@ Added on 2026-12-28, each a static reading of build 23G90 with its numbered read
 | SW | The switch and the slider | bb6c05780266bea514b7e872641569136ce04dbc78fd30f7cd87b9c1009d56f4 |
 | OP | How an alert, a sheet, an action sheet and a popover are built, and how they come and go | 71aab22f398889cad4f2bf142aca2bffee1f984a320d1d41dceb1f95b9f5442a |
 | GP | Six gaps in the glass model: sheet, switch, slider, alert, action sheet and popover, glass below a sheet. It continues SW and OP | a496574c13b89eebad26f9bac359325acb4ab744fa215576141b333fdcf52549 |
+| GA | How a piece of glass appears and disappears | c9e1eb26ffbe1195c394524801ebb975af3116466fe128680ac4fcf5fd9b19b5 |
+| SE | The scroll edge effect | 9f870d1a77bcf27df700e60c2a0735e341634e778882c433e22e49c454a4b6c9 |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

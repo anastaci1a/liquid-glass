@@ -189,8 +189,8 @@ Every value below is an input of the model with the default taken today, never a
 | BR33 SolariumUseDisplayAngle preference → options bit 1 | absent | absent preference | open, default assumed |
 | BR73 Source capture ratio (CA_BACKDROP_SCALE override) | no override | setting default | settled |
 | BR96 UIAnimationDragCoefficient (slow-animations debug) | 1 | assumption | open, default assumed |
-| BR122 Scroll-edge preferences | absent | absent preference | open, default assumed |
-| BR126 Blur filter preferences (effectSoftBlur / effectHardBlur) | absent | absent preference | open, default assumed |
+| BR122 Scroll-edge preferences | absent (2.18.7, 2.18.8, 2.18.19) | absent preference | open, default assumed |
+| BR126 Blur filter preferences (effectSoftBlur / effectHardBlur) | absent (2.18.9, 2.18.10) | absent preference | open, default assumed |
 | BR150 Hysteresis range preference override | absent (fallback ranges) | absent preference | open, default assumed |
 
 | Input | Default taken | How the default is known | State |

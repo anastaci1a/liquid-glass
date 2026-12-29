@@ -93,8 +93,9 @@ The floating bar of a phone in portrait (compact width, regular height). W is th
 | 2.8.6 | **Padding.** 1 to 3 items: 24 at the ends, 4 top and bottom, gap 32. 4 items: 24 at the ends; 5 or more: 15; both fill the width, with 12 added to each item's own width. A bar that hosts other elements fills the width with 1 to 3 items too | settled | ED §2, reading 4 |
 | 2.8.7 | **The mark of the chosen tab at rest is not glass and has no edge light.** It is a backdrop at scale 0.25 with a blur of radius 2 and then a matrix M on rgb. Light: M B − 0.2, rows (1.185, −0.05, −0.005), (−0.015, 1.15, −0.005), (−0.015, −0.05, 1.195). Dark: M B + 0.135, rows (1.082, −0.113, −0.011), (−0.034, 1.003, −0.011), (−0.034, −0.113, 1.105). Gray B: light 1.13 B − 0.2, dark 0.958 B + 0.135 | settled | ED §2, reading 5 |
 | 2.8.8 | **Frame of the mark.** 4 from the top, the bottom and the near end; 54 high, w + 40 wide (94 at w = 54); item i, from 0, starts at 4 + i (w + 32). Capsule, radius 27 | settled (1 to 3 items) | ED §2, readings 4 and 5 |
-| 2.8.9 | **Scroll edge effect.** Yes: pocket interaction style 2, over the bar's room at the platter's height, unless a container above has one | settled; its look open (G31) | ED §2, reading 5 |
+| 2.8.9 | **Scroll edge effect.** Yes, over the bar's room at the platter's height, unless a container above has one. How it looks: [16-scroll-edge.md](16-scroll-edge.md), its place 2.18.15. The "style 2" with which the bar asks for it says that it is a bar, not how it looks (CONFLICTS.md, item 38) | settled | ED §2, reading 5; SE §2.5, §3.4 |
 | 2.8.10 | **Wide set**, when the width is regular, or when the height is compact and the bar at least 568 wide: side margin 38, bottom 20, height 44, minimized 44. The extra inset when minimized is 7 in the compact set and 0 here | settled | ED §2, reading 4 |
+| 2.8.11 | **Hidden and shown.** No glass is set or removed, so nothing materializes. The bar moves by its frame, down by its own height and back up, or sideways with a push; one kind fades by opacity instead | settled; duration open (G81) | GA §4 |
 
 ## Switch and slider at rest
 

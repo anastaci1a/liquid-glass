@@ -32,9 +32,9 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 | 12 | Largest offset of the stranded kick | FS:526 and §10.3: "at most 10 pt at rest, 15.4 pt in transit", without naming the case | These are the case "fixture". The stock placements reach 7.831 to 8.403 pt at rest and 12.060 to 12.940 pt in transit (twin 5) |
 | 13 | Settling bounds in §9.4 | 0.044 pt (Open) and 0.647 pt (Close), stated for six cases "at 60 Hz" | Unchanged, valid at 60 Hz only. The blind review of FS measured 0.714 pt for the picker at 120 Hz; that figure is not in FS and is not in the model |
 
-## D. The readings of 2026-12-28
+## D. The readings of 2026-12-28 and 2026-12-29
 
-ED, PL, TL, IG, GB, TY, SW, OP and GP as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA and SE as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -61,6 +61,10 @@ ED, PL, TL, IG, GB, TY, SW, OP and GP as in model/README.md. Both sides stand; n
 | 34 | Glass and solid of a sheet during the exchange | OP Open, what it would build, and the model until now (G60): the solid one fades in over the glass, and out the same way | GP §1: the solid colour lies below the glass and fades; the glass does not fade, it is taken away or put in in one step | GP (2.17.11). The other was advice for what had not been followed |
 | 35 | The switch when a touch is cancelled or leaves it | SW §2: leaving ends the press, with no word of a flip; a cancel flips, but without a second check, so its advice was not to flip, and the model built that (G55) | GP §2: both flip it, unless a drag already did | GP (2.16.7): it read both paths. SW was right on the cancel, its advice was not |
 | 36 | Width and place of an action sheet at its source | OP §3: it covers its button. The model until now (G68), a choice: 320 wide, centred on the button, inside the page margin | GP §5: 240 wide, at the side with the largest visible area, pushed inside the safe area less 10; it may cover the button | GP (2.17.24, 2.17.24a). The width and the centring were assumptions, and "covers" said too much |
+| 37 | What drives a piece of glass that materializes | GV:343 (2.6.2, from E5 A06): five channels, opacity, blur, appearance scale, scale pulse and translation kick; whether anything optical changes was not recorded (GV:353), and the model built "only those three" (G6) | GA §1, §2: every number of the glass, and of the five channels the first three; pulse and kick run only in a matched change. Opacity and blur never touch the glass | GA (2.6.2, 2.6.8a, 2.6.12). The five are the channels of the modifier; GA read when each of them runs |
+| 38 | "Style 2" of the tab bar's scroll edge effect | ED §2 and the model until now (G31): pocket style 2, taken as a look that was not known | SE §2.5, addresses: the number is the kind of the element, 2 for a bar; the look is the soft one, as under every bar | SE (2.8.9, 2.18.20) |
+| 39 | The large title as it leaves | The model until now (14-text): cut off under the bar | SE §2.4: the page can take it in as content, and it then fades like a row; that a stock page always does was not read | SE, with its mark (2.18.14, G84). The switch of 2.14.10 stays: it speaks of the height that is left, not of the edge |
+| 40 | Glass that UIKit sets or removes while an animation runs | GP §1: the glass of a sheet is there or gone in one step, although the exchange runs inside the animation (2.17.11) | GA §4: glass set or removed inside a view animation is mixed, if the caller passes a flag | Both: GP followed the path of the sheet, GA the general one, and which callers pass the flag is not known (G77). A sheet stays as GP has it |
 
 ## E. Looks like a conflict and is not
 
@@ -69,17 +73,19 @@ ED, PL, TL, IG, GB, TY, SW, OP and GP as in model/README.md. Both sides stand; n
 | Colour matrix of CM's evaluated control against GV 2.1.5 and 2.1.6 | The matrix is those two rows multiplied out |
 | Backdrop scale 0.25 (GV:171, CM:171) against 0.5 (CM:385, FS §11.2) | 0.25 is the recipe. 0.5 is the resolution of the app's own recording, whose blur is converted for it |
 | Brightness spring 0.5 s against 0.6 s (GV:206, CM:194) | 0.6 s applies only if a named duration is absent. Both are in 2.1.24 |
+| Brightness spring .5 s (2.1.24) against .6 s in a bar (2.18.8, 2.18.23) | The first is the glass that adapts by itself; the second belongs to the scroll edge effect and the bar above it |
 | Fifth blur distance 96 against 9.6 (GV, CM:173) | Seed value and presented value |
 | Shadow height 19.2 against 0; bleed blur 33.6 against 0 (GV:179, 181; CM:177, 178) | Before and after the normalization that applies at M ≤ 64 |
 | Shadow radius 24, blur 40 against support 48 (GV:179, CM:624) | 48 is the shift of 8 plus the blur of 40 |
 | Deceleration 0.996 against 0.9954 (GV:351, CM) | The first is for the shape, the second for the content |
+| Blur 10 of a piece that comes (2.6.3) against the blur of its glass (2.6.12) | The first is on the words and the icon, the second on what lies behind the glass |
 | A mark at rest that is not glass (2.8.7) against the selection lens (1.4.9) | The lens is there only while the mark is lifted |
 | Glass at rest drawn by the regular recipe against a pill that is only a fill (2.9.2) | The pill lies on the alert's glass; it has none of its own (1.4.14) |
 | Apple's talk (WWDC25, session 219) says the lens "moves in tandem with your interaction"; TL reads a spring (2.10.5) | The spring is short, .85/.2; the talk gives no number |
 | A switched-off accent pill turns gray (2.9.5); a switched-off prominent glass button keeps a faint gray made from its tint (2.12.10) | Two controls: the first is a fill on the alert's glass, the second is glass |
 | The touched icon in a pill dims by .2 or .4 (2.11.19); the words of a pressed button by the table in 13-buttons | Two controls: an icon inside a shared pill, and a button with its own glass |
 | A bottom toolbar item of 44 in the checks of the popup (10) against 48 (2.13.2) | The 44 is an input of the twin, from another build; no number is carried between them |
-| A scale of 1.2 as an alert comes (2.17.2) against the 1.2 of materialize (2.6.4) | Two paths: the first is the whole alert, without a cap; the second is glass alone, capped at 16 points |
+| A scale of 1.2 as an alert comes (2.17.2) against the 1.2 of materialize (2.6.4) | Two paths: the first is the whole alert, without a cap; the second is one piece of glass with its words, capped at 16 points |
 | .8/.3 for a popover (2.17.25) against the menu's springs in 10 | Two morphs; the menu's has two bodies |
 | .625/.27 for the lift of a thumb (2.16.3) against 1/.25 for the tab bar's mark (2.10.2) | One lens in two sizes |
 | A slider that follows the finger at once against (W − 37)/W of its travel (2.16.10) | The value follows the finger over W; the thumb has only W − 37 to go |

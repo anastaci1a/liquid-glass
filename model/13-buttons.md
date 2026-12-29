@@ -89,8 +89,11 @@ In a bar a button has no glass of its own. The bar lays one piece under a whole 
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.13.13 | **In the toolbar** a button that comes, goes or moves takes its glass along by matched geometry (frame, centre): it changes shape from one place to the other. The words have a transition only if the button carries a name for one | settled; the look of the named one open (G49) | GB §6 |
-| 2.13.14 | **In the navigation bar** the pill has the phases identity, morphed and dematerialized, with a blur of the content, none with Reduce Motion | settled law, input open; springs and times open (G49) | GB §6 |
+| 2.13.13 | **In the toolbar** a button that comes, goes or moves takes its glass along by matched geometry (frame, centre): it changes shape from one place to the other. The words have a transition only if the button carries a name for one. Without a partner to come from or go to it materializes (2.6.2) | settled; without a partner: settled law, input open; the look of the named one open (G49) | GB §6; GA §4 |
+| 2.13.14 | **In the navigation bar** a piece has three phases. Identity: content sharp and opaque, with glass. Morphed: content at blur 10 and opacity 0, **with** glass. Dematerialized: the same content **without** glass, which mixes away by 2.6.12. Between them a spring of .416 s, bounce 0. With Reduce Motion no blur | settled | GB §6; GA §4 |
+| 2.13.14a | **Which phase, and when.** A new piece without a partner starts dematerialized and goes to identity after .04 s. One with a partner starts morphed, at the partner's place, and goes to identity after .04 + .4 · distance/own width seconds. A piece that leaves goes to morphed if it has a partner, to dematerialized if it has none or cross-fade is preferred | settled | GA §4 |
+| 2.13.14b | **A piece whose frame changes in place** goes out after .01 s and comes back after .14 s | settled law, input open (G49) | GA §4 |
+| 2.13.14c | **The bar's own numbers** for a matched change, duration / bounce. For 2.6.5: .416/.25. For 2.6.7: up .292/.5; height back .416/.416 after .113 s; width back .416/.5 after .142 s; blur .416/.25. For 2.6.8: out .25/0 after .05 s; back .5/.166 after .15 s. For 2.6.9: .083 to .166 s, factor .33 | settled as set; whether the bar uses the last ones open (G49) | GA §4 |
 | 2.13.15 | **New words or a new icon** in a UIKit button: a cross-dissolve of 0.25 s, only if the button is marked to animate its content and animations are on. Icon to icon: the app's own symbol transition, else none | settled; who sets the mark open (G49) | GB §6 |
 
 ## Open here

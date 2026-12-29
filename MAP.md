@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 (ED, PL, TL, IG, GB, TY, SW, OP, GP in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -398,20 +398,20 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | BR118 | Intermediate layer wrapping | **dropped:** how the platform schedules and delivers its own animations; the app has one clock |
 | BR119 | FluidSpring fresh versus merge | 05-adaptation, 2.1.24 |
 | BR120 | pixelLength source | 00-shared |
-| BR121 | Scroll-pocket source | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
+| BR121 | Scroll-pocket source | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
 | BR122 | Scroll-edge preferences | 00-shared |
-| BR123 | Luminance-adjustment alpha and replay | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR124 | Luminance-adjustment source precedence | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR125 | Sampled pocket glass style | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
+| BR123 | Luminance-adjustment alpha and replay | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR124 | Luminance-adjustment source precedence | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR125 | Sampled pocket glass style | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
 | BR126 | Blur filter preferences (effectSoftBlur / effectHardBlur) | 00-shared |
-| BR127 | Pocket blur radius | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR128 | Pocket style mode | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR129 | Edge frost and edge animation request | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR130 | Pocket receiver target | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR131 | Pocket target eligibility | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
+| BR127 | Pocket blur radius | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR128 | Pocket style mode | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR129 | Edge frost and edge animation request | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR130 | Pocket receiver target | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR131 | Pocket target eligibility | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
 | BR132 | Trait frost versus variant frost | 00-shared, "Inputs that are not variants" |
-| BR133 | Edge geometry flag | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR134 | Edge fade alpha | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
+| BR133 | Edge geometry flag | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR134 | Edge fade alpha | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
 | BR135 | UIView animation options (repeat/autoreverse) | **dropped:** how the platform schedules and delivers its own animations; the app has one clock |
 | BR136 | Contour mode | 12-open |
 | BR137 | Sampled SDF precision by size | **dropped:** internal step of the platform's renderer; no visible rule |
@@ -425,8 +425,8 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | BR145 | Glow lifecycle phase | 08-press, "Touch glow" |
 | BR146 | Glow target smoothing | 08-press, "Touch glow" |
 | BR147 | Compiler load-address feature (bit 51) | 00-shared |
-| BR148 | Fixed background color | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
-| BR149 | Child background style tag | **dropped:** edge effect of a scrolling container; not the glass of a surface and not planned |
+| BR148 | Fixed background color | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
+| BR149 | Child background style tag | **dropped:** edge effect of a scrolling container; not the glass of a surface. The effect is in 16-scroll-edge from a later reading (SE), not from here |
 | BR150 | Hysteresis range preference override | 00-shared |
 | BR151 | Explicit configuration color scheme versus adaptive hysteresis | 05-adaptation, 2.1.23 |
 
@@ -550,7 +550,6 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:205 | 396, 272 | memory sizes and ids of the platform's mask storage |
 | CM:209 | 32768, 2.2200000286102295 | table sizes and a default gamma that CM says is "not a live constant" |
 | CM:412 | 5.166041 | 01-color-filter: the corrected 2x value is in the table; the superseded one is in CONFLICTS.md, item 9 |
-| CM:414 | 0.02 | dropped: how the fit error was measured |
 | CM:458 | 44388684051 | dropped: names of app tests and proofs of the refraction branch; rules for later proposals |
 | CM:467 | 2.97948, 2.31756 | the frequencies of .375/.4 and .625/.262 as computed from them; the presets are in 08 |
 | CM:473 | 79 | dropped: review and revision history of the press branch |

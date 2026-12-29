@@ -113,7 +113,7 @@ The other text sizes, size/line height:
 
 ## Large title and small title
 
-Two labels. The large one moves with the page and is cut off under the bar; the small one stays in the bar.
+Two labels. The large one moves with the page and goes out of sight under the bar, by the scroll edge effect if the page has taken it in as content (2.18.14; CONFLICTS.md, item 39); the small one stays in the bar.
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
