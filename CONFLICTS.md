@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28 and 2026-12-29
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO and PR as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR and SL as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -74,6 +74,7 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO and PR as in model/RE
 | 47 | The bend of the content of the lens | TL §2 and the model until now: 0 → −17.5, "the −0.25 m of 2.3.12 at m = 70" | LE §3: height 11.2 and −17.5 on all three lenses, also on the thumbs, whose m is 37 to 39 | LE (2.3.27): two fixed numbers. −0.25 m fits at 70 only, and the height is not the 0.2 m of 2.3.12 there either. What the pair in 2.3.12 is used for was not read |
 | 48 | Which button's law dims the touched icon of a pill | IG §5: the "standard system button look", .2 and .4, and the model until now (G35): the law "of the system's plain button" | PR §3: opacity .2 / .4 and .47 s are the system button's; the plain one is another kind, with x .75 / white .2 and .25 s | PR for the two laws (2.19.6, 2.19.11). Which of them the inner button of a pill follows was not read; the system button's is in force (2.11.19, G35) |
 | 49 | Fill of the gray button without glass | The model until now (G71), a choice: the flat tertiary fill of 2.9.10 | PR §3: 120, 120, 128 at .16 / .32, the secondary fill | PR (2.19.11). The other was an assumption, not a reading |
+| 50 | An action sheet without a source, on a phone | OP §3: it is an alert | SL 7: on a phone it is shown as a popover; that this is so in every case was not read | OP (2.17.21). Its light is the same either way: neither glass has a tint (2.11.11) |
 
 ## E. Looks like a conflict and is not
 
@@ -94,6 +95,8 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO and PR as in model/RE
 | A switched-off accent pill turns gray (2.9.5); a switched-off prominent glass button keeps a faint gray made from its tint (2.12.10) | Two controls: the first is a fill on the alert's glass, the second is glass |
 | The touched icon in a pill dims to .2 or .4 (2.11.19); the words of a pressed button by the table in 13-buttons | Two controls: an icon inside a shared pill, and a button with its own glass |
 | The words of a pressed button in the dark: white mixed in at .1 on glass (13-buttons), at .2 in UIKit's plain button (2.19.11) | Two kinds: with its own glass, and with neither glass nor fill |
+| The words of a pressed prominent glass button do not change (13-buttons); those of a filled button go to x .75 (2.19.11) | Two kinds: with glass and without |
+| Glass takes only touches inside itself and lights no neighbour (2.11.18); a finger on a glass button on a sheet lights both (2.19.15) | The button lies on the sheet, not beside it: the finger is inside both |
 | A tinted button pressed in the dark: .175 in UIKit, less than at rest, .35 in SwiftUI, more (2.19.11) | Two programs, each with its own rule; in light they agree |
 | The tertiary fill as D − .12 / .89 D + .11 (2.9.2) and as 1.008 D − .084 / .968 D + .12 (2.19.1) | The first is the fill that a view's glass maps, the second the menu's own material, which also changes the saturation |
 | A menu's corner of 32 (2.19.3) against the menus of the popup (10) | Those are inputs from another build; no number is carried between them |

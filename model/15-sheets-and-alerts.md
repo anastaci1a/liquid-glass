@@ -12,7 +12,7 @@ The app was not compared with this page yet, so there is no "On main" table. All
 | Action sheet without a source | As the alert | As the alert | As the alert | Middle of the screen |
 | Popover on a phone, unless the app says otherwise | As the sheet | As the sheet | As the sheet | Lower edge |
 
-(settled; OP, In short) An alert and a sheet do not materialize (2.6.1): their glass is finished from the first frame. All of them, while they are glass, answer a finger as one piece: "Which surfaces answer a finger" in [08-press.md](08-press.md).
+(settled; OP, In short) An alert and a sheet do not materialize (2.6.1): their glass is finished from the first frame. All of them, while they are glass, answer a finger as one piece: "Which surfaces answer a finger" and "Glass that holds rows and buttons" in [08-press.md](08-press.md).
 
 ## Alert
 
@@ -54,7 +54,7 @@ L says how far the sheet is between its second-highest stop and full height.
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.17.21 | **What is shown.** An action sheet with a source view is a popover there. Without one, or if the source is the container itself, it is an alert. A popover on a phone becomes a sheet unless the app says that it must stay one | settled | OP §3 |
+| 2.17.21 | **What is shown.** An action sheet with a source view is a popover there. Without one, or if the source is the container itself, it is an alert. A popover on a phone becomes a sheet unless the app says that it must stay one | settled | OP §3; CONFLICTS.md, item 50 |
 | 2.17.22 | **Layers**, from the bottom: a dimming layer, black .15; the glass, on the popover's own view; the content, in an action sheet its words and buttons as in 2.17.1 | settled; the time of the dimming open (G68) | OP §3, §4 |
 | 2.17.23 | **Glass.** Regular, flexible, smoothness 0. Glass of the app's own is used exactly as given. The action sheet adds none | settled; the size open (G16) | OP §3 |
 | 2.17.24 | **Shape and place.** Corner 34, no arrow. It goes to the side of its button with the largest visible area and is then pushed inside the safe area less 10 on every side, so it may cover the button | settled; where along that side, and how far from the button, open (G68) | OP §3; GP §5 |
@@ -75,7 +75,7 @@ This is not the menu's morph. The menu has two bodies, springs of its own, a kic
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a plain list: their background becomes clear; under a finger 2.19.14. No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4 |
+| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a plain list: their background becomes clear; under a finger 2.19.14, and the light of the glass over all of them 2.19.15. No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4 |
 
 ## One over another
 
