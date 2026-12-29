@@ -1,6 +1,6 @@
 # The page under a bar (scroll edge effect)
 
-Under a bar the page fades out into its own background colour, so that the title and the glass above it stay readable. A page of its own, because no other fits: the effect is neither glass nor a button. It belongs to the page that scrolls, and three bars share it: the tab bar ([11-families.md](11-families.md)), the navigation bar and the bottom toolbar ([13-buttons.md](13-buttons.md)).
+Under a bar the page fades out into its own background colour, so that the title and the glass above it stay readable. A page of its own, because no other fits: the effect is neither glass nor a button. It belongs to the page that scrolls and is made by its bars: above all the tab bar ([11-families.md](11-families.md)), the navigation bar and the bottom toolbar ([13-buttons.md](13-buttons.md)). Glass that only floats over a page has none (2.18.10a).
 
 The app was not compared with this page yet, so there is no "On main" table. All sizes are points, springs are duration / bounce as in 2.6.5, speeds are points per millisecond. Read for a phone. A **floating element** is a label or a picture that lies in the bar, such as the title. l is the brightness under the bar, L that of the page colour (2.18.3), both 0 to 1.
 
@@ -8,7 +8,7 @@ What a builder needs at least, in this order:
 
 | Step | What | Rows |
 | --- | --- | --- |
-| 1 | One band for each bar, over the page and below the title and the glass. The glass samples page and band together | 2.18.1, 2.18.11, 2.18.21 |
+| 1 | One band for each bar, and for no other glass, over the page and below the title and the glass. The glass samples page and band together | 2.18.1, 2.18.10a to 2.18.11, 2.18.21 |
 | 2 | A soft mask on the bar's line, filled with the page colour at .85. On ordinary pages this alone is the look | 2.18.2, 2.18.3, 2.18.12 |
 | 3 | The brightness under the bar: it decides between veil and shade, turns the words white and goes to the glass | 2.18.4 to 2.18.8, 2.18.22 to 2.18.25 |
 | 4 | The switch, with its spring | 2.18.17, 2.18.18 |
@@ -35,16 +35,18 @@ The mask for σ 18 (settled; SE §1.1):
 | --- | --- | --- | --- | --- | --- | --- |
 | m | .98 | .84 | .50 | .29 | .16 | .02 |
 
-## Where it lies
+## Who has it and where it lies
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.18.11 | **Band.** One across the window, 65 past its sides and its end, united with the rectangles of the floating elements | settled | SE §2.1 |
-| 2.18.12 | **Line**, where m is .5. Bar at the top: max(its lower edge − i, its upper edge + 20). Bar at the bottom: min(its upper edge + i, its lower edge − 20). i = 0 with a floating element, else 10, at most half the bar | settled | SE §2.2 |
+| 2.18.10a | **Who has it.** Bars: navigation bar, tab bar with its accessory, bottom toolbar, pinned headers of lists and tables, the strip of the status bar, and a group that an app registers with a scroll view's edge (UIKit: UIScrollEdgeElementContainerInteraction; SwiftUI: safeAreaBar). Glass that only floats over a page has none, however large, and leaves the page as it is: a glass button or card, glassEffect, safeAreaInset | settled; the last two: because they are not among the users of the registration | EO §1, §2 |
+| 2.18.10b | **What stands for the bar.** With a bar element, the union of the bar elements alone; else the union of all glass, words and pictures of the group. Palettes are added in both cases. No greatest height. Bar elements: navigation bar, tab bar, its accessory, search bar, safeAreaBar. Glass: glass backgrounds and the search text field | settled | EO §1, §3 |
+| 2.18.11 | **Band.** One across the window, 65 past its sides and its end, united with the rectangles of the floating elements. Glass elements add no rectangle of their own | settled | SE §2.1, EO §3 |
+| 2.18.12 | **Line**, where m is .5. Bar at the top: max(its lower edge − i, its upper edge + 20). Bar at the bottom: min(its upper edge + i, its lower edge − 20). i = 0 with a floating element, else 10, at most half the bar. The bar's height has no limit | settled | SE §2.2, EO §3 |
 | 2.18.13 | **Navigation bar.** What counts as the bar is its rectangle without the safe area and without its lowest 10. So with a title the line lies 10 above the bar's lower edge, and the fade ends about 40 below that edge. The same with a large title | settled; the live heights: settled law, input open (G82) | SE §2.3 |
 | 2.18.14 | **Large title.** The scroll view can take it in as content; it then fades like a row | settled law, input open (G84) | SE §2.4 |
-| 2.18.15 | **Tab bar.** Full width, the height of the platter (2.8.2). With a floating element the line is the platter's upper edge | settled; that the words of a tab count as floating: settled law, input open (G83) | SE §2.5 |
-| 2.18.16 | **Bottom toolbar.** The union of its elements stands for the bar | settled law, input open (G82) | SE §2.6 |
+| 2.18.15 | **Tab bar.** Full width, the height of the platter (2.8.2). With a floating element the line is the platter's upper edge. An accessory above the tab bar counts as bar: the rectangle is the union of both, and the line lies at the accessory's upper edge. Other glass above the tab bar does not count | settled; the live heights with an accessory: settled law, input open (G82); that the words of a tab count as floating: settled law, input open (G83) | SE §2.5, EO §3 |
+| 2.18.16 | **Bottom toolbar.** No element of it is a bar, so the union of its own glass, words and pictures stands for it, over all rows. Glass outside the toolbar does not count | settled; the live heights: settled law, input open (G82) | SE §2.6, EO §3 |
 
 ## When it is there
 
@@ -60,11 +62,11 @@ The mask for σ 18 (settled; SE §1.1):
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.18.21 | **What the glass samples.** The page after the effect: the effect lies inside the scroll view, the bar above it, and its glass has a backdrop group of its own | settled, from the order of the layers; not seen running | SE §4.1 |
-| 2.18.22 | **Brightness.** Glass in a bar does not measure; the effect gives it the value. Light style: max(.75, l + k (1 − l)); dark style: min(.4, l). k is the alpha of the shade, so 0 with the veil | settled | SE §4.2 |
+| 2.18.22 | **Brightness.** Glass in a bar does not measure; the effect gives it the value. Light style: max(.75, l + k (1 − l)); dark style: min(.4, l). k is the alpha of the shade, so 0 with the veil. The value exists only where this effect does; it also sets the level of the light under a finger (2.11.11) | settled | SE §4.2, FL §1 |
 | 2.18.23 | **Light or dark style** of the glass follows l with the thresholds of the glass (2.1.23), on .6 s / 0 | settled | SE §4.3 |
 | 2.18.24 | **Words and pictures outside the glass**, on the same spring. Light app: dark with the veil, white with the shade. Dark app: by the page colour, so normally white | settled | SE §4.4 |
-| 2.18.25 | **Darkening of the glass.** Of the effect's own values the glass keeps only the alpha of the shade, as the darkening alpha of 2.1.18. Light app: .25 with the shade, 0 with the veil | settled | SE §4.5 |
-| 2.18.26 | **Title.** An ordinary label (2.14.9 to 2.14.12). As a floating element it sets σ and i and adds its rectangle to the band; its colour is 2.18.24. It has no shadow, plate or filter of its own | settled; the last sentence: settled law, input open (G84) | SE §5.1, §5.2 |
+| 2.18.25 | **Darkening of the glass.** Of the effect's own values the glass keeps only the alpha of the shade, as the darkening alpha of 2.1.18. Light app: the k of 2.18.5 with the shade, 0 with the veil | settled | SE §4.5 |
+| 2.18.26 | **Title.** An ordinary label (2.14.9a to 2.14.12). As a floating element it sets σ and i and adds its rectangle to the band; its colour is 2.18.24. It has no shadow or plate of its own, and no filter except the blur of 2.14.11 while it changes | settled; the last sentence: settled law, input open (G84) | SE §5.1, §5.2 |
 
 ## Open here
 

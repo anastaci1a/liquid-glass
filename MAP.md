@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -556,7 +556,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:479 | 1118, 170931, 31919 | 08-press: sliders, switches and the selection lens keep their own geometry; named in 08 |
 | CM:490 | 550, 554 | id of the evidence |
 | CM:517 | 430 | dropped: status of the glow branch and its unknown residuals; residuals are in the deviation rows of 08 |
-| CM:521 | 1829, 248, 262, 481, 79, 402, 430, 509 | dropped: status of the glow branch |
+| CM:521 | 1829, 248, 262, 481, 79, 430, 509 | dropped: status of the glow branch |
 | CM:543 | 179, 211 | dropped: count of law variants per pass; the facts it lists are in the rows S41 to S60 |
 | CM:578 | 17.7 | 00-shared: how the branch table was made. Its rows are mapped below |
 | CM:580 | 151, 148 | 00-shared: how the branch table was made. Its rows are mapped below |

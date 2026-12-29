@@ -113,14 +113,23 @@ The other text sizes, size/line height:
 
 ## Large title and small title
 
-Two labels. The large one moves with the page and goes out of sight under the bar, by the scroll edge effect if the page has taken it in as content (2.18.14; CONFLICTS.md, item 39); the small one stays in the bar.
+Two labels. The buttons of the bar stand in a row 44 high, and the small title with them. The large title has a room of its own below that row and above a search bar; it moves with the page and goes out of sight under the bar, by the scroll edge effect if the page has taken it in as content (2.18.14; CONFLICTS.md, item 39). "Start" and "end" are left and right, mirrored in a script that runs from right to left.
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.14.9 | **Room of the large title**, one line: 52 high at Large, its baseline 36 from the top and 16 from the bottom | settled | TY §4 |
-| 2.14.10 | **Switch.** progress = (visible height − 14)/(full height − 14). Below 0.05 the small title is on and the large one off, else the reverse. At Large that is with 15.9 of the 52 left, after 36.1 of scrolling: the letters are just gone | settled | TY §4 |
-| 2.14.11 | **How it changes.** Both opacities together, 0.2 s, ease in and out, started once at the switch; it does not follow the finger and has no spring. Without a finger scrolling it is set at once. No change while a search is active or a page is coming or going | settled | TY §4 |
-| 2.14.12 | **Pulled past the top** the large title is scaled by 1 + (height − resting height)/(0.66 · screen height), at most 1.1 | settled | TY §4 |
+| 2.14.9a | **Place of the small title.** Centred on the bar between its margins, so with equal margins on the bar's own middle, not between the buttons. Upright centred in the row of 44 | settled | TP §1, §2 |
+| 2.14.9b | **Its room.** From the last button at the start + 12 to the first button at the end − 12; 6 instead of 12 if the bar shows no glass behind its buttons; without buttons, to the margin | settled | TP §1 |
+| 2.14.9c | **The one test.** If the centred title would leave its room at either end, it stands at the start of the room; there is no place in between. Example: bar 402, margin 16, a button of 44 at the start, title 150 wide. With 44 of buttons at the end it stands at 126, centred. With 120 it stands at 72, because centred it would end at 276 and the room ends at 254 | settled | TP §1 |
+| 2.14.9d | **Always at the start of the room:** the bar styles "browser" and "editor", and a large title in the row of the buttons (2.14.9i). The size class, or a large title on the page, changes nothing | settled | TP §1 |
+| 2.14.9e | **Margin of the bar:** 16 up to a width of 402, 20 above; 16 with safe areas at both sides | settled; a margin set by the scene: settled law, input open (G88) | TP §1 |
+| 2.14.9f | **Width:** what the title wants, at most its room. In a full row there give way, in this order: the back button, down to 44; the buttons at the end, in the middle and at the start, to their compact form; the title, down to 75; then the title goes; then buttons go into the overflow menu. Before a title with a menu shrinks, the buttons at the end and in the middle go into that menu | settled | TP §2 |
+| 2.14.9g | **Too long:** one line, cut, never in smaller letters. The letters of the large title may first be set tighter | settled; where it is cut, the sign, and how much tighter: open (G88) | TP §2, §3 |
+| 2.14.9h | **Place of the large title.** At the margin of 2.14.9e, if the page sets no insets of its own. Its room begins directly under the row of 44; heights in 2.14.9 | settled | TP §3 |
+| 2.14.9i | **When there is a large title.** Only if the app asks for it, and never in compact height. It shares the row of the buttons only in the display mode "inline", on a root page or with the back button hidden, and without an accessory of its own | settled | TP §4 |
+| 2.14.9 | **Room of the large title**, one line: 52 high at Large, its baseline 36 from the top and 16 from the bottom, 8 with a subtitle | settled | TY §4, TP §3 |
+| 2.14.10 | **Switch.** The small title is on when nothing is left of the height of the large title's room, else the large one. At Large: after 52 of scrolling. No change while a search is active or a page is coming or going | settled | TP §5; CONFLICTS.md, item 41 |
+| 2.14.11 | **How it changes.** Started once at the switch; it does not follow the finger. The large title: opacity alone, 0.2 s. The small title: from opacity 0, blur radius 4 and 15 lower to 1, 0 and 0, not scaled, on a spring of 0.45 coming in and 0.7 going out, times 1 − 0.5 v, bounce 0.4 v, v = min(vertical speed / 2000 pt/s, 1). Moved by code, both are set at once. With Reduce Motion the general spring of the bar has no bounce | settled; which duration is coming in: settled law, input open; whether Reduce Motion reduces the small title's own move: open (G88) | TP §5; CONFLICTS.md, item 41 |
+| 2.14.12 | **Pulled past the top** the large title is scaled by 1 + (height − resting height)/(0.66 · screen height), at most 1.1, and never wider than its room | settled | TY §4, TP |
 
 ## Distances on a page
 
@@ -156,4 +165,4 @@ Sizes, line heights, weights, colours and distances are taken over as they are. 
 
 ## Open here
 
-G52 to G54 and G74 in [12-open.md](12-open.md). Nothing here was compared with a picture or a running device.
+G52 to G54, G74 and G88 in [12-open.md](12-open.md). Nothing here was compared with a picture or a running device.

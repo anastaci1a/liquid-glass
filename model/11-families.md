@@ -17,7 +17,7 @@ Settled, except that the flag branch of 2.3.2 is "settled law, input open".
 
 | # | Parameter | control (14) | slider (15) | loupe (13) | Source |
 | --- | --- | --- | --- | --- | --- |
-| 2.3.1 | Blur (tuple) | 0 | 2 | 0 | GV:270; E3 R40, Q08, Q09, R41 |
+| 2.3.1 | Blur (tuple); the slider's course and unit: 2.3.26 | 0 | 2 | 0 | GV:270; E3 R40, Q08, Q09, R41; LE §2 |
 | 2.3.2 | Blur on the layer route | 0 when F[1] is set and F[2] clear, the fixture's flags; with F[1] clear 5 + 5·clamp((M − 48)/72, 0, 1), or 200 with Reduce Transparency; doubled when F[2] is set and the subvariant is outside 1 to 3. F[1] is true only as an environment default. In an active window with the default elevation F[2] is clear; that a live control lens has that elevation was not read (G18). | same helper | same helper | GV:271; E3 X10, N05–N10; BR39; A N01, N04 |
 | 2.3.3 | Inner refraction (nH, nA) | (0.1, −0.25): at m = 48 (4.8, −12) | (0.1 × 1.8, −0.25 + −0.25) = (0.18, −0.5): at m = 48 (8.64, −24) | (0.095, −0.3): at m = 48 (4.56, −14.4) | GV:272; E3 R40, Q08, Q09, R41; T2 |
 | 2.3.4 | Inner refraction under Reduce Motion or Reduce Transparency | both 0 | both 0 | both 0 | GV:273; E3 X11 |
@@ -28,8 +28,8 @@ Settled, except that the flag branch of 2.3.2 is "settled law, input open".
 | 2.3.9 | Bleed | 0; stored blur min(0.35 M, 120) | same | same | GV:278; E3 CT01 |
 | 2.3.10 | Highlights | curvature 0.8; YCC dark (0.6, 1, 1.2), light (0.9, 1.25, 1.2); gray 0.2 dodge | key YCC (0.2, 0.5, 1.2), tint as burn fill at alpha × 0.5, (curvature, spread, amount) (1, π/2, 0.5); fill (1, 3.490658503988659, 0.25) | as control | GV:279; E3 S01–S04, B03–B06 |
 | 2.3.11 | Tint | none | control tint, fallback sRGB (0, 0.4779999852180481, 1, 1); shadow takes the tint's hue with saturation × 0.25, lightness 0.45, alpha 1 | none | GV:280; E3 B02, B04 |
-| 2.3.12 | Content lens tuple. Lengths are coefficients × m. | content height 0.2 m, amount −0.25 m; aberration height 0, amount m/19, inset 5 m/9; edge start −0.2 m, end 0; angle −0.2617993877991494 rad (−15°); edge opacity (1, 0); foreground refraction all 0 | content height and amount both 0; every other lens field inherited from control | content 0.2 m and −0.25 m kept; overrides: aberration amount 0.012 m, inset 4 m/17, edge start 0, end −0.135 m, angle 0.2007128639793479 rad (11.5°) | GV:281; E3 R42–R44 (control), Q08, Q13 (slider), R45, Q13 (loupe) |
-| 2.3.13 | Displacement and content lensing | both inserted by the shared clear-glass view; lifted Reduce Transparency forces displacement amount 0 | same | the loupe's initializer inserts the content-lensing option when a preference getter returns true; the live value of that preference is unresolved | GV:282; E3 N13–N16, N24, W02; G12 |
+| 2.3.12 | Content lens tuple. Lengths are coefficients × m. For control and slider the aberration works on the picture behind the lens, not on its content (2.3.22; CONFLICTS.md, item 43), and with height 0 the whole amount holds everywhere, because the inset 5 m/9 lies deeper than the middle (2.3.24). For the loupe neither was read; its inset 4 m/17 lies before the middle. | content height 0.2 m, amount −0.25 m; aberration height 0, amount m/19, inset 5 m/9; edge start −0.2 m, end 0; angle −0.2617993877991494 rad (−15°); edge opacity (1, 0); foreground refraction all 0 | content height and amount both 0; every other lens field inherited from control | content 0.2 m and −0.25 m kept; overrides: aberration amount 0.012 m, inset 4 m/17, edge start 0, end −0.135 m, angle 0.2007128639793479 rad (11.5°) | GV:281; E3 R42–R44 (control), Q08, Q13 (slider), R45, Q13 (loupe); LE §1 |
+| 2.3.13 | Displacement and content lensing | both inserted by the shared clear-glass view, values in 2.3.27; lifted Reduce Transparency forces displacement amount 0 | same | the loupe's initializer inserts the content-lensing option when a preference getter returns true; the live value of that preference is unresolved | GV:282; E3 N13–N16, N24, W02; G12; LE §3 |
 | 2.3.14 | Loupe decorations (drawn by the owner, not the material) | n/a | n/a | inner shadow opacity 0.13, offset (0, 11/3), radius 20/3; outer shadow opacity 0.00496, offset (0, 11), radius 20/3; highlight parent alpha 0.08; dark border width 16.2392; gaussian blur 10/3 | GV:283; E3 W03–W06 |
 
 **Adaptivity and shared processing of the tuples.** The tuple values above are intermediate endpoints, not final output: the control dispatcher builds the tuple, runs the control leaf and then calls the shared processing of 2.0.3 with the original pass flags and no skip mask. The loupe and the slider end the same way. [GV:285]
@@ -46,6 +46,49 @@ Settled, except that the flag branch of 2.3.2 is "settled law, input open".
 Role, from the published side: this is the "transient interactive element" of sliders and toggles (P, W1 q3). [GV:296]
 
 Every element keeps the regular button's recipe (C-rows of [02-refraction.md](02-refraction.md)) until its own glass step; it gets a recipe of its own only together with that step. (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact; CONFLICTS.md, item 8) These tuples are the recorded values for those steps. What is still unknown is in [12-open.md](12-open.md); for the switch and the slider G56 to G59.
+
+## The edge of the clear lens, from bottom to top
+
+What the mark of the tab bar and the thumbs of a switch and a slider draw while they are lifted. With the bend of the lens (2.3.3, content slider for the thumbs and control for the mark) this section is enough to draw it. m is the short side of the lifted lens, depth the distance inward from the outline, x runs to the right and y down.
+
+| # | Layer or law | Value | Tag | Source |
+| --- | --- | --- | --- | --- |
+| 2.3.21 | **Order**, from the bottom | the page, for the tab mark alone bent once already (2.3.29); the shadow and the bent, blurred picture; the tint; the split copy; the highlights; the lens's own content; the inner shadow | settled | LE §3 |
+| 2.3.22 | **Split copy: of what** | The picture behind the lens, already bent, blurred and tinted, drawn a second time in seven samples. Never the lens's own content. On by default on all three lenses | settled | LE §1 |
+| 2.3.23 | **Its strength** | s = max(0, 1 − depth/(.2 m)), times the coverage of the outline; all four channels are multiplied, then it is laid over the picture. Of the way from the outline to the middle: 0 % 1, 5 % .875, 10 % .75, 25 % .375, from 40 % on 0 | settled | LE §1 |
+| 2.3.24 | **Its shift** | P = m/19 everywhere; only the strength falls inward. With g the outward direction of the edge, of length 1, and W × H the captured picture: shift x = P (cos 15° · g_y − sin 15° · g_x) W/H, shift y = P (cos 15° · g_x + sin 15° · g_y) H/W. So it runs mostly along the edge: upright lines that cross the top edge get coloured, lines along it hardly | settled; W and H: settled law, input open (G86), taken as the lens and m/19 more on every side | LE §1 |
+| 2.3.25 | **Its seven samples** | The table below. The weights of each colour add up to 1 | settled | LE §1 |
+| 2.3.26 | **Ring of blur, thumbs only** | Filter radius 2. Weight .25 · clamp(1 − depth′/10, 0, 1), depth′ being the depth after the bend; in the switch 15.5 in place of 10. r = 2 · 1.6 · pixels per point · weight, times 1.55 in the switch; the level follows from r by the blur law of [02-refraction.md](02-refraction.md). The bend fetches the outline's picture from deep inside, so the outline is sharp, a ring a quarter of the way in is soft and the middle is sharp. The tab mark has no blur | settled; the equal ends of the other ramps: settled law, input open (G86), taken as 0 inside | LE §2 |
+| 2.3.27 | **Own content** (words, icons) | A bend of its own, not split: height 11.2, curvature 1, ovalization .5, amount 0 → −17.5; 0 with Reduce Transparency. The same two numbers on all three lenses | settled | LE §3 |
+| 2.3.28 | **Inner shadow** | Black, cut to the pill: radius 0 → 3, offset 0 → 7 down, opacity 0 → .12. On all three; the switch shows it 1.55 times larger, 4.65 and 10.85 | settled | LE §3 |
+| 2.3.29 | **The page below** | Tab mark only: height 36, curvature 1, amount 9 when lifted, no blur; the lens then bends it once more by 2.3.3. The thumbs of a phone do not have it | settled | LE §3 |
+| 2.3.30 | **What grows with the lift** | On the spring of the lift, from 0: 2.3.27 to 2.3.29. With the opacity of the glass, min(1, 4p): split and blur, whose radius stays the same. P and the .2 m grow with m where the lens really grows (tab mark, slider); the switch's lens is drawn larger as a whole. All the same in light and dark | settled; in a stretch all of it is drawn along as a scale: open (G86) | LE §4 |
+| 2.3.31 | **When it is off** | The split: with Reduce Motion and in a window that is not active. Reduce Transparency leaves it. There is no inner glow, and the contrast edge has opacity 0 | settled; the live window flag open (G18) | LE §1, §3 |
+
+| Sample at | +1 | +2/3 | +1/3 | 0 | −1/3 | −2/3 | −1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| red | 1/2 | 1/3 | 1/6 | 0 | 0 | 0 | 0 |
+| green | 0 | 1/9 | 2/9 | 1/3 | 2/9 | 1/9 | 0 |
+| blue | 0 | 0 | 0 | 0 | 1/6 | 1/3 | 1/2 |
+
+(settled, LE §1; the position is a multiple of the shift)
+
+Examples, computed from the rows above and not laws of their own: the distance in points between the centres of red and blue, which is 14/9 of the shift; the outermost samples lie 1.29 times as far apart.
+
+| Lens | Top, bottom | Left, right | Diagonals |
+| --- | --- | --- | --- |
+| Switch, 58.9 × 38.75 | 4.54, of it .56 across the edge | 2.41, of it 1.21 across | 4.18 and 2.99 |
+| Slider, 57.35 × 37.2 | 4.42 | 2.30 | 4.06 and 2.88 |
+| Tab mark, 110 × 70 | 8.45 | 4.29 | 7.76 and 5.44 |
+
+And the σ of the blur in points at 3 pixels per point:
+
+| Way in | 0 % | 5 % | 10 % | 25 % | 50 % | 75 % | middle |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Switch | 0 | .59 | .70 | .99 | .63 | .29 | 0 |
+| Slider | 0 | 0 | .44 | .57 | .25 | 0 | 0 |
+
+What can be left out at 3 pixels per point is a judgement from these sizes, not a reading: the slider's blur, the part of the split across the top and bottom edge of the thumbs, and the margin of the captured picture (at most 3.5 % of the split). Three samples in place of seven are not enough: on the tab mark, whose steps are 1.8, they show as doubles.
 
 ## Derived families
 
@@ -93,7 +136,7 @@ The floating bar of a phone in portrait (compact width, regular height). W is th
 | 2.8.6 | **Padding.** 1 to 3 items: 24 at the ends, 4 top and bottom, gap 32. 4 items: 24 at the ends; 5 or more: 15; both fill the width, with 12 added to each item's own width. A bar that hosts other elements fills the width with 1 to 3 items too | settled | ED §2, reading 4 |
 | 2.8.7 | **The mark of the chosen tab at rest is not glass and has no edge light.** It is a backdrop at scale 0.25 with a blur of radius 2 and then a matrix M on rgb. Light: M B − 0.2, rows (1.185, −0.05, −0.005), (−0.015, 1.15, −0.005), (−0.015, −0.05, 1.195). Dark: M B + 0.135, rows (1.082, −0.113, −0.011), (−0.034, 1.003, −0.011), (−0.034, −0.113, 1.105). Gray B: light 1.13 B − 0.2, dark 0.958 B + 0.135 | settled | ED §2, reading 5 |
 | 2.8.8 | **Frame of the mark.** 4 from the top, the bottom and the near end; 54 high, w + 40 wide (94 at w = 54); item i, from 0, starts at 4 + i (w + 32). Capsule, radius 27 | settled (1 to 3 items) | ED §2, readings 4 and 5 |
-| 2.8.9 | **Scroll edge effect.** Yes, over the bar's room at the platter's height, unless a container above has one. How it looks: [16-scroll-edge.md](16-scroll-edge.md), its place 2.18.15. The "style 2" with which the bar asks for it says that it is a bar, not how it looks (CONFLICTS.md, item 38) | settled | ED §2, reading 5; SE §2.5, §3.4 |
+| 2.8.9 | **Scroll edge effect.** Yes, over the bar's room at the platter's height; with an accessory, up to the accessory's upper edge. Nothing else above the bar takes part. None of it if a container above has one. How it looks: [16-scroll-edge.md](16-scroll-edge.md), its place 2.18.15. The "style 2" with which the bar asks for it says that it is a bar, not how it looks (CONFLICTS.md, item 38) | settled | ED §2, reading 5; SE §2.5, §3.4; EO §3 |
 | 2.8.10 | **Wide set**, when the width is regular, or when the height is compact and the bar at least 568 wide: side margin 38, bottom 20, height 44, minimized 44. The extra inset when minimized is 7 in the compact set and 0 here | settled | ED §2, reading 4 |
 | 2.8.11 | **Hidden and shown.** No glass is set or removed, so nothing materializes. The bar moves by its frame, down by its own height and back up, or sideways with a push; one kind fades by opacity instead | settled; duration open (G81) | GA §4 |
 
@@ -112,7 +155,7 @@ Neither is glass at rest; the thumb becomes the lens of 1.4.8 only while it is h
 | 2.15.7 | **Slider, ticks and images.** Ticks: round dots 3 wide in the separator colour, about 4 to 7 below the track. Images at the ends: 11 from the track | settled; the place of the ticks computed | SW §3 |
 | 2.15.8 | **Other sliders.** Without a thumb, a style of its own: track 7 high, 16.8 while held on .8/.4; ticks 4 wide inside the track, seen only while held and not at the ends. With the app's own thumb image: shown as it is, without glass, growth or shadow. With the app's own track images: an older kind of slider | settled | SW §3 |
 | 2.15.9 | **Switched off**, both: the whole control at alpha .5, no touches | settled | SW §1, §3 |
-| 2.15.10 | **Layers**, from the bottom. Switch: the track in one colour; the white pill; the lens. Slider: the ticks; a rounded clip that holds the track, then the fill; the lens, white at rest. One piece of glass in each. What lies below is drawn once and seen through the lens: no second set and no cut-out (2.10.9), and what lies below is bent by the thumb's own lens alone (2.3.3), without the further 9 of the tab bar's mark (2.10.2) | settled | SW §5 |
+| 2.15.10 | **Layers**, from the bottom. Switch: the track in one colour; the white pill; the lens. Slider: the ticks; a rounded clip that holds the track, then the fill; the lens, white at rest. One piece of glass in each. What lies below is drawn once and seen through the lens: no second set and no cut-out (2.10.9), and what lies below is bent by the thumb's own lens alone (2.3.3), without the further 9 of the tab bar's mark (2.3.29) | settled | SW §5, LE §3 |
 
 ## Fills and buttons on glass
 

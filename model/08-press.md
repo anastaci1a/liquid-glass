@@ -11,7 +11,7 @@ What happens while a finger is on the glass: the body swells, follows the finger
 | Preset by size, boundary 120 dp (table "By size" below) | Yes: `ui/spec/FlexSpec.kt:9-14` | nothing |
 | Lift on the body (2.11.3) | Yes where a body override is passed, always 16: `ui/GlassActionButton.kt:41`, `ui/LiquidGlass.kt:277` | The smaller lift of large glass |
 | Finger pull and movement (2.11.5, 2.11.6) | No, another strain: `ui/GlassMomentum.kt:135-156` | All of it |
-| Glow size .75 of the short side, at most 80 dp radius (GG-DiskBlur) | Yes: `ui/spec/FlexSpec.kt:19-27` | The disk mask and its blur |
+| Glow size .75 of the short side, at most 80 dp radius (2.11.7) | Yes: `ui/spec/FlexSpec.kt:19-27` | The coverage by distance of 2.11.7 |
 | Glow show .1 and hide .5 (S57) | Yes: `ui/spec/FlexSpec.kt:19-27`, targets `ui/GlassMomentum.kt:106-114` | nothing |
 | Spot halves and widens after 50 of travel, grows on release (2.11.14, 2.11.16) | No: `ui/GlassMomentum.kt:106-114` | All of it |
 | Glow follows the finger at .0015 (2.11.13) | No, a fixed .15: `ui/spec/FlexSpec.kt:19-27` | The smoothed follow |
@@ -29,11 +29,11 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | 2.11.4 | **Springs.** Lift, pull and movement add up to one target of scale and shift. It is followed on the tracking spring while the finger is down and on the free spring after, impulse 0 | settled | IG §1; E2 F06 |
 | 2.11.5 | **Pull of the finger.** T is the finger's travel from its first point, U the same with the finger clamped to the bounds. On each axis e = abs(U)/(4 D) + (abs(T) − abs(U))/D. Sideways: scaleX + e, scaleY − e, shift e W towards the finger. Up or down: scaleY + e, scaleX − e, shift e H | settled | IG §1; E2 F02 |
 | 2.11.6 | **Movement of the button itself**, when it is scrolled or carried. n = acceleration/10000, filtered as in 2.10.6. m is the movement limit, 10 (table "By size"). For a side X: lo = max(.9, 1 − m/X), hi = min(1.1, 1 + m/X). Sideways: a = soft(1 + n (hi − 1)) with W, b = soft(1 + n (lo − 1)) with H, soft as in 2.10.6, with its own m = (hi − lo)/3; add a − 1 to scaleX, b − 1 to scaleY and .2 W (1 − a) to the shift. Up or down: axes swapped | settled; m of large glass open (G41) | IG §1; E2 F03 to F05, I01 to I06 |
-| 2.11.7 | **Two lights**, both white. The broad light fills the shape. The local light is a soft disc in a square of side min(1.5 s, 160), its radius half the side | settled; how its soft edge falls off open (G42) | IG §2; S56, CM:205 |
+| 2.11.7 | **Two lights**, both white. The broad light fills the shape evenly. The local light is a soft spot without an edge: a disc of radius R = min(.75 s, 80), blurred by a Gaussian of σ = R. It covers 1 − e^(−½) = .393 at the finger and reaches to about 3 R: the table "Coverage of the local light". R grows with its scale (2.11.14, 2.11.16) | settled | IG §2; FL §3; S56; CONFLICTS.md, item 45 |
 | 2.11.8 | **Mask.** Both are cut to the button's own shape, with its corner radii and curve | settled | IG §2 |
 | 2.11.9 | **Order.** Glass with its edge light, words and icon, broad light, local light on top | settled; read for a configured `UIButton` | IG §2 |
-| 2.11.10 | **Colour.** out = (1 − a) D + a · clamp(M D, −.75, 1), D what is already drawn, its colour taken straight for M, a = strength · mask. M is a YCC triple (2.5.5), hue 0: broad (.05, 1.05, 1.2), local (0, 1, 1.5) after a dodge of level q (2.5.6). No texture and no noise | settled | IG §2; S58, CM:126, 207 |
-| 2.11.11 | **Dodge level q.** Clear, video, Control Center and dock: 2.2.15. With a tint of luminance Y: p = Y^1.25, q = .7 (1 − p) + .25 p. With the brightness Y behind the glass known: the same with .9 for .7. With neither: dark .85, light .45 | settled law, input open (G34): in force dark .85, light .45 | IG §2 |
+| 2.11.10 | **Colour.** out = (1 − a) D + a · M D, a = strength · mask, D what is already drawn, encoded and unpremultiplied. **M D is not limited before the mix**, neither to −.75 to 1 nor to white; without headroom the result is cut to 0 to 1 only when it is stored. M is a YCC triple (2.5.5), hue 0: broad (.05, 1.05, 1.2), local (0, 1, 1.5) after a dodge of level q (2.5.6), which multiplies the finished matrix by 1/(1 − q), q at most 255/256. With a headroom h above 1 the matrix, its constant included, is also multiplied by h^(1/2.22), so the light can pass white. No texture and no noise | settled; what the target stores between the two lights, and h on a live button: settled law, input open (G87) | IG §2; FL §2; S58, CM:126, 207; CONFLICTS.md, item 42 |
+| 2.11.11 | **Dodge level q.** By the surface: the table "Level of the local light". The first line that fits wins | settled; bars, and sheets, alerts and menus: settled law, input open (G34) | IG §2; FL §1 |
 | 2.11.12 | **The lights come up** at touch down, the local one at the finger, clamped to the bounds: strength 0 → full, scale 1, on 1/.1 | settled | IG §3; S57, CM:206 |
 | 2.11.13 | **Following.** The centre goes to the clamped finger point on 1/.15 tracking, whose displayed response is .0015: practically at once | settled | IG §3; S57, CM:206, 315 |
 | 2.11.14 | **After more than 50 of raw travel** the local light goes to half its strength and scale 2, on 1/.5, and stays so for the rest of the touch. The broad light does not change | settled | IG §3; S57, CM:206 |
@@ -57,6 +57,25 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | Tracking spring | S09 | S09 → .625/.314 by L |
 
 "By s" and "by L" blend with t = clamp((s − 44)/(160 − 44), 0, 1), or the same with L. (settled; IG §1; S55, CM:204) So a pill 48 high and 120 or longer has a local light of about .30 and a broad light of about .97.
+
+**Coverage of the local light** at the distance r from its centre, before strength and shape (settled, FL §3):
+
+| r/R | 0 | .1 | .2 | .3 | .4 | .5 | .6 | .7 | .8 | .9 | 1 | 1.5 | 2 | 2.5 | 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mask | .39 | .39 | .39 | .38 | .37 | .36 | .34 | .33 | .31 | .29 | .27 | .16 | .08 | .03 | .01 |
+
+**Level of the local light** (2.11.11; FL §1):
+
+| Glass | Input | q | Tag |
+| --- | --- | --- | --- |
+| Clear, video, Control Center, dock | none | .75 (2.2.15); video also adds .5 to each channel | settled |
+| Prominent button, in a bar too | its tint alone: Y = luminance (.2126, .7152, .0722) of the encoded colour, times its alpha | .7 (1 − p) + .25 p, p = Y^1.25 | settled |
+| Plain bar button, platter of the tab bar | the brightness l that the scroll edge effect gives the bar (2.18.22), encoded | .9 (1 − p) + .25 p, p = l^1.25: light .25 to .45, dark .69 to .90 | settled law, input open (G34) |
+| The same without that effect | light or dark style | dark .85, light .45 | settled law, input open (G34) |
+| Plain button in the content of a page | light or dark style; no brightness reaches it | dark .85, light .45 | settled |
+| Sheet, alert, menu | light or dark style | dark .85, light .45 | settled law, input open (G34) |
+
+Two checks, computed: tint (.82, .74, 1) gives Y = .776, q = .37 and a gain of 1.59. A plain dark button over mid gray, .24 at rest, shows .95 at the finger, .89 half way to R and .73 at R; a limit before the mix would make that .57, .55 and .48. So the coverage and the missing limit belong together: one without the other is wrong.
 
 ## Which surfaces answer a finger
 
@@ -162,9 +181,9 @@ The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as
 | Mark of 2.8.7, opacity | 1 → 0 |
 | Glass and second set, opacity | min(1, 4p): full .038 s after the lift begins; on release it starts to fade after .107 s (computed) |
 | Scale of the words and icons | 1 → 1.16 |
-| Bending of what lies below | 0 → 9, blur 0; its relation to 2.3.3 was not read (G33) |
-| Bending of the lens's own content | 0 → −17.5, which is the −0.25 m of 2.3.12 at m = 70; 0 with Reduce Transparency |
-| Inner shadow | radius 0 → 3, opacity 0 → .12, offset y 0 → 7 |
+| Bending of what lies below | 0 → 9, besides the bend of the lens itself (2.3.29) |
+| Bending of the lens's own content, inner shadow | From 0 to the values of 2.3.27 and 2.3.28 |
+| Split of the colours at the edge | 2.3.22 to 2.3.25 |
 
 ## The thumb of a switch and a slider under a finger
 
@@ -174,7 +193,7 @@ At rest: 2.15.1 to 2.15.10 in [11-families.md](11-families.md). Both thumbs are 
 | --- | --- | --- | --- |
 | 2.16.1 | **Start.** Switch: after .01 s of holding, without any movement. Slider: at touch down, only on the thumb, whose touch area is at least 48 × 48; a touch elsewhere on the track does nothing | settled | SW §2, §4 |
 | 2.16.2 | **Growth** by 1.55 on both axes. Switch: 38 × 25 → 58.9 × 38.75, on 1/.2 up and 1/.25 down, about the inner edge of a frame of 43 × 30 round the thumb. So it grows outwards, 19.8 past the end of the track and 4.4 above and below it. Slider: 37 × 24 → 57.35 × 37.2 about the centre, on the spring of the lift; the track stays 6 high | settled; 19.8 and 4.4 computed | SW §2, §4 |
-| 2.16.3 | **White pill to clear glass.** Lift, landing, the shortest time of .22 s and the opacity min(1, 4p) are those of the lens ("The lift of the lens alone", base row). Under it the switch's pill fades out in .2 s, ease in and out; the slider's white backing and its shadow (2.15.5) fade out together with the lift, and while it is lifted no outer shadow is set, only the inner one of the glass. Landing is the way back | settled | SW §2, §4, §5; GP §3 |
+| 2.16.3 | **White pill to clear glass.** Lift, landing, the shortest time of .22 s and the opacity min(1, 4p) are those of the lens ("The lift of the lens alone", base row). Under it the switch's pill fades out in .2 s, ease in and out; the slider's white backing and its shadow (2.15.5) fade out together with the lift, and while it is lifted no outer shadow is set, only the inner one of the glass (2.3.28). What the edge shows, with its ring of blur: 2.3.21 to 2.3.31. Landing is the way back | settled | SW §2, §4, §5; GP §3; LE §3 |
 | 2.16.4 | **No touch light.** Neither the broad nor the local light of 2.11.7 is drawn on a thumb, nor on the lens of the tab bar | settled; CONFLICTS.md, item 26 | SW §5 |
 | 2.16.5 | **Stretch.** 2.10.6 at the small end of 2.10.7: .9 to 1.1, divisor 2000, .56/.444. Only from the thumb's own acceleration, and only the glass thumb | settled | SW §2, §4 |
 | 2.16.6 | **Switch, moving.** The thumb does not follow the finger. When the finger has moved more than 25 towards the other side it flips there by itself, and the count starts again, so it can flip back in the same touch. Place and track colour go together, on 1/.3 while held and 1/.47 otherwise | settled; the colour space of the blend: settled law, input open (G56) | SW §2 |
@@ -197,7 +216,7 @@ The laws are 2.11.7 to 2.11.16. Here is what the older sources add.
 | 2.2.15 | **Touch glow white parameter.** 0.75 for clear, avplayer, Control Center and dock; a separate avplayer equality selects 0.5 | settled | GV:240; E3 P01, P02 |
 | 2.6.19 | Interaction: an interactive effect "scales and bounces" and is lit from within (their words; the order is 2.11.9). These belong to the press and glow slices of the canonical model, not to the variant; only the per-variant glow parameter is recorded here (2.2.15). | settled | GV:365; W13 q5; W12 q4; CM S1b-FluidPress, S1b-TouchGlow |
 
-- Local mask blur: sigma over .6 up to 8, support ceil(2.5 sigma), coefficients normalized to 16384 with 8192 added per pass; storage alignment 32/32. (settled law, input open; S56, CM:205)
+- Local mask blur, as the reference computes it after halving the picture until sigma is small enough (within .010 of the table of 2.11.7; FL §3): sigma over .6 up to 8, support ceil(2.5 sigma), coefficients normalized to 16384 with 8192 added per pass; storage alignment 32/32. (settled law, input open; S56, CM:205)
 - The broad glow's alpha is reset only when the container has no window. The starting velocity of a new local glow is not known. (settled law, input open; S39, CM:188, 312, 314)
 - **Main differs on the follow.** It shows the requested .15 s of 2.11.13, not the displayed response. (CM:315)
 
@@ -222,13 +241,13 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 | --- | --- | --- | --- |
 | GG-SmoothedPoint | Parameter smoothing with response 1, updated before the point. Raw contact preserved; existing solver and frame admission. Fresh Begin resets point velocity and smoother. | Native tick/callback admission not bound. | CM:499 |
 | GG-LocalLifetime | Keep every record until both current alpha and future critical envelope round to Float zero. No fixed local count cap. | Native removal scheduling remains unbound. | CM:501 |
-| GG-DiskBlur | R=min(.75 short,80) dp as source radius; fixed reduction thresholds2/4/8, analytic Euclidean disk/pixel area, F32 coverage quantization; truncated normalized integer Gaussian, two byte passes, bilinear transport. | Radius→sigma transport, twelve-cubic shape, native raster/padding/sampling not bound. Native spatial residual unknown. | CM:502 |
+| GG-DiskBlur | Replaced by the coverage of 2.11.7, whose radius, σ and shape are read. It was: R=min(.75 short,80) dp as source radius; fixed reduction thresholds2/4/8, analytic Euclidean disk/pixel area, F32 coverage quantization; truncated normalized integer Gaussian, two byte passes, bilinear transport. | Radius→sigma transport, twelve-cubic shape, native raster/padding/sampling not bound. Native spatial residual unknown. | CM:502 |
 | GG-TinyMask | Sigma≤.6 uses direct analytic coverage without convolution. | Outside retained native kernel domain; native residual unknown. | CM:503 |
-| GG-BackdropLuma | Not in force while G34 is open (CONFLICTS.md, item 18). Mean linear-sRGB luminance of the actual application background always selects the .9 branch of 2.11.11; no .45 fallback. | Native membership, cadence and traits unbound. | CM:504 |
-| GG-HostMeanGrid | For GG-BackdropLuma. Modern backend records the actual optical host, reduces to8×8, computes linear luminance on GPU, carries one mean texel through the ordered paint chain. | Fixed grid approximates full clipped-area mean and rounded-boundary membership. Adversarial/native residual unknown; only global SDR range≤255 codes is guaranteed. | CM:505 |
-| GG-LegacyBackdropMean | For GG-BackdropLuma. API26 uses its existing optical average sample composited over actual background; unavailable source uses actual background. | Averaging precedes nonlinear decode and may precede optical detail. Native residual unknown; global SDR range≤255 codes. | CM:506 |
-| GG-SDRMatrix | Recovered coefficients; separate F32 grayscale decode/encode, q cap255/256, cleaned gain and coefficients. Float32 SDR, no LUT/noise/dither/HDR. Each matrix reads incoming D: broad, oldest retirees, current. Signed component clamp[-.75,1] on modern backend. | Native provider/program/Half/aware helper/capture/display topology unbound. Native colour residual unknown. | CM:507 |
-| GG-LegacySDRClamp | API26 Canvas matrix clamps to[0,1] before blend, with no software readback. Explicit LEAD decision glow-legacy-clamp. | Difference from chosen signed helper≤.75×effective alpha/channel before final clamp; SDR range≤255 codes. Native residual unknown. | CM:508 |
+| GG-BackdropLuma | Not in force: a button in a page takes no brightness, and glass in a bar takes the encoded one of the scroll edge effect (2.11.11; CONFLICTS.md, items 18 and 46). It was: Mean linear-sRGB luminance of the actual application background always selects the .9 branch of 2.11.11; no .45 fallback. | Native membership, cadence and traits unbound. | CM:504 |
+| GG-HostMeanGrid | Not in force, with GG-BackdropLuma. It was: Modern backend records the actual optical host, reduces to8×8, computes linear luminance on GPU, carries one mean texel through the ordered paint chain. | Fixed grid approximates full clipped-area mean and rounded-boundary membership. Adversarial/native residual unknown; only global SDR range≤255 codes is guaranteed. | CM:505 |
+| GG-LegacyBackdropMean | Not in force, with GG-BackdropLuma. It was: API26 uses its existing optical average sample composited over actual background; unavailable source uses actual background. | Averaging precedes nonlinear decode and may precede optical detail. Native residual unknown; global SDR range≤255 codes. | CM:506 |
+| GG-SDRMatrix | Recovered coefficients; separate F32 grayscale decode/encode, q cap255/256, cleaned gain and coefficients. Float32 SDR, no LUT/noise/dither/HDR. Each matrix reads incoming D: broad, oldest retirees, current. No clamp before the blend (2.11.10; CONFLICTS.md, item 42); it was: signed component clamp[-.75,1] on modern backend. | Native provider/program/Half/aware helper/capture/display topology unbound. Native colour residual unknown. | CM:507 |
+| GG-LegacySDRClamp | API26 Canvas matrix clamps to[0,1] before blend, with no software readback. Explicit LEAD decision glow-legacy-clamp. | Without the limit of 2.11.10 the gap is larger than reckoned here: .57 for .95 in the check under "By size". It was: difference from chosen signed helper≤.75×effective alpha/channel before final clamp; SDR range≤255 codes. Native residual unknown. | CM:508 |
 | GG-BodyAdoption | Same-source adoption deep-copies every channel/epoch. Mixed-source adoption weights alpha/alpha velocity/target and keeps distinct local centres; older records retire. Axis changes affect body strain only. | Native split/rejoin lifetime and weighting joins unbound. | CM:509 |
 | GG-FluidTransport | Glow inherits exactly one shared body affine transform, independently expands mask q and inverse-places the centre. Fluid owns A and drift d; no new oscillator. | Frozen shared fluid helper integrated; native affine inheritance/optical map unbound. | CM:510 |
 | GG-NoExtraWave | Extra non-affine wave amplitude0 dp; use the shared body transform only. | No recovered producer for an additional wave. | CM:511 |
@@ -241,4 +260,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-For a button: G34, G35, G39 to G42. For other surfaces: G36, G38. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G56 to G59. Hold-to-open continuity.
+For a button: G34, G35, G39 to G41, G87. For other surfaces: G36, G38. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G56 to G59. For the edge of both lenses: G86. Hold-to-open continuity.
