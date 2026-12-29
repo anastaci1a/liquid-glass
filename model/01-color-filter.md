@@ -31,7 +31,9 @@ Worked example, computed, before clipping. Light is from the rows below, dark fr
 | --- | --- | --- |
 | black | .7002, .7002, .7002 | .12, .12, .12 |
 | mid red (.5, 0, 0) | .9702, .6702, .6702 | .3817, .0817, .0817 |
-| white | 1.0181, 1.0183, 1.0181; each clips to 1 | .36, .36, .36 |
+| white | 1.0181, 1.0183, 1.0181 | .36, .36, .36 |
+
+On a screen without headroom the result is multiplied by .97 (2.1.13a): white becomes .9875 = 252 of 255 in light and .349 in dark, black .679 and .116. So white glass in light is not cut at 1 there.
 
 **Order.** Blur first: the inner and the outer sample of [02-refraction.md](02-refraction.md) are both taken from the blurred backdrop, at their bent positions. Then the two are mixed at the edge, premultiplied, and unpremultiplied. Then comes this matrix. So the blur comes before the matrix, and refraction and the edge mix stand between them. (settled for this one step, CM:110, 114, 429, 483; the order of the layers is 2.0.8, the passes inside them stay open, 2.0.7, GV:163)
 
@@ -100,7 +102,7 @@ Below density 1.614247993 the full-frost radius exceeds the 32 dp recording marg
 | D-FILL-EXT | Conditional: with an extended destination and emitted 1.06961 clamp, SDR clips by at most 17.75 codes. If that native clamp is absent, excess can reach 71.3 codes (1.2796); on BGRA8Unorm the destination excess is 0 | Fill implementation assignment, 2026-11-18 | CM:487 |
 | D-FILL-SPACE | Window treated as ENCODED, the common default (0 encoding discrepancy under that reading); alternative linear reading differs by up to 69.3 codes | LEAD fill-space-encoded; operator captures are the last resort | CM:488 |
 
-The recorded intermediate upper limit 1.06961 is left out on purpose on Android SDR output: the surface clips instead. Half against full precision differs by at most .083 codes. (approximation, CM:483, 490)
+The recorded intermediate upper limit 1.06961 is left out on purpose on Android SDR output: the surface clips instead. (The .97 of 2.1.13a was read later and is not in this reckoning.) Half against full precision differs by at most .083 codes. (approximation, CM:483, 490)
 
 ## Open here
 

@@ -4,7 +4,7 @@
 
 | Law | On main | What is missing |
 | --- | --- | --- |
-| Opacity and colour (2.1.9) | A different law: 1 − exp(−.34594453 · strength · u³), `ui/engine/GlassShadowRenderer.kt:90`; at the default strength .12 its peak is .0407 | Peak .06 by 2.1.9 |
+| Opacity and colour (2.1.9) | A different law: 1 − exp(−.34594453 · strength · u³), `ui/engine/GlassShadowRenderer.kt:90`; at the default strength .12 its peak is .0407 | Peak .06 by 2.1.9; without headroom see below |
 | Geometry (2.1.8) | Reach (4 + 28 · spread) dp, 20.8 dp at the default, and a shift of 2 dp, `ui/engine/GlassShadowRenderer.kt:108-109` | Shift 8, blur 40, radius 24 |
 | Adaptation to what is behind (2.1.19) | No | See [05-adaptation.md](05-adaptation.md) |
 
@@ -17,11 +17,20 @@
 
 At M = 48 in light the visible peak is 0.5 × 0.12 = 0.06. (settled, arithmetic from 2.1.9)
 
+**Without headroom the shadow is darker** (2.1.13a in [00-shared.md](00-shared.md)). Light, computed:
+
+| M | Fill, headroom 1.2 | Peak | Fill, none | Peak |
+| --- | --- | --- | --- | --- |
+| 48 | .12 | .06 | .20 | .10 |
+| 160 | .12 | .03 | .36 | .09 |
+
+(settled law, input open: G20)
+
 ## Approximations in force: the shadow built on the branch (S1b-Shadow)
 
 This shadow was approved and is not on main. Shift 8 dp, mask radius 24 dp, support 48 dp, drawing inset 56 dp plus a separate 2 px guard, black fill .20 at opacity .5, drawn as rings that accumulate in 8 bits. The caster's corner radius is independent of the mask radius. The polynomial of the rings is in `1005-ios-interaction-parity/astra-1005-shadow/FINDINGS.md`, "Exact conditional formula and shared Android landing points" (under the sources' root, see [README.md](README.md)). (approximation, CM:624, 626)
 
-**Its fill of .20 is not the recorded fill.** The recorded fill without a luminance is .12 (2.1.9) and with one .18 to .30 (2.1.19). In force is .12 in light appearance, and the unmerged branch changes to it before it lands. (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact; CONFLICTS.md, item 1)
+**Its fill of .20 is not the recorded fill.** The recorded fill without a luminance is .12 (2.1.9) and with one .18 to .30 (2.1.19). In force is .12 in light appearance, and the unmerged branch changes to it before it lands. (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact; CONFLICTS.md, item 1) Since then the .20 is explained: it is .12 plus the shift for a screen without headroom at M = 48 (2.1.13a; CONFLICTS.md, item 51). The .12 stays in force until G95 is decided.
 
 | Named deviation | Selection and residual domain | Line |
 | --- | --- | --- |
@@ -41,4 +50,4 @@ This shadow was approved and is not on main. Shift 8 dp, mask radius 24 dp, supp
 
 ## Open here
 
-The two flags that change the geometry (G19); the text-dependent shadow (2.1.20, G17); whether an ordinary button is given a luminance (G3). The fill to build is decided, .12; the .18 to .30 of 2.1.19 applies only once a luminance is supplied.
+The two flags that change the geometry (G19); the text-dependent shadow (2.1.20, G17); whether an ordinary button is given a luminance (G3). The fill to build is decided, .12, but before 2.1.13a was read (G95); the .18 to .30 of 2.1.19 applies only once a luminance is supplied.

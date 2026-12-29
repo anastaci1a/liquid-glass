@@ -10,6 +10,7 @@ What every glass part relies on: which kinds of glass exist, which one a surface
 | Two public variants, regular the default in a capsule (1.1) | Capsule default `ui/LiquidGlass.kt:267`; one unnamed material | A clear variant |
 | Variant chosen by the component, never by the screen (1.4) | Screens choose depth scales: `ui/LiquidGlass.kt:48-49`, `ui/SlidingTabs.kt:185, 295`, `ui/GlassMorph.kt:135, 434, 1068, 1232` | The selection rule |
 | Accessibility branches (2.0.4 to 2.0.5a, 2.1.21, 2.1.22) | Reduced motion only (`ui/InterfaceMotion.kt:86-89`, `ui/LiquidGlass.kt:269, 278`) | Reduce Transparency, Increase Contrast, Button Shapes |
+| A screen without headroom (2.1.13a) | No | The .97 on the glass |
 | Platform floor | Lens only on API 33 and later (`ui/LiquidGlass.kt:285, 315`) | nothing |
 
 ## Five responsibilities
@@ -107,7 +108,7 @@ Each changes the output of a recipe. None is a variant; turning one into a varia
 | 1.4.12 | **Any configuration with effective options bit 5, or resolved options bit 21.** scrim: the first supplies bare index 5 in place of the named base, the second calls the scrim leaf before the base switch | settled | GV:118; E3 CS04 |
 | 1.4.13 | **Content layer (lists, backgrounds, cards).** no glass; standard materials | settled | GV:119; W1 q2, q3 |
 | 1.4.14 | **Glass on glass.** avoided; one floating layer. The system itself has no general ban (2.17.32; CONFLICTS.md, item 30) | settled | GV:120; W3 q7; W13 q10 |
-| 1.4.15 | **Which variant, subvariant and size a live menu, popover, sheet, alert, tab bar, bar button or search field resolves to.** Tab bar of a phone: regular, bare 1, subvariant 0, no tint, size automatic (2.8.1). Alert: regular variant 0, no tint (2.9.9). Bar button: regular, bare variant 0, flexible, a tint only for a prominent one, no size set by the button (2.13.1). Sheet, action sheet and popover on a phone: regular variant 0, no subvariant (2.17.10, 2.17.23). The others are not recorded | settled for the variant of the tab bar, the alert, the bar button, the sheet, the action sheet and the popover; the tab bar's size, the bar button's subvariant and size, the size of the last three and the other surfaces open | GV:121; ED §2; PL Values; GB §7; OP §2, §3; G16 |
+| 1.4.15 | **Which variant, subvariant and size a live menu, popover, sheet, alert, tab bar, bar button or search field resolves to.** Tab bar of a phone: regular, bare 1, subvariant 0, no tint, size automatic (2.8.1). Alert: regular variant 0, no tint (2.9.9). Bar button: regular, bare variant 0, flexible, a tint only for a prominent one, no size set by the button (2.13.1). Sheet, action sheet and popover on a phone: regular variant 0, no subvariant (2.17.10, 2.17.23). Menu: regular variant 0, not adaptive, flexible, flex variant 5. The others are not recorded | settled for the variant of the tab bar, the alert, the bar button, the sheet, the action sheet, the popover and the menu; the tab bar's size, the subvariant and size of the bar button and the menu, the size of the sheet, the action sheet and the popover, and the other surfaces open | GV:121; ED §2; PL Values; GB §7; OP §2, §3; ML 1; G16 |
 
 Row 1.4.4 is the complete public-to-factory rule: the public choice only ever selects factory 0 or 1. Every other route is chosen by the system component that owns the surface, never by the surface's screen. [GV:123]
 
@@ -147,10 +148,29 @@ The order inside those stages: common seed, guarded alternate seed, motion, tran
 | 2.0.5a | Reduce Transparency, face and fill: one shared helper with two arguments (a, b), called by each leaf as clear (1, 1), dock (1, 1), chiclet (1, 1), Control Center on a phone (1, 1), regular (0, 1), the alternate regular leaf (0, 1), the bare base 1 / subvariant 19 delegate (0, 1) and the subvariant 4 delegate (1, 0). Dark: a true adds −0.3 to face white and keeps black; a false sets black and white both to 0.2; saturation 0.7 either way. Light: a true adds −0.3 to black and −0.5 to white; a false sets both to 0.9; saturation 0.9 either way. Fill: the threshold is 0.4 if a, else 0.55; a present fill whose alpha is at or below the threshold is raised to it and a larger alpha is kept; with b false an absent fill stays absent and a present one keeps its colour; with b true the fill is constructed or replaced in black (dark) or white (light) at the selected alpha. | settled | GV:159; E3 J08, J09; callers in DK04, CH03, CC03, J02, J04–J07, DG05 |
 | 2.0.6 | The exclusion step runs only when pass bit 2 is set; with the bit clear the parameters are copied unchanged and normalization (2.0.6a) does not run either. When it runs it zeroes fields whose layer bit is absent (shadow, blur, face, inner/outer refraction, bleed, highlights, glow, radiosity, SDR shifts). These are parameter edits, not proof of what is drawn during an animation. Pass bit 2 is set on the layer route, which supplies pass flags 0x06 or 0x0e (2.2.16e, 2.3.16); the record does not generalize this to other callers. The fixture has pass flags 6 and layer mask 0x6035f. The mask is a fixture input, not a recorded default: how it is built from the resolved content effect, the options word and two preferences is recorded, and the values of those inputs on an ordinary surface are not (G20). | settled law, input open | GV:160; E3 E09–E20, X01; MATERIALS.md:31, :168; CONTROL-CONTRACT.md RC03; BR56, BR57; G20 |
 | 2.0.6a | Normalization, the last step of the exclusion path. Let gs = 1 if the shadow opacity is nonzero, gb = 1 if the bleed amount, height and opacity are all nonzero, gBlur = 1 if the blur radius and overall opacity are nonzero, each else 0. Shadow height, shadow radius and shadow opacity are multiplied by gs. Shadow vibrancy is multiplied by gb, and if the result is zero the shadow height becomes zero. Bleed blur and bleed opacity are multiplied by gb. Blur radius and overall opacity are multiplied by gBlur. Then the blur distance tail is trimmed to the outer refraction: with a = the outer amount when outer amount, height and opacity are all nonzero, else 0, and distances d0 … d4: if a ≥ d4 nothing changes; if a < d3 the fourth weight is interpolated and d3 = d4 = a; otherwise the fifth weight is interpolated on [d3, d4] and d4 = a. | settled | GV:161; E3 CV07, N09, N10; CONTROL-CONTRACT.md:181–187 (RC14) |
-| 2.0.7 | What the renderer does with the parameter record (kernels, sampling, pass order, colour profile, HDR) is not recorded, except the order of the layers (2.0.8) and the drawing of the highlight (2.1.11a to 2.1.11g). | open | GV:163; E3 GAPS G03, G05; G15 |
+| 2.0.7 | What the renderer does with the parameter record (kernels, sampling, pass order, colour profile, HDR) is not recorded, except the order of the layers (2.0.8), the drawing of the highlight (2.1.11a to 2.1.11g) and what a screen without headroom changes (2.1.13a). | open | GV:163; E3 GAPS G03, G05; G15 |
 | 2.0.8 | Order in which the layers of one glass are drawn: shadow, bleed, background (blur, face, bending), tint, content or control lens, foreground lens, inner glow, highlight, contrast edge. The lights of a touch come after all of these and after all that the glass holds (2.11.9). | settled | ED §1, reading 2; IG §2 |
 
 2.0.2 (conversion of refraction) is in [02-refraction.md](02-refraction.md), 2.0.3d (when adaptation is allowed) in [05-adaptation.md](05-adaptation.md), 2.0.6b (what normalization does to each size) in [06-size.md](06-size.md).
+
+## A screen without headroom
+
+The headroom H is how far above white a display can show: 1 is not at all, 1.2 is what the recipe is made for. An Android app that does not ask for more has H = 1. What is then different, on regular glass:
+
+| | From H = 1.2 | At H = 1 | How sure |
+| --- | --- | --- | --- |
+| **Glass with its fill**, before the tint and the edge light | as the recipe gives it | times .97, light and dark | 2.1.13a: settled law, input open (G20) |
+| **At the edge** | | the .97 is whole deeper than 2 pixelLength inside, and gone from 1 pixelLength outwards | the same |
+| **Alpha of the shadow's black fill**, light | .12 (2.1.9) | .12 + .08 = .20 at M = 48, .12 + .24 = .36 at M = 160 | the same; the app keeps .12 until G95 is decided |
+| **Light under a finger** | can pass white, up to H^(1/2.22) encoded | cut at white | settled (2.11.10) |
+
+Worked, of 255, a menu in light over a white page at H = 1, glass / the gray of a held row: at rest 252 / 232, at the finger 255 / 255, so there the gray cannot be seen (2.19.12). (computed)
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.1.13 | **SDR/HDR, the values.** headroom 1.2; shadow opacity shift map(M; 48…160 → 0.08…0.24); white-point shift 0.97; distances (−2, −1) × pixelLength, which is (−1, −0.5) at the fixture's pixelLength 0.5 | settled | GV:184; E3 CV04; CM S31; T1 |
+| 2.1.13a | **What they do.** x = (clamp(H, 1, 1.2) − 1)/.2. The rgb of the glass, after face and fill, is multiplied by 1 − .03 (1 − x); this is the end of the background step of 2.0.8, so the tint, the edge light and the touch lights come after it and are not multiplied themselves. And (1 − x) · the shadow shift is added to the alpha of the shadow's fill. The factor fades out in a straight line between the two distances. Nothing of this where 2.1.12 takes the values away, as below a sheet that dims. Not read: whether the shift does anything in dark, where the shadow has no fill, and whether clear glass has these values; until then neither gets anything, a choice (G15) | settled law, input open: the layer mask and the flags of a live surface (G20) | ML 7; for the shadow also `1005-ios-interaction-parity/astra-1005-shadow/FINDINGS.md` |
+| 2.1.13b | **Where H comes from.** From the display service; it starts at 1. The system asks that service for the highest value any visible layer wants, limited by what the display can do, and switches the extended range off if that is not above 1. The light under a finger asks for nothing. Of the glass only its bright edge would ask, for the 1.2 of 2.1.11, so with only glass on the screen H is at most 1.2 | settled; that the service then reports 1 and stays within the request, and that the edge of a live surface carries the 1.2: settled law, input open; what a phone grants: open (G87) | ML 8 to 10 |
 
 ## The reference device and the selected control
 
@@ -199,7 +219,7 @@ Every value below is an input of the model with the default taken today, never a
 | BR10 Screen scale | 3 | assumption | open, default assumed |
 | BR11 GPU mip kernel route | unknown | unknown | open |
 | BR12 GPU exceptional arithmetic on degenerate ramps | unknown; no epsilon or threshold built | unknown | open |
-| BR13 Display EDR/HDR path | flagship EDR display, headroom supplied | assumption | open, default assumed |
+| BR13 Display EDR/HDR path | flagship EDR display, headroom supplied; an Android app that does not ask for it has H = 1 (2.1.13a) | assumption | open, default assumed |
 | BR14 Driver base-address alignment property | unknown (live property) | unknown | open |
 | BR15 Memoryless extra attachment allocation | unknown | unknown | open |
 | BR120 pixelLength source | inverse display scale (no DefaultPixelLength override; G7) | assumption | open, default assumed |

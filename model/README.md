@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Seventeen readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR and SL under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Eighteen readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL and ML under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -8,7 +8,7 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
 | File | What is in it |
 | --- | --- |
-| [00-shared.md](00-shared.md) | What every part needs: symbols, variants, inputs, order of evaluation, settings and their defaults |
+| [00-shared.md](00-shared.md) | What every part needs: symbols, variants, inputs, order of evaluation, what a screen without headroom changes, settings and their defaults |
 | [01-color-filter.md](01-color-filter.md) | Blur, colour change and fill behind the regular button. **First piece to build** |
 | [02-refraction.md](02-refraction.md) | How the edge bends the picture |
 | [03-edge-highlights.md](03-edge-highlights.md) | The bright line and the coloured bleed |
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR and SL name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL and ML name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G94 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G95 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -76,7 +76,7 @@ All in Localica's working notes, outside this repository, frozen; needed only to
 | FS | `0-fable-localica-fluid-spec-f-1223/FLUID-SPEC.md`, revision F | 87191e56ad550a60fa90696e4c0db6af04fed323bc5039149f99fab838486f3c |
 | CM | `1005-ios-interaction-parity/astra-1005-canonical/CANONICAL-MODEL.md`; `BRANCHES.tsv` beside it | ad0ae49b01603c9994e3a97373fe317addfa31ad9b7caffa8c82a7f2f42c4f28 |
 
-Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA, TP, LE and PR also ran some of their laws as numbers, outside a device). Named by title, with the sha256 of the result. Their marks S, C (in SE, TP and FL: L, in LE: SI) and O are settled, settled law with input open, and open here.
+Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA, TP, LE, PR and ML also ran some of their laws as numbers, outside a device). Named by title, with the sha256 of the result. Their marks S, C (in SE, TP and FL: L, in LE: SI) and O are settled, settled law with input open, and open here.
 
 | Name | Reading | sha256 |
 | --- | --- | --- |
@@ -97,5 +97,6 @@ Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90
 | EO | Which views get the scroll edge effect | 71fc7d883a3b514c8555f9bc90f69d0a7e49701f7fb29e0fa466452009d1b992 |
 | PR | Pressed rows and buttons that are not glass | 157ca49aadca689baaee7f1d04da7c38eaa7ac03874fb066fe7475d47ce5612c |
 | SL | The light under a finger on large glass that holds things | 198c9422a1246ff37041ce7cf2d40e590c9b1d20bb43a3ce56516dd478174193 |
+| ML | A held menu item in light over a white page | ddefa0c7d89ee25fb33ea9f549a2f651d55dd816b61637233f9088b5e4261032 |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

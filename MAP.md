@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -35,7 +35,8 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | 2.1 Regular (factory 0) | 174-175 | 2.1.3, 2.1.4 | 02-refraction |
 | 2.1 Regular (factory 0) | 176-178 | 2.1.5, 2.1.6, 2.1.7 | 01-color-filter |
 | 2.1 Regular (factory 0) | 179-180 | 2.1.8, 2.1.9 | 04-shadow |
-| 2.1 Regular (factory 0) | 181-184 | 2.1.10 … 2.1.13 (4 rows) | 03-edge-highlights |
+| 2.1 Regular (factory 0) | 181-183 | 2.1.10, 2.1.11, 2.1.12 | 03-edge-highlights |
+| 2.1 Regular (factory 0) | 184 | 2.1.13 | 00-shared |
 | 2.1 Regular (factory 0) | 185 | 2.1.14 | 02-refraction |
 | 2.1 Regular (factory 0) | 186-187 | 2.1.14a, 2.1.15 | 01-color-filter |
 | 2.1 Regular (factory 0) | 189-207 | 2.1.16 … 2.1.25 (15 rows) | 05-adaptation |
@@ -111,7 +112,7 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | S1a glass control parameter table | 177 | S28 | 04-shadow |
 | S1a glass control parameter table | 178 | S29 | 03-edge-highlights: 2.1.10 |
 | S1a glass control parameter table | 179 | S30 | 03-edge-highlights: 2.1.11 |
-| S1a glass control parameter table | 180 | S31 | 03-edge-highlights |
+| S1a glass control parameter table | 180 | S31 | 00-shared: 2.1.13 |
 | S1a glass control parameter table | 181 | S32 | 07-clear-and-tint: the plain button has no tint groups; law in 2.5 |
 | S1a glass control parameter table | 182 | S33 | 03-edge-highlights |
 | S1a glass control parameter table | 183-186 | S34 … S37 (4 rows) | 02-refraction |

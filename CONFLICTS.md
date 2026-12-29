@@ -6,7 +6,7 @@ Rule used: the later approved source wins (FS and GV were frozen on 2026-12-24, 
 
 | # | What | One source | The other | In the model | Why |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Alpha of the black shadow fill, light appearance | CM:624, 630 (the shadow built on a branch): .20, at opacity .5 a peak of .10. CM marks it "conditional, not an observed default" | GV:180 and CM:177 (S28): .12, peak .06 | .12 (2.1.9). With a known brightness behind the glass .18 to .30 (2.1.19) | GV is later, and CM's own fixture row agrees with it. .20 is what 2.1.19 gives at a brightness of about .86, which no source says a button has. **In force: .12 in light appearance; the approved but unmerged shadow uses .20 and changes to .12 before it lands** (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact) |
+| 1 | Alpha of the black shadow fill, light appearance | CM:624, 630 (the shadow built on a branch): .20, at opacity .5 a peak of .10. CM marks it "conditional, not an observed default" | GV:180 and CM:177 (S28): .12, peak .06 | .12 (2.1.9). With a known brightness behind the glass .18 to .30 (2.1.19) | GV is later, and CM's own fixture row agrees with it. .20 is what 2.1.19 gives at a brightness of about .86, which no source says a button has; it is also the fill without headroom, item 51. **In force: .12 in light appearance; the approved but unmerged shadow uses .20 and changes to .12 before it lands** (LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and not a recovered fact) |
 | 2 | Which case is "the default" of the flag pair F[1]/F[2], the automatic frost, the content effect and the layer mask | CM: some of these are listed as defaults because the evaluated control had them | GV:41, 171, 517: they are values of that one evaluated control; no default is recorded | The values stay in force, tagged "settled law, input open" (G11, G18, G20). The flag pair has since been read for an ordinary surface: it is the same (ED, G18) | GV is later and is a correction of the status, not of a number |
 | 3 | Damping and response of a menu that grows from its button | GV:351 (2.6.10): 1 / 0.4 s, kick 0.8 / 0.35 s, settle 0.8 / 0.5 s | FS §3.2: the springs listed there, with speed 0.7 | FS for the popup (10); GV's row stays in 09 for other matched shapes | Both approved on the same day, but FS is the specific source for this motion and has a tested twin. They were read from different builds, so neither corrects the other |
 | 4 | Reduce Motion for the popup | GV:347 (2.6.6): scale 1, blur 0; GV:351: content 1 / 0.15 s | FS:57 (2.13): a separate crossfade route, its springs unknown (§16 G25) | FS for the popup, GV for glass that appears by itself | As item 3 |
@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28 and 2026-12-29
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR and SL as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL and ML as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -75,6 +75,9 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR and SL as in mode
 | 48 | Which button's law dims the touched icon of a pill | IG §5: the "standard system button look", .2 and .4, and the model until now (G35): the law "of the system's plain button" | PR §3: opacity .2 / .4 and .47 s are the system button's; the plain one is another kind, with x .75 / white .2 and .25 s | PR for the two laws (2.19.6, 2.19.11). Which of them the inner button of a pill follows was not read; the system button's is in force (2.11.19, G35) |
 | 49 | Fill of the gray button without glass | The model until now (G71), a choice: the flat tertiary fill of 2.9.10 | PR §3: 120, 120, 128 at .16 / .32, the secondary fill | PR (2.19.11). The other was an assumption, not a reading |
 | 50 | An action sheet without a source, on a phone | OP §3: it is an alert | SL 7: on a phone it is shown as a popover; that this is so in every case was not read | OP (2.17.21). Its light is the same either way: neither glass has a tint (2.11.11) |
+| 51 | Black shadow fill on a screen without headroom, light | Item 1 and the decision in it: .12; nothing was said about headroom | ML 7, and the shadow reading behind CM:630: .12 holds from headroom 1.2; without any the shift of 2.1.13 is added, .20 at M = 48 | Both: .12 is the recipe, .20 is what such a screen gets, settled law with input open (2.1.13a). So CM's .20 was no error but this case. In force stays .12, as decided, until G95 is |
+| 52 | White glass in light on a screen without headroom | The model until now (01-color-filter): 1.018, cut to 1 | ML 7, 11: times .97 first, .9875 = 252 of 255, nothing is cut | ML (2.1.13a), with its mark. The model had the .97 as a number, without what it does |
+| 53 | The h that multiplies the matrix of the touch light | FL §2 and the model until now: a headroom, so on a bright screen the light is raised and can pass white | ML 6: the layer's own gain, which the light does not set, so 1 | ML (2.11.10): it followed where the number is written. That the light can pass white up to the headroom of the display stays right |
 
 ## E. Looks like a conflict and is not
 
