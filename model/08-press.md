@@ -26,9 +26,9 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | 2.11.1 | **Which glass.** Glass, prominent, clear and prominent clear buttons and every `UIGlassEffect` with `isInteractive` take the same interaction, with contact, movement, lift and flex on. Prominent adds only the tint. None of them takes the lens of 1.4.9 | settled | IG §1 |
 | 2.11.2 | **Start.** At touch down, with no hang time | settled | IG §1 |
 | 2.11.3 | **Lift.** Held scale (L + lift)/L on both axes, 1 at rest: a round button of 48 goes to 1.33. The whole button grows, words and icon too. The lift is part of the body scale; it has no spring of its own | settled | IG §1; CM:78 |
-| 2.11.4 | **Springs.** Lift, pull and movement add up to one target of scale and shift. It is followed on the tracking spring while the finger is down and on the free spring after, impulse 0 | settled | IG §1; E2 F06 |
+| 2.11.4 | **Springs.** Lift, pull and movement add up to one target of scale and shift. It is followed on the tracking spring while the finger is down and on the free spring after, impulse 0. The shift is drawn inside the scale: what shows is the shift of 2.11.5, 2.11.6 and 2.10.6 times the whole scale of its axis | settled | IG §1; E2 F06; SR; CONFLICTS.md, item 62 |
 | 2.11.5 | **Pull of the finger.** T is the finger's travel from its first point, U the same with the finger clamped to the bounds. On each axis e = abs(U)/(4 D) + (abs(T) − abs(U))/D. Sideways: scaleX + e, scaleY − e, shift e W towards the finger. Up or down: scaleY + e, scaleX − e, shift e H | settled | IG §1; E2 F02 |
-| 2.11.6 | **Movement of the button itself**, when it is scrolled or carried. n = acceleration/10000, filtered as in 2.10.6. m is the movement limit, 10 (table "By size"). For a side X: lo = max(.9, 1 − m/X), hi = min(1.1, 1 + m/X). Sideways: a = soft(1 + n (hi − 1)) with W, b = soft(1 + n (lo − 1)) with H, soft as in 2.10.6, with its own m = (hi − lo)/3; add a − 1 to scaleX, b − 1 to scaleY and .2 W (1 − a) to the shift. Up or down: axes swapped | settled; m of large glass open (G41) | IG §1; E2 F03 to F05, I01 to I06 |
+| 2.11.6 | **Movement of the button itself**, when it is scrolled or carried. n = acceleration/10000, filtered as in 2.10.6. m is the movement limit (table "By size"): from L = 120 on it is 0, so lo = hi = 1, and **large glass does not stretch by its own movement**. For a side X: lo = max(.9, 1 − m/X), hi = min(1.1, 1 + m/X). Sideways: a = soft(1 + n (hi − 1)) with W, b = soft(1 + n (lo − 1)) with H, soft as in 2.10.6, with its own m = (hi − lo)/3; add a − 1 to scaleX, b − 1 to scaleY and .2 W (1 − a) to the shift. Up or down: axes swapped | settled | IG §1; E2 F03 to F05, I01 to I06; SR; CONFLICTS.md, item 19 |
 | 2.11.7 | **Two lights**, both white. The broad light fills the shape evenly. The local light is a soft spot without an edge: a disc of radius R = min(.75 s, 80), blurred by a Gaussian of σ = R. It covers 1 − e^(−½) = .393 at the finger and reaches to about 3 R: the table "Coverage of the local light". R grows with its scale (2.11.14, 2.11.16) | settled | IG §2; FL §3; S56; CONFLICTS.md, item 45 |
 | 2.11.8 | **Mask.** Both are cut to the button's own shape, with its corner radii and curve | settled | IG §2 |
 | 2.11.9 | **Order.** Glass with its edge light, all that the glass holds (words, icons, rows, buttons, their fills too), broad light, local light on top. The lights belong to the view that carries the glass and are the last layer around it, so nothing in it is spared | settled | IG §2; SL 1 |
@@ -43,7 +43,7 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | 2.11.18 | **Neighbours** get nothing: each piece has its own light, cut to itself, and takes only touches inside itself. In a container of several glasses the pieces have the lights, the container has none. No falloff is built. Glass that lies on glass is no neighbour: 2.19.15. They change only where the grown body touches or merges with them through the shared outline | settled; the merging: settled law, input open | IG §4; SL 8 |
 | 2.11.19 | **Several icons in one pill.** The pill swells as one, with one local light under the finger and the broad light, both over the icons. An icon has no scale or light of its own. The touched icon dims as a UIKit system button without glass does (2.19.4 to 2.19.8, 2.19.11); slid off, the icon alone lets go, and the pill stays lit and grown | settled; that the icon is such a button: settled law, input open (G35) | IG §5; PR §3; CONFLICTS.md, item 48 |
 | 2.11.20 | **Optics.** A press changes no value of the regular or clear recipe. Only the recipe of the focus ring reads the pressed state, and a finger on a phone does not select it. An app can still change its own tint or colours. The words of a plain or clear glass button do change: "The same, pressed" in [13-buttons.md](13-buttons.md) | settled; traced, not executed | IG §7; GB §3 |
-| 2.11.21 | **Switched off.** No lights with Reduce Highlighting Effects; no interaction at all where flexible glass is not allowed. A button that is itself switched off: 2.12.11 | settled | IG §1 |
+| 2.11.21 | **Switched off.** No lights with Reduce Highlighting Effects. With Reduce Motion no lift (2.11.3), no pull and no stretch, on any glass; the lights do not depend on it. No interaction at all where flexible glass is not allowed. A button that is itself switched off: 2.12.11 | settled | IG §1; SR |
 | 2.11.22 | **SwiftUI's interactive glass** has the same interaction, defaults and lights, with the glass's own variant and tint. They lie over all that the glass holds, as in 2.11.9 | settled | IG §1; SL 2 |
 
 | By size | L below 120 | L from 120 |
@@ -52,11 +52,22 @@ W and H are the button's size, L its longer and s its shorter side, all unscaled
 | Broad light, full strength | 1 | 1 → 0 by s |
 | Local light, full strength | 1 | .3 → .2 by s |
 | Pull, D | 2000 | 6000 → 24000 by s |
-| Movement, m | 10 | 5 for large glass by IG; in force 10 (G41) |
+| Movement, m | 10 | 0, not blended |
 | Free spring | S08 | S08 → .6/.36 by L |
 | Tracking spring | S09 | S09 → .625/.314 by L |
 
 "By s" and "by L" blend with t = clamp((s − 44)/(160 − 44), 0, 1), or the same with L. (settled; IG §1; S55, CM:204) So a pill 48 high and 120 or longer has a local light of about .30 and a broad light of about .97. The size is that of the whole glass, not of a button that lies on it. (settled; SL 10)
+
+**A tab bar of 360 × 62 while a finger drags on it**, computed from these rows. It keeps its lift, its pull and both lights all through the drag: the gesture that chooses a tab does not touch them, and no other gesture can prevent or cancel the press. (settled; the numbers: settled law, computed; SR)
+
+| Part | Value |
+| --- | --- |
+| Lift | 14.14, scale 1.039 on both axes: 14.1 wider, 2.4 higher |
+| Pull, D = 8793, finger 100 / 300 sideways | 1.0 / 3.1 wider, .2 / .5 lower, 1.0 / 3.1 towards the finger |
+| Stretch by its own movement | None |
+| Lights | Broad .845, local .284, half of that after 50 of travel |
+
+So the bar hardly answers the drag. What visibly stretches is only the lens on it (2.10.6).
 
 **Coverage of the local light** at the distance r from its centre, before strength and shape (settled, FL §3):
 
@@ -186,7 +197,11 @@ The mark of 2.8.7 lifts into the lens of 1.4.9, follows the finger, and lands as
 | 2.10.3 | **Landing.** When no tab is highlighted, the shown centre is less than 8 from its target and .22 s have passed since the lift began | settled | TL §2 |
 | 2.10.4 | **Following.** a = (finger x − tab x)/f at touch down, .5 once the finger has crossed to another tab. Mark x = clamp(finger x, a f, W − (1 − a) f) − a f, with f of the tab under the finger; y stays the tab's | settled | TL §3 |
 | 2.10.5 | **Springs of the following.** Finger moving: centre .85/.2, size .85/.3. Touch down, release or set by code: centre .85/.4, size .85/.6. Cancel: centre .85/.4. Reduce Motion: both .9/.2 | settled; the size while lift and following both write it open (G29) | TL §3, Open |
-| 2.10.6 | **Stretch**, from the acceleration of the shown centre, not from its speed; the touch alone gives none. e(new, old) = .3 new + .7 old is applied to position, then velocity, then acceleration; the state resets after a gap above .05 s. q = acceleration x/2500, signed, + to the right. scaleX = soft(1 + .15 q), scaleY = soft(1 − .25 q), shift x = .2 · width · (1 − scaleX). soft(s) = s from lo = .75 to hi = 1.15; above, hi + m tanh(.55 (s − hi)/m); below, lo + m tanh(.55 (s − lo)/m); m = (hi − lo)/3, so .617 and 1.283 are never passed. The result is sprung 1/.5 at rest, .9/.5 while tracking. Values for the lifted height 70 | settled; read, not confirmed on a device: left and right differ (G28) | TL §3 |
+| 2.10.6 | **Stretch**, from the acceleration of the shown centre, not from its speed; the touch alone gives none. e(new, old) = .3 new + .7 old is applied to position, then velocity, then acceleration, each a plain difference, new minus old; the state resets after a gap above .05 s. q = acceleration x/2500, signed, + to the right, with no absolute value and no turn into the direction of the movement; x and y act apart. scaleX = soft(1 + .15 q), scaleY = soft(1 − .25 q), shift x = .2 · width · (1 − scaleX), drawn inside the scale (2.11.4). soft(s) = s from lo = .75 to hi = 1.15; above, hi + m tanh(.55 (s − hi)/m); below, lo + m tanh(.55 (s − lo)/m); m = (hi − lo)/3, so .617 and 1.283 are never passed. The result is sprung 1/.5 at rest, .9/.5 while tracking. Values for the lifted height 70 | settled; read, not confirmed on a device: left and right differ (G28) | TL §3; SR |
+| 2.10.6a | **What is sampled, and on which clock.** The centre as it is shown in the window, with the lens's own shift and the bar's in it; not its target and not the finger. Once per update of the screen, not per touch. The time step is the difference between the model times of two updates. In force for a lens that travels by itself too: our conclusion, since it is the shown centre that is sampled; the reading does not speak of that case, nor of how this time runs when animations are set to another speed | settled for a finger's drag; a travel by itself and another speed of animations open (G28) | SR |
+| 2.10.6b | **Frame rate.** The .3 and .7 hold per sample, so the look depends on the rate: each of the three filters has a time constant of 2.8 updates, 47 ms at 60 Hz and 23 ms at 120. To look at time steps dt as iOS does at a given rate, take 1 − .7^(dt · rate) in place of .3 | settled; the rate during a drag open (G28) | SR |
+| 2.10.6c | **When.** From the lift to the landing, held or let go. None at rest, at even speed, in the first samples after the gap above, and with Reduce Motion (2.11.21). While braking it turns into its opposite | settled | SR |
+| 2.10.6d | **How much**, for a lens 110 wide that a finger takes 200 along in .4 s, at 120 Hz, width / height. To the right 1.16 / .74 at .32 s, then .84 / 1.16 while braking. To the left .81 / 1.20, then 1.13 / .78. At 60 Hz it is weaker, 1.14 and .84 wide to the right, and up to .05 s later. In .8 s instead of .4 about 1.08 and .92 both ways | computed, for a finger that starts and stops smoothly | SR |
 | 2.10.7 | **Stretch at another height.** t = clamp((min(width, height) − 37)/33, 0, 1) blends lo .9 → .75, hi 1.1 → 1.15, 2000 → 2500, rest spring .56/.444 → 1/.5, tracking .56/.444 → .9/.5. It runs only where the flexible-glass check allows it, which includes phones | settled; where it runs: settled law, input open (G33) | TL §3 |
 | 2.10.8 | **Between tabs and at the ends.** No snapping while held. Hard stop at 0 and W, 4 beyond an end tab's own place, no rubber band; only the spring overshoots | settled | TL §4 |
 | 2.10.9 | **Two sets of words and icons.** The bar's set ignores selection, except while the bar is being customized, and is cut out under the mark, also at rest; the mark shows a second set, always in the selected colours. No colour fades in time: the edge of the mark passes over the glyph | settled | TL §4 |
@@ -213,7 +228,7 @@ At rest: 2.15.1 to 2.15.10 in [11-families.md](11-families.md). Both thumbs are 
 | 2.16.3 | **White pill to clear glass.** Lift, landing, the shortest time of .22 s and the opacity min(1, 4p) are those of the lens ("The lift of the lens alone", base row). Under it the switch's pill fades out in .2 s, ease in and out; the slider's white backing and its shadow (2.15.5) fade out together with the lift, and while it is lifted no outer shadow is set, only the inner one of the glass (2.3.28). What the edge shows, with its ring of blur: 2.3.21 to 2.3.31. Landing is the way back | settled | SW §2, §4, §5; GP §3; LE §3 |
 | 2.16.3a | **Where and when.** On any ground: neither control asks what it lies on, nor does the lens. On a sheet, an alert, a popover, a menu, a bar or other glass the thumb becomes its lens as on a page; what is seen through it there: 2.15.10a. What stops it, for the slider: Reduce Motion (2.16.15), a thumb image of the app's own (2.15.8). For both: the control or a view above it is hidden, or it is in no window; the old design; CarPlay without the new one. Reduce Transparency keeps the lens and sets the bending by its own content to 0 (2.3.27). SwiftUI's `Slider` and the switch style of its `Toggle` make these same two controls and hand over nothing about glass | settled; how a `Toggle` picks its style was not read | LG 1 to 3, 5 |
 | 2.16.4 | **No touch light.** Neither the broad nor the local light of 2.11.7 is drawn on a thumb, nor on the lens of the tab bar | settled; CONFLICTS.md, item 26 | SW §5 |
-| 2.16.5 | **Stretch.** 2.10.6 at the small end of 2.10.7: .9 to 1.1, divisor 2000, .56/.444. Only from the thumb's own acceleration, and only the glass thumb | settled | SW §2, §4 |
+| 2.16.5 | **Stretch.** 2.10.6 at the small end of 2.10.7: .9 to 1.1, divisor 2000, .56/.444. Only from the thumb's own acceleration, and only the glass thumb. Sign, sampling and shift as for the tab bar's lens (2.10.6 to 2.10.6c) | settled | SW §2, §4; SR |
 | 2.16.6 | **Switch, moving.** The thumb does not follow the finger. When the finger has moved more than 25 towards the other side it flips there by itself, and the count starts again, so it can flip back in the same touch. Place and track colour go together, on 1/.3 while held and 1/.47 otherwise | settled; the colour space of the blend: settled law, input open (G56) | SW §2 |
 | 2.16.7 | **Switch, end of a touch.** Touch down stores a flip; a flip by dragging (2.16.6) uses it up. If it is still there, so after a drag of 25 or less or one the wrong way, it is applied on letting go, on a cancel, and as soon as the finger leaves the area that counts as on the switch, up to 70 round it. Leaving ends the press; the app hears of the flip when the touch ends. Coming back in presses it again but stores no new flip; a drag can still flip it | settled | SW §2; GP §2 |
 | 2.16.8 | **Switch, tap** shorter than .2 s: one timeline of .47 s, ease out. The thumb crosses as glass and grows about its centre: a spring towards 1.55, cut off after .27 of its .67, then straight back to 1, about 1.47 at most. It is glass until the timeline reaches .75 | settled; 1.47 computed | SW §2 |
@@ -223,7 +238,7 @@ At rest: 2.15.1 to 2.15.10 in [11-families.md](11-families.md). Both thumbs are 
 | 2.16.12 | **Slider, past an end.** s = 12/W, c the end, x the raw value: shown = c + s (1 − 1/(1 + .55 (x − c)/s)). With e the shown overshoot in points, 0 to 12: length of the track W + .73 e, its shift outwards .77 e, its height less by up to 2, by e/12. The thumb stays at the end of the lengthened track | settled; where length and shift act from: settled law, input open (G58) | SW §4 |
 | 2.16.13 | **Slider, letting go or cancel.** target = value + speed · .099, the addition dropped if it is below 10 points; then to the tick if there is one; then inside the ends; on 1/.4. Set by code with animation: .8/.4. The app's last "touch up" comes when the thumb has arrived | settled | SW §4 |
 | 2.16.14 | **Slider, haptics.** At an end, and at each new tick between the ends, at most every .04 s; none at touch down. Strengths: lower end .3, upper end .6, tick .4 | settled; the kinds open (G59) | SW §4 |
-| 2.16.15 | **Reduce Motion.** The slider's thumb neither lifts nor grows. In the switch's knob and in the lens no question about it was found | settled; the switch open (G57) | SW §4; LG 3 |
+| 2.16.15 | **Reduce Motion.** No thumb stretches (2.11.21). The slider's thumb neither lifts nor grows. In the switch's knob and in the lens no question about lifting and growing was found | settled; the switch's lift and growth open (G57) | SW §4; LG 3; SR; CONFLICTS.md, item 64 |
 
 ## Rows and buttons that are not glass
 
@@ -244,15 +259,15 @@ Lists, and buttons on a plain page, are not glass; the model holds them because 
 
 (PR §1 and RG for lists, PR §2 for menus, §3 for buttons, §4 for pills. The menu's gray, its fading and its gliding were read once, in the code: G92.)
 
-**2.19.11 What a press makes of a button without glass.** "x .75" is alpha times .75, "white .1" is white mixed in at .1:
+**2.19.11 What a press makes of a button without glass.** "x .75" is alpha times .75, "white .1" is white mixed in at .1. The colours at rest: 2.20.1 in [13-buttons.md](13-buttons.md).
 
 | Kind | Words and icon, light / dark | Fill, light / dark |
 | --- | --- | --- |
 | UIKit system button; SwiftUI borderless | opacity .2 / .4 | none |
 | UIKit plain | x .75 / white .2 | none |
 | SwiftUI plain | opacity .75 / .75 | none |
-| Gray: UIKit gray, SwiftUI bordered | x .75 / white .1 | 120, 120, 128 at .16 / .32, the secondary system fill, becomes x .75 / white .05 |
-| Tinted: UIKit tinted, SwiftUI bordered with a tint | x .75 / white .1 | the tint at .18 → .117 / .25 → .175, in SwiftUI .25 → .35. In UIKit yellow in light .2 → .13, red and pink in dark .2 → .14 |
+| Gray: UIKit gray, SwiftUI bordered | x .75 / white .1 | x .75 / white .05 |
+| Tinted: UIKit tinted, SwiftUI bordered with a tint | x .75 / white .1 | the tint at .117 / .175, in SwiftUI .117 / .35. In UIKit yellow in light .13, red and pink in dark .14 |
 | Filled: UIKit filled, SwiftUI prominent | x .75 / x .75 | x .75 / white .2 |
 
 (settled; PR §3 and addresses)
@@ -269,7 +284,7 @@ Lists, and buttons on a plain page, are not glass; the model holds them because 
 
 What a row does on glass, and when a finger on or beside a switch or a slider lights its row. "On glass" is inside a view with a glass ground: a sheet, a popover, a glass panel of the app's own. D is the encoded colour of the glass below the row, 0 to 1. The shape is that of 2.19.3, the times are those of 2.19.2 to 2.19.10, and the light of the glass comes on as well, whatever the row does (2.19.15). The cell's choice of its colour was also run, outside a device; everything else here was read in the code.
 
-These colours need an app built with the iOS 26.1 SDK or later (2.9.1a). In an app built with an older one a touched row is the opaque gray of 2.19.1 on glass too.
+The colours of 2.19.17 and 2.19.18 need an app built with the iOS 26.1 SDK or later (2.9.1a). In an app built with an older one a touched row is the opaque gray of 2.19.1 on glass too. The fill of a sidebar's row (2.19.19) is one of the four of 2.9.1, which have no such condition.
 
 | # | On glass | At rest | Touched or selected | Tag | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -340,4 +355,4 @@ One transform F(u) = o + A (u − o) + d is applied once around surface and shad
 
 ## Open here
 
-For a button: G34, G35, G40, G41, G87. For other surfaces: G36, G38. For glass that holds things: G94. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G56 to G59, G97. For the edge of both lenses: G86. For rows and buttons that are not glass: G89 to G93. Hold-to-open continuity.
+For a button: G34, G35, G40, G87. For other surfaces: G36, G38. For glass that holds things: G94. For the mark of the chosen tab: G28, G29, G33. For the thumbs: G56 to G59, G97. For the edge of both lenses: G86. For rows and buttons that are not glass: G89 to G93. Hold-to-open continuity.

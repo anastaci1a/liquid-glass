@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Twenty-two readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG and LG under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Twenty-five readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB and SR under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -15,13 +15,13 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | [04-shadow.md](04-shadow.md) | The shadow |
 | [05-adaptation.md](05-adaptation.md) | Light, dark, brightness behind the glass, accessibility |
 | [06-size.md](06-size.md) | The same recipe at another size |
-| [07-clear-and-tint.md](07-clear-and-tint.md) | Clear glass, dimming, tint |
-| [08-press.md](08-press.md) | A button under a finger, which surfaces answer one, the light on glass that holds rows and buttons, springs, touch glow, the mark of the chosen tab and the thumbs of a switch and a slider under a finger; rows of lists and menus and buttons that are not glass |
+| [07-clear-and-tint.md](07-clear-and-tint.md) | Clear glass, dimming, tint and what cuts it at the outline |
+| [08-press.md](08-press.md) | A button under a finger, which surfaces answer one, the light on glass that holds rows and buttons, springs, touch glow, the mark of the chosen tab and the thumbs of a switch and a slider under a finger; rows of lists and menus and buttons that are not glass; rows of a list on glass |
 | [09-appear-disappear.md](09-appear-disappear.md) | Coming, going, joining |
 | [10-popup.md](10-popup.md) | The menu that grows from its button. Keeps the section numbers §1 to §16 of the approved motion spec |
 | [11-families.md](11-families.md) | Controls, loupe, tab bar, switch and slider at rest, buttons of an alert and derived recipes. Not needed for the first pieces |
 | [12-open.md](12-open.md) | Everything unknown, and what holds until it is known |
-| [13-buttons.md](13-buttons.md) | Glass buttons at rest, of each kind and size; bars and their groups |
+| [13-buttons.md](13-buttons.md) | Glass buttons at rest, of each kind and size, tinted and switched off; bars and their groups; buttons without glass at rest, switched off and deleting |
 | [14-text.md](14-text.md) | Text styles, which element uses which, the title of a page, distances |
 | [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, distances, size and place, coming and going, one over another, a tap beside it |
 | [16-scroll-edge.md](16-scroll-edge.md) | How the page fades out under a bar, what the glass above it takes from that, and the words of the status bar |
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG and LG name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB and SR name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ All in Localica's working notes, outside this repository, frozen; needed only to
 | FS | `0-fable-localica-fluid-spec-f-1223/FLUID-SPEC.md`, revision F | 87191e56ad550a60fa90696e4c0db6af04fed323bc5039149f99fab838486f3c |
 | CM | `1005-ios-interaction-parity/astra-1005-canonical/CANONICAL-MODEL.md`; `BRANCHES.tsv` beside it | ad0ae49b01603c9994e3a97373fe317addfa31ad9b7caffa8c82a7f2f42c4f28 |
 
-Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA, TP, LE, PR and ML also ran some of their laws as numbers, outside a device). Named by title, with the sha256 of the result. Their marks S, C (in SE, TP and FL: L, in LE: SI) and O are settled, settled law with input open, and open here.
+Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA, TP, LE, PR, ML, RG and NB also ran some of their laws as numbers, outside a device). Named by title, with the sha256 of the result. Their marks S, C (in SE, TP and FL: L, in LE: SI) and O are settled, settled law with input open, and open here.
 
 | Name | Reading | sha256 |
 | --- | --- | --- |
@@ -102,5 +102,8 @@ Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90
 | SB | The words and icons of the status bar over a scrolling page | 65c0576798e558af3586c756808d156106738971c104161152136951e4279821 |
 | RG | A list row on glass under a finger | aa93311ccceaa7c11ea2285b695f8d9956858283355f0818aa6d31624aa81a5f |
 | LG | The thumb's lens on glass | 38dc51806831cb9abc2823d932a44509400fb41c3fb4de504641b3bdad549eac |
+| TN | Tinted and switched-off glass buttons | caa6770a640353748b084c45e74957f37ffc9627841b5e9f79696317a410eb67 |
+| NB | Buttons without glass at rest and switched off | cb2ae42652d7515d601a371642407eff74c728064fc09d67e766d11c3e8d7c97 |
+| SR | The tab bar and its lens while a finger drags | 101a76c86832796a2f8d3c542e0cc52382ec554325f33877af7edf5f085b6ff0 |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

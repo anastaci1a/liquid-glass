@@ -89,7 +89,7 @@ The other text sizes, size/line height:
 | Menu: title and section header | Footnote | medium | – |
 | Alert: title (alignment: 2.14.6a) | Headline; without a message Body | semibold; regular | label |
 | Alert: message | Subheadline; without a title Body | regular | secondary; without a title label |
-| Button | 2.12.5 and the size table in [13-buttons.md](13-buttons.md) | | |
+| Button, with glass or without | 2.12.5 and the size table in [13-buttons.md](13-buttons.md) | | |
 | Button in a bar | 2.13.4 | | |
 | Button of an alert | 2.9.4 in [11-families.md](11-families.md) | | |
 
@@ -100,7 +100,7 @@ The other text sizes, size/line height:
 | 2.14.6 | **Alert text** never gets smaller than at Large | settled | TY §4 |
 | 2.14.6a | **Alignment of the words** in an alert and an action sheet. Title and message together: both at the start. One of them alone: centred if it is one line, at the start if it is longer. The distances run from baseline to baseline: 2.17.1a to 2.17.1d in [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | settled | AW, The laws |
 | 2.14.7 | **Distances in a menu.** Item: 27 from the top to the first baseline, 19 from baseline to baseline, 15 from the last baseline to the bottom, 14 with a subtitle; 28 at the sides. Section: 10 at the top and the bottom. Title: 20 top, 24 left, 8 bottom, 24 right. The motion of a menu was read from another build ([10-popup.md](10-popup.md)); no number is carried between them | settled | TY §4 |
-| 2.14.8 | **Label colours** on a plain page: the table below. On glass they are vibrant (2.9.1); for a button's words see G43 | settled | TY §5 |
+| 2.14.8 | **Label colours** on a plain page: the table below. On glass they are vibrant (2.9.1); for the words of a glass button see 2.12.9a and G43 | settled | TY §5 |
 
 | Rank | rgb, light | Alpha | Alpha, Increase Contrast | rgb, dark | Alpha | Alpha, Increase Contrast |
 | --- | --- | --- | --- | --- | --- | --- |

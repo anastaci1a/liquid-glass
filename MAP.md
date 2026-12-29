@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text, SB in 16-scroll-edge, RG in 08-press, 11-families and 15-sheets-and-alerts, LG in 08-press, 11-families, 15-sheets-and-alerts and 00-shared; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text, SB in 16-scroll-edge, RG in 08-press, 11-families and 15-sheets-and-alerts, LG in 08-press, 11-families, 15-sheets-and-alerts and 00-shared, TN in 07-clear-and-tint, 13-buttons, 05-adaptation and 00-shared, NB in 13-buttons, SR in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -533,8 +533,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:589 | 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | GV:591 | 294, 181, 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | CM:3 | 17.7 | dropped: scope and department of the old document |
-| CM:7 | 151, 148, 179, 211 | dropped: summaries of its three passes |
-| CM:23 | 63 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
+| CM:7 | 151, 179, 211 | dropped: summaries of its three passes |
 | CM:28 | 366, 830, 536, 189 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:32 | 1005 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
 | CM:36 | 366 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
@@ -560,11 +559,11 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:521 | 1829, 248, 262, 481, 79, 430, 509 | dropped: status of the glow branch |
 | CM:543 | 179, 211 | dropped: count of law variants per pass; the facts it lists are in the rows S41 to S60 |
 | CM:578 | 17.7 | 00-shared: how the branch table was made. Its rows are mapped below |
-| CM:580 | 151, 148 | 00-shared: how the branch table was made. Its rows are mapped below |
+| CM:580 | 151 | 00-shared: how the branch table was made. Its rows are mapped below |
 | CM:582 | 17.8 | 00-shared: how the branch table was made. Its rows are mapped below |
 | CM:593 | 179, 211 | dropped: counts of laws, app lines and package size at the time |
 | CM:601 | 451, 463 | dropped: counts of laws, app lines and package size at the time |
-| CM:602 | 135, 754, 546 | dropped: counts of laws, app lines and package size at the time |
+| CM:602 | 754, 546 | dropped: counts of laws, app lines and package size at the time |
 | CM:603 | 534, 43871578366, 755137238 | dropped: counts of laws, app lines and package size at the time |
 | CM:624 | 1005 | issue number |
 | CM:644 | 139, 818, 77 | dropped: proof pointers of the shadow branch |
@@ -578,7 +577,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | FS:552 | 20.3 | dropped: §18, review history |
 | FS:553 | 1.598 | dropped: §18, review history |
 | FS:589 | 315, 434, 451 | dropped: §20, change log and re-review |
-| FS:590 | 87, 313 | dropped: §20, change log and re-review |
+| FS:590 | 313 | dropped: §20, change log and re-review |
 | FS:594 | 27.2, 27.3 | dropped: §20, change log and re-review |
 | FS:606 | 342 | dropped: §20, change log and re-review |
 | FS:619 | 371 | dropped: §20, change log and re-review |

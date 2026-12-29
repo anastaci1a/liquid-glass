@@ -64,7 +64,7 @@ p runs from 0, no glass, to 1, the full glass of its recipe at its size. The num
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
 | 2.7.1 | Identity: no effect, content unaffected. | settled | GV:371; W4 q2 |
-| 2.7.2 | System glass switch off: no glass material is requested. A plain glass button is the gray button, a prominent one the filled button (CONFLICTS.md, item 22). | settled | GV:372; CM S02, line 100; GB §1 |
+| 2.7.2 | System glass switch off: no glass material is requested. A plain glass button is the gray button, a prominent one the filled button (CONFLICTS.md, item 22). How they look: 2.20.1, 2.20.7. | settled | GV:372; CM S02, line 100; GB §1 |
 | 2.7.3 | Reduce Transparency is a flag branch of each recipe (blur 35 / 50, no refraction, the face and fill helper of 2.0.5a), not a separate flat material. Published: it "makes Liquid Glass frostier and obscures more of the content behind it". | settled | GV:373; 2.0.5, 2.0.5a; W12 q20 |
 | 2.7.4 | The renderer's fallback blur radius 30 is used only on the fallback path. | settled | GV:374; E3 MATERIALS.md:170 |
 
