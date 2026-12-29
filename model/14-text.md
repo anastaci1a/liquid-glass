@@ -139,7 +139,7 @@ Two labels. The buttons of the bar stand in a row 44 high, and the small title w
 | 2.14.13 | **Side margin** of a page or list: 20 if it is wider than 320, else 16 | settled law, input open (G52) | TY §6 |
 | 2.14.14 | **Row.** Text 16 from the left and right and 15 from the top and bottom; 4 from title to subtitle; 16 from picture to text. Least height: line height of Body + 30, so 52 at Large; it stops growing at xxxL | settled | TY §6 |
 | 2.14.15 | **Section.** Header 10 above and 10 below its text; footer 8 above and 6 below | settled | TY §6 |
-| 2.14.16 | **Block of an inset list.** Corner 26 | settled; its side margin open (G52) | TY §6 |
+| 2.14.16 | **Block of an inset list.** Corner 26, only at its outer corners; the curve: 2.21.10 in [02-refraction.md](02-refraction.md) | settled; its side margin open (G52) | TY §6; SH §2 |
 
 ## With Inter 4.1 in place of Apple's font
 

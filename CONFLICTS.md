@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings of 2026-12-28 and 2026-12-29
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG and DT as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH and RW as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -94,6 +94,12 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | 67 | The split of colours on the slider's thumb | LE §1: on by default on all three lenses | QT: the layer that would hold it is not built for the slider's material, which the switch's lens uses too | Undecided for the slider (G100). For the switch QT, which read the right one; for the tab mark LE |
 | 68 | Noise in the light of a touch | IG §2, S58: no texture and no noise | DT: it is a shadow of a shape, and those are scattered by one step of rounding | Both: the light has no texture of its own, the scatter belongs to the rounding (2.0.9) |
 | 69 | Whether the light of a touch spreads to glass nearby | Apple's talk "Meet Liquid Glass" (WWDC25, session 219): the glow spreads to Liquid Glass elements nearby | IG §4, GR, PS: no path for it in this version, neither in a group nor beside one | The readings (2.11.18). The talk promises more than this version does |
+| 70 | What a capsule is | CM:436 and the model until now: one kind; the curve C if a flag is set, which was left open | SH: two kinds. The ends of the tab bar and of a group in the navigation bar are half circles (R), those of UIKit's buttons are not (C) | SH (2.21.3, 2.21.10). CM's weights (0, 1) for 120 × 48 are those of a button. That R is what a layer has when nobody sets a curve is the documented default, not run (G105) |
+| 71 | Corner of a popover with an arrow | OP §3 and the model until now: 34 always | SH: 34 only if the short side of the body is 104 or more, else less | SH (2.17.24g). OP's 34 is that of a body without an arrow, or with room |
+| 72 | The movement of 10 in a menu that scrolls | PR §2 and the model until now: before the shape is there it scrolls instead | MH: the limit is set when the selection begins, and then ends it | MH (2.19.7), which names the steps; from the code, not run |
+| 73 | How far the light hides the held row of a light menu | ML 5: within 92 of the finger, within 30 with a headroom of 1.2 | MH: within about 60; with 1.2 almost hidden at the finger, not wholly | Undecided (2.19.12, G108). That it hides it near the finger both say |
+| 74 | When the wait of a list row is shorter | PR §1 and the model until now: if the finger moves in a direction that cannot scroll | RW: only if the touch began on a control, which is asked first | RW (2.19.4) |
+| 75 | A list row after the lift | PR §1 and the model until now: it stays gray and fades on the way back | RW: so in UIKit when it opens a page. A SwiftUI row with a button fades from the lift, and a row cleared with animation in a time of the list's own | Both (2.19.9, 2.19.9a): PR did not treat the other cases. A SwiftUI row that opens a page is open (G109) |
 
 ## E. Looks like a conflict and is not
 
@@ -115,6 +121,8 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | A switched-off accent pill turns gray (2.9.5); a switched-off prominent glass button keeps a faint gray made from its tint (2.12.10) | Two controls: the first is a fill on the alert's glass, the second is glass |
 | Off, a gray at .45 / .35 made from the tint (2.12.10); off, the gray fill at .75 of itself (2.20.1) | Two kinds: with glass, and UIKit's button without. UIKit's system button, which has no fill, takes the first for its words (2.20.5) |
 | White words on every filled button (2.20.1); black or white ones on prominent glass, by the tint (13-buttons) | Two kinds: without glass and with |
+| A popover's corner of 34 (2.17.24) against one of 32 for a menu (2.21.10) | Two things, each with a number of its own |
+| The fade of .3 s of a SwiftUI row (2.19.9a) against .25 s and at once for buttons (2.19.6) | The first is the row of the list, the others are buttons that are no row |
 | A glass button on two lines stays a capsule (2.12.7); one without glass in UIKit becomes a rounded rectangle (2.20.4) | Two kinds; on one line both are capsules |
 | The touched icon in a pill dims to .2 or .4 (2.11.19); the words of a pressed button by the table in 13-buttons | Two controls: an icon inside a shared pill, and a button with its own glass |
 | The words of a pressed button in the dark: white mixed in at .1 on glass (13-buttons), at .2 in UIKit's plain button (2.19.11) | Two kinds: with its own glass, and with neither glass nor fill |

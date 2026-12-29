@@ -23,7 +23,7 @@ What glass does on a screen without headroom is 2.1.13 to 2.1.13b in [00-shared.
 
 It is not a white rim. It is a line one unit wide in which everything below, the finished glass included, is shown recoloured.
 
-y points down. s is the signed distance to the outline, negative inside, and G its gradient, pointing outward. n = G/|G|; d = −(s + offset)/|G| is the depth inside; w = max(fwidth(d), 1e-4) is one pixel. clamp is to 0…1. B is the picture already drawn below, as encoded rgb.
+y points down. s is the signed distance to the outline, negative inside, and G its gradient, pointing outward (2.21.1, 2.21.2 in [02-refraction.md](02-refraction.md)). n = G/|G|; d = −(s + offset)/|G| is the depth inside; w = max(fwidth(d), 1e-4) is one pixel. clamp is to 0…1. B is the picture already drawn below, as encoded rgb.
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |

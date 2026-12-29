@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Thirty-one readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG and DT under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Thirty-four readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH and RW under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -10,7 +10,7 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | --- | --- |
 | [00-shared.md](00-shared.md) | What every part needs: symbols, variants, inputs, order of evaluation, what a screen without headroom changes, how soft edges stay free of steps, settings and their defaults |
 | [01-color-filter.md](01-color-filter.md) | Blur, colour change and fill behind the regular button. **First piece to build** |
-| [02-refraction.md](02-refraction.md) | How the edge bends the picture |
+| [02-refraction.md](02-refraction.md) | How the edge bends the picture. The outline of every shape as a formula, which thing has which corner and curve, concentric corners |
 | [03-edge-highlights.md](03-edge-highlights.md) | The bright line and the coloured bleed |
 | [04-shadow.md](04-shadow.md) | The shadow |
 | [05-adaptation.md](05-adaptation.md) | Light, dark, brightness behind the glass, accessibility |
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG and DT name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH and RW name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G103 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G109 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -76,7 +76,7 @@ All in Localica's working notes, outside this repository, frozen; needed only to
 | FS | `0-fable-localica-fluid-spec-f-1223/FLUID-SPEC.md`, revision F | 87191e56ad550a60fa90696e4c0db6af04fed323bc5039149f99fab838486f3c |
 | CM | `1005-ios-interaction-parity/astra-1005-canonical/CANONICAL-MODEL.md`; `BRANCHES.tsv` beside it | ad0ae49b01603c9994e3a97373fe317addfa31ad9b7caffa8c82a7f2f42c4f28 |
 
-Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA, TP, LE, PR, ML, RG, NB, GR, PS and SD also ran some of their laws as numbers, outside a device). Named by title, with the sha256 of the result. Their marks S, C (in SE, TP and FL: L, in LE: SI) and O are settled, settled law with input open, and open here.
+Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90 with its numbered readings; nothing was run on a device or measured (GA, TP, LE, PR, ML, RG, NB, GR, PS, SD, SH, MH and RW also ran some of their laws as numbers, outside a device). One result of SH, the outline, was afterwards compared with a device picture (2.21.9). Named by title, with the sha256 of the result. Their marks S, C (in SE, TP and FL: L, in LE: SI) and O are settled, settled law with input open, and open here.
 
 | Name | Reading | sha256 |
 | --- | --- | --- |
@@ -111,5 +111,8 @@ Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90
 | SD | Where track, thumb and coloured part of a slider lie | 47ad2303036b11f8abac8cedb5375cd4a263336fce7663a9955294698ff6e23d |
 | TG | How the tab bar's mark is gripped | 9e74d79087a440fe7291191ab76dda215361bf69668571ccaf4967d5d1ede783 |
 | DT | How soft gradients are kept free of steps | 4dec05f17e9a9e9b14b89b073df400dd58d8c699db8bb80d86cbd27c2e5003f5 |
+| SH | The shapes of iOS 26 and how they are drawn | d9ad51ba6479b59c886ffe8149f2ad6dbf5d9883a8f610440831ef01b5f15688 |
+| MH | What a held menu item shows. Its corrections win where the two differ | ae03aa8ced8f008473e76a9fb5f61061a20c13983fbaf69d16cc54a835a1c66f; corrections bac017161b635ac0f828bb7fa9de97812d496d061f431032d07372945f7dbf55 |
+| RW | When the gray of a list row comes and goes | 960d02281523e2a73ae74d049c0f8813d4c1dc83f304af9cf083ef8d39be92ae |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

@@ -15,6 +15,8 @@
 | 2.1.8 | **Shadow geometry.** offset (0, 8); inset 0. With F[6] clear: amount min(0.625 M, 75), which is capped from M = 120, and blur 40; with F[6] set: amount min(0.3125 M, 75) and blur 9. Radius 24 with F[22] clear, 20 with F[22] set. The fixture has both flags clear (amount 30 at M = 48); contract V25 has both set (amount 15, blur 9, radius 20). Neither flag has a recorded producer or default (G19). Height: 0.4 M converted; the presented height is 0 for M ≤ 64 and 0.4 M above on the exclusion path (2.0.6b), which is why the fixture presents height 0. | settled law, input open | GV:179; E3 V02, S02, C08, M03; CONTROL-CONTRACT.md:83, :130; MATERIALS.md:62; CM S28; BR38; contract V25; T1 |
 | 2.1.9 | **Shadow opacity and colour.** opacity: reversed map over M 48…160, dark 0.4 → 0.25, light 0.5 → 0.25. YCC black 0; (white, saturation) dark (0.5, 1), light (1, 1.8). Fill: absent in dark; black with alpha 0.12 in light. Vibrancy: forward map(M; 64…160 → 0…1). | settled | GV:180; E3 V02, C08, CV03; contract V16; CM S28; T1 |
 
+Its shape is the outline of 2.21.1 in [02-refraction.md](02-refraction.md), moved by the offset. (settled; SH §4)
+
 At M = 48 in light the visible peak is 0.5 × 0.12 = 0.06. (settled, arithmetic from 2.1.9)
 
 **Without headroom the shadow is darker** (2.1.13a in [00-shared.md](00-shared.md)). The app draws without it, so the last two columns are in force. Light, computed:
