@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Thirty-four readings of iOS 26 were added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH and RW under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Thirty-nine readings of iOS 26 were added from 2026-12-28 to 2026-12-30 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO and FT under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH and RW name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO and FT name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -52,17 +52,17 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
-- The popup was read from build 24B156, all other parts from 23G90. No number is carried from one to the other.
+- The popup's motion was read from build 24B156 and compared with 23G90; its melt and all other parts were read from 23G90. In 10-popup.md "26" is 23G90 and "27" is 24B156, and a row that holds for one of them says so.
 
 ## How a value may change
 
 1. Only a later source that LEAD approved, or a decision by LEAD, changes a value. A screenshot, a taste or a finished build does not.
 2. Change the row where the value is stated. It is stated once; other places point to it. Change its tag and source in the same edit, and the worked table if it has one.
 3. An open value becomes settled only with its evidence. Until then the app keeps what the row says is in force.
-4. A change to §3 to §11 of the popup must be made in the twin too, and its output must be produced again. Row 9.4 is also in `twin/FLUID-SPEC.md`, because the program checks it; keep both equal.
+4. A change to §3 to §11 of the popup must be made in the twin too, its output must be produced again, and `check.js` gets the new sha256 of both. Row 9.4 is also in `twin/FLUID-SPEC.md`, because the program checks it; keep both equal.
 5. When a piece reaches main, update its "On main" table and STATUS.md.
 
-To check the twin: `cd twin && node reference-twin.js | cmp - reference-twin.out`. No output means identical. It takes about 35 seconds.
+To check the twin: `cd twin && node reference-twin.js | cmp - reference-twin.out`. No output means identical. It takes about 50 seconds.
 
 To check the tree, from the top of the repository: `node check.js . <folder that holds the sources' folders>`. It compares numbers, ids and tags, not sentences: a reworded sentence needs a reader.
 
@@ -114,5 +114,15 @@ Added on 2026-12-28, from GA on 2026-12-29, each a static reading of build 23G90
 | SH | The shapes of iOS 26 and how they are drawn | d9ad51ba6479b59c886ffe8149f2ad6dbf5d9883a8f610440831ef01b5f15688 |
 | MH | What a held menu item shows. Its corrections win where the two differ | ae03aa8ced8f008473e76a9fb5f61061a20c13983fbaf69d16cc54a835a1c66f; corrections bac017161b635ac0f828bb7fa9de97812d496d061f431032d07372945f7dbf55 |
 | RW | When the gray of a list row comes and goes | 960d02281523e2a73ae74d049c0f8813d4c1dc83f304af9cf083ef8d39be92ae |
+
+Added on 2026-12-30, all about the popup, static readings of build 23G90 that also ran laws as numbers outside a device; MD, MB and MO looked at 24B156 as well. Marks as above; "run" in FT is S.
+
+| Name | Title | sha256 |
+| --- | --- | --- |
+| MD | The distance inside the melt of a menu: what is blurred, how the outline is found, who reads it | f54b378c9209c44889ccdf4cf7771e2b8c069b35fc921ce7f3ee877587e4ee00 |
+| MC | The same, read a second time without knowledge of the first | e034e4a6c6470de6ef02479a3f139ad92308f2ca220080f11bfc2fbbcf8f482e |
+| MB | The blur of the melt: passes, samples, switches | 31a3f01ef516ab9128b62e93116ece549af63532b849cf61d2a395062bee3ed6 |
+| MO | The popup's motion of 24B156 compared with 23G90 | 78c7fb7eff2243b2fd743764c2b14a577a99dfcb1492ec9e449d1ba3ed9f59d1 |
+| FT | A menu's flight when the page or the button below it goes | 2fc6ddae425834ac85b88e0c80b2da6930a090bd67334d7671f2d1d88198a86e |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

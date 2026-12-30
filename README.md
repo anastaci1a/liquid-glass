@@ -49,17 +49,17 @@ No value is made up. Every row carries a tag that says how it is known, and a so
 | approximation | A chosen simplification or a measured value, with its known error |
 | open | Not known. The row says what holds meanwhile |
 
-The popup was read from build 24B156 and every other part from 23G90. No number is carried from one to the other.
+The popup's motion was read from build 24B156 and compared with 23G90; its melt and every other part were read from 23G90. Where the two builds differ, the row says so.
 
 ## Checking it
 
-The popup motion also exists as a program, the twin. It prints every frame of the motion, and its expected output is stored beside it. This takes about 35 seconds, and no output means identical:
+The popup motion also exists as a program, the twin. It prints every frame of the motion, and its expected output is stored beside it. This takes about 50 seconds, and no output means identical:
 
 ```sh
 cd model/twin && node reference-twin.js | cmp - reference-twin.out
 ```
 
-`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). The three documents are not in this repository, so that check runs only where they are. Thirty-four readings of iOS 26 were added later, on 2026-12-28 and 2026-12-29; what they contradict is in CONFLICTS.md too, and the script does not check them.
+`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). The three documents are not in this repository, so that check runs only where they are. Thirty-nine readings of iOS 26 were added later, from 2026-12-28 to 2026-12-30; what they contradict is in CONFLICTS.md too, and the script does not check them.
 
 ## How it changes
 

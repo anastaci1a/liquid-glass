@@ -8,8 +8,8 @@ Rule used: the later approved source wins (FS and GV were frozen on 2026-12-24, 
 | --- | --- | --- | --- | --- | --- |
 | 1 | Alpha of the black shadow fill, light appearance | CM:624, 630 (the shadow built on a branch): .20, at opacity .5 a peak of .10. CM marks it "conditional, not an observed default" | GV:180 and CM:177 (S28): .12, peak .06 | .12 (2.1.9). With a known brightness behind the glass .18 to .30 (2.1.19) | GV is later, and CM's own fixture row agrees with it. .20 is what 2.1.19 gives at a brightness of about .86, which no source says a button has; it is also the fill without headroom, item 51. **In force: .12 plus the shift of 2.1.13a, so .20 at M = 48, because the app draws without headroom** (LEAD decision of 2026-12-29, in place of the plain .12 of 2026-12-25 (one-model-questions-1225); a choice and not a recovered fact) |
 | 2 | Which case is "the default" of the flag pair F[1]/F[2], the automatic frost, the content effect and the layer mask | CM: some of these are listed as defaults because the evaluated control had them | GV:41, 171, 517: they are values of that one evaluated control; no default is recorded | The values stay in force, tagged "settled law, input open" (G11, G18, G20). The flag pair has since been read for an ordinary surface: it is the same (ED, G18) | GV is later and is a correction of the status, not of a number |
-| 3 | Damping and response of a menu that grows from its button | GV:351 (2.6.10): 1 / 0.4 s, kick 0.8 / 0.35 s, settle 0.8 / 0.5 s | FS §3.2: the springs listed there, with speed 0.7 | FS for the popup (10); GV's row stays in 09 for other matched shapes | Both approved on the same day, but FS is the specific source for this motion and has a tested twin. They were read from different builds, so neither corrects the other |
-| 4 | Reduce Motion for the popup | GV:347 (2.6.6): scale 1, blur 0; GV:351: content 1 / 0.15 s | FS:57 (2.13): a separate crossfade route, its springs unknown (§16 G25) | FS for the popup, GV for glass that appears by itself | As item 3 |
+| 3 | Damping and response of a menu that grows from its button | GV:351 (2.6.10): 1 / 0.4 s, kick 0.8 / 0.35 s, settle 0.8 / 0.5 s | FS §3.2: the springs listed there, with speed 0.7 | FS for the popup (10); GV's row stays in 09 for other matched shapes | Both approved on the same day, but FS is the specific source for this motion and has a tested twin. MO finds the springs of FS §3.2 in 23G90 too, so the difference is not one of builds |
+| 4 | Reduce Motion for the popup | GV:347 (2.6.6): scale 1, blur 0; GV:351: content 1 / 0.15 s | FS:57 (2.13): a separate crossfade route, its springs unknown (§16 G25); MO: 1 / .15 s in 26 | FS for the popup, GV for glass that appears by itself | As item 3 |
 | 5 | Glass values of a menu while it grows | FS §11.1: one mixed material over the union, values left to the glass model | GV:132 (1.5.4), 2.6.15: the recipe evaluated at the growing size | Both: FS says there is one material, GV says which values it has | They answer different questions |
 | 6 | Edge highlight | CM:444 (D-highlight-normal): the app's constants stay, only the direction changes | GV:182 (2.1.11): recorded amount, curvature, spread and colours | 2.1.11 is settled as parameters. How they become light was read on 2026-12-28 (2.1.11a to 2.1.11g). The app's reflection stays only until the highlight step is built | GV is later for the parameters; for the drawing it says nothing, so CM's approved choice held until the reading |
 
@@ -28,13 +28,13 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 | --- | --- | --- | --- |
 | 9 | Blur radius fitted at twice the scale | 5.166041 (CM:412, a shorthand) | 5.16559357624602 dp, same line |
 | 10 | Alignment of the glow mask | 16, a supplied value (CM:205) | 32/32, the correction in the same row |
-| 11 | End times of the popup | FS §3.4 gives 95 and 104 frames (1583 and 1733 ms) without naming the case | They are for the case "circle" and are now labelled so. §9.4 has every case: Open 1400 ms for the picker, Close 1750 ms for the fixture |
-| 12 | Largest offset of the stranded kick | FS:526 and §10.3: "at most 10 pt at rest, 15.4 pt in transit", without naming the case | These are the case "fixture". The stock placements reach 7.831 to 8.403 pt at rest and 12.060 to 12.940 pt in transit (twin 5) |
-| 13 | Settling bounds in §9.4 | 0.044 pt (Open) and 0.647 pt (Close), stated for six cases "at 60 Hz" | Unchanged, valid at 60 Hz only. The blind review of FS measured 0.714 pt for the picker at 120 Hz; that figure is not in FS and is not in the model |
+| 11 | End times of the popup | FS §3.4 gives 95 and 104 frames (1583 and 1733 ms) without naming the case | They are for the case "circle" and are now labelled so. §9.4 has every case. With the kick of item 79 the Close of "circle" ends on frame 105 (1750 ms), and 1733 ms is the list item's |
+| 12 | Largest offset of the stranded kick | FS:526 and §10.3: "at most 10 pt at rest, 15.4 pt in transit", without naming the case | These are the case "fixture". With the kick of item 79 the stock placements reach 6.429 to 10.00 pt at rest and 9.90 to 15.40 pt in transit (twin 5) |
+| 13 | Settling bounds in §9.4 | 0.044 pt (Open) and 0.647 pt (Close), stated for six cases "at 60 Hz" | 0.045 pt and 0.671 pt with the kick of item 79, valid at 60 Hz only. The blind review of FS measured 0.714 pt for the picker at 120 Hz; that figure is not in FS and is not in the model |
 
-## D. The readings of 2026-12-28 and 2026-12-29
+## D. The readings from 2026-12-28 to 2026-12-30
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH and RW as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO and FT as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -100,6 +100,12 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | 73 | How far the light hides the held row of a light menu | ML 5: within 92 of the finger, within 30 with a headroom of 1.2 | MH: within about 60; with 1.2 almost hidden at the finger, not wholly | Undecided (2.19.12, G108). That it hides it near the finger both say |
 | 74 | When the wait of a list row is shorter | PR §1 and the model until now: if the finger moves in a direction that cannot scroll | RW: only if the touch began on a control, which is asked first | RW (2.19.4) |
 | 75 | A list row after the lift | PR §1 and the model until now: it stays gray and fades on the way back | RW: so in UIKit when it opens a page. A SwiftUI row with a button fades from the lift, and a row cleared with animation in a time of the list's own | Both (2.19.9, 2.19.9a): PR did not treat the other cases. A SwiftUI row that opens a page is open (G109) |
+| 76 | What the melt blurs, and where the outline is | FS §6.2 and the model until now: the coverage of the union, cut at 1/2 | MD, and MC without knowledge of it: the signed distance, over a coverage that is 1 inside and outside; the outline is where the blurred distance is 0 | MD and MC (10-popup 6.2). A round body loses more: a circle of 44 vanishes from 1.25 melts, not 1.18; two long edges join at 1.6 melts, not 1.35 |
+| 77 | The blur of the melt | FS §6.2: one Gaussian | MB: a chain of passes over shrunk pictures, with eleven switches | MB (10-popup 6.5) |
+| 78 | A straight side under a melt of 20 | MD §6: moves out by .15, reckoned with a plain Gaussian and nothing beyond the drawn box | The twin, with the passes of MB, whose edge pixel is repeated: at most .016 | Both, each for its place (10-popup 6.4). At the edge of the picture nothing falls off, by MB: at most .016. Where a second body makes the picture reach beyond the grown box, there is nothing beyond it, as MD reckons: up to about .13 by the passes |
+| 79 | The c of the kick | FS §5.4: the place of the trigger in the menu, .10 for the case "circle"; which branch runs was open (MA) | MO: the anchor of the list view, on a phone 0 or 1 | MO (10-popup 5.4); in 27 conditional. The kick of "circle" grows from 64.5 to 80 |
+| 80 | The trigger | FS 2.3: taken to be the control itself (TI) | MO: the control's morph view, or the glass that encloses it | MO (10-popup 2.3); in 27 conditional |
+| 81 | Centre of the droplet J | FS §5.2, 27: held Ds/8 inside the menu | MO, 26: held in the menu itself | Both, each for its version (10-popup 5.2). The same while the trigger lies in the menu |
 
 ## E. Looks like a conflict and is not
 
@@ -139,6 +145,6 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | Blur 2 on the slider's thumb (2.3.1) and a sharp outline (2.3.26) | The weight of the blur is taken after the bend, which looks deep inside at the outline |
 | Distance between red and blue at the edge of the clear lens: 4.42 and 8.45 at the top (11-families) against 2.21 and 4.23 in LE §1 | The table of LE has half of what its own law, samples and weights give; its steps of 1.8 on the tab mark fit the law. The model computes from the law |
 | A slider that follows the finger at once against (W − 37)/W of its travel (2.16.10) | The value follows the finger over W; the thumb has only W − 37 to go |
-| 428 checks of the twin with 4 notes | All four notes are about the fixture, which no stock app shows |
+| 435 checks of the twin with 4 notes | All four notes are about the fixture, which no stock app shows |
 
 App code cited by FS and GV was read at 9dee2270. The "On main" tables were made anew at c28744cf; differences there are changes in the app, not conflicts.

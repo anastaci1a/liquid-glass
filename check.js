@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync(f,'utf8'),sha=f=>crypto.createHash('sha256').updat
 let failed=0;const report=(name,bad,info)=>{console.log(`${bad.length?'FAIL':'ok  '} ${name}: ${info}`);bad.slice(0,20).forEach(b=>console.log('       '+b));failed+=bad.length?1:0};
 const CMD=I+'/1005-ios-interaction-parity/astra-1005-canonical/',GVD=I+'/0-fable-localica-glass-variants-d-1224/',FSD=I+'/0-fable-localica-fluid-spec-f-1223/';
 const SRC={GV:[GVD+'GLASS-VARIANTS-MODEL.md','e3f11b7a989aaa4990515450c94dae34bf8d63e645b89266fea30d81fde72776'],CM:[CMD+'CANONICAL-MODEL.md','ad0ae49b01603c9994e3a97373fe317addfa31ad9b7caffa8c82a7f2f42c4f28'],FS:[FSD+'FLUID-SPEC.md','87191e56ad550a60fa90696e4c0db6af04fed323bc5039149f99fab838486f3c']};
-const OTHER=[[CMD+'BRANCHES.tsv','42450339d8c7b2eec42c5f99b8c9e1ba0f63b6f96c8bf4f5d7c226629d38618c'],[FSD+'reference-twin.js','58553ae1b9dd43a2defe6c21effd1fd2d6c8ed8a1f48cc17005e40d4e4b478ac'],[FSD+'reference-twin.out','a19344f2be641c7ef579a5e8ca310dacee6856f836c4817cb7cb709a08ecbf5f'],[M+'twin/reference-twin.js','58553ae1b9dd43a2defe6c21effd1fd2d6c8ed8a1f48cc17005e40d4e4b478ac'],[M+'twin/reference-twin.out','a19344f2be641c7ef579a5e8ca310dacee6856f836c4817cb7cb709a08ecbf5f']];
+const OTHER=[[CMD+'BRANCHES.tsv','42450339d8c7b2eec42c5f99b8c9e1ba0f63b6f96c8bf4f5d7c226629d38618c'],[FSD+'reference-twin.js','58553ae1b9dd43a2defe6c21effd1fd2d6c8ed8a1f48cc17005e40d4e4b478ac'],[FSD+'reference-twin.out','a19344f2be641c7ef579a5e8ca310dacee6856f836c4817cb7cb709a08ecbf5f'],[M+'twin/reference-twin.js','22f9de420427444dde72b0336f053057a982cff4c3b59ae464e199e09116f06c'],[M+'twin/reference-twin.out','2283e61b6b5050a2fb5c73b65e0be2ae419913bf5d3b2728a0918588df0d3a08']];
 report('1 sources and twin are the approved files',[...Object.values(SRC),...OTHER].filter(([f,h])=>sha(f)!==h).map(x=>x[0]),`${3+OTHER.length} sha256 values`);
 const S=Object.fromEntries(Object.entries(SRC).map(([k,v])=>[k,read(v[0]).split('\n')]));
 const T={},row={};for(const f of fs.readdirSync(M))if(f.endsWith('.md'))T[f.slice(0,-3)]=read(M+f);
@@ -57,7 +57,8 @@ report('9 the list of numbers in MAP is exact',stale,`${Object.values(listed).re
 // tree itself
 const links=[];for(const f in T)for(const m of T[f].matchAll(/\]\(([^)#]+)(#[^)]*)?\)/g))if(!/^https?:/.test(m[1])&&!fs.existsSync(M+m[1]))links.push(f+' -> '+m[1]);
 report('10 links inside the tree resolve',links,'relative links');
-const r94=S.FS[290],tw=read(M+'twin/FLUID-SPEC.md');
-const c94=r94.split(/(?<!\\)\|/)[2]?.trim(),p94=T['10-popup'].split('\n').find(l=>/^\| 9\.4 \|/.test(l))||'';
-report('11 row 9.4 is equal in FS, 10-popup and twin/FLUID-SPEC.md',[...(tw.includes(r94)?[]:['twin/FLUID-SPEC.md']),...(p94.includes(c94)?[]:['10-popup'])],'one row');
+// not against FS: its figures changed on 2026-12-30 (CONFLICTS.md, items 11 and 13)
+const v94=s=>(s.split('\n').find(l=>/^\| 9\.4 \|/.test(l))||'').split(/(?<!\\)\|/)[3]?.trim();
+const p94=v94(T['10-popup']);
+report('11 row 9.4 is equal in 10-popup and twin/FLUID-SPEC.md',p94&&p94===v94(read(M+'twin/FLUID-SPEC.md'))?[]:['twin/FLUID-SPEC.md'],'one row');
 console.log(failed?`RESULT: ${failed} checks failed`:'RESULT: all checks passed');process.exit(failed?1:0);

@@ -2,7 +2,7 @@
 
 Every section of the three sources, by line, with its new place in `model/` or the reason it was dropped. Made by script from the build of the tree and its citations, with the reasons written by hand. `check.js` fails if a line of a source is in no row.
 
-The readings added on 2026-12-28 and 2026-12-29 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text, SB in 16-scroll-edge, RG in 08-press, 11-families and 15-sheets-and-alerts, LG in 08-press, 11-families, 15-sheets-and-alerts and 00-shared, TN in 07-clear-and-tint, 13-buttons, 05-adaptation and 00-shared, NB in 13-buttons, SR in 08-press, QT in 08-press, 11-families and 00-shared, GR in 08-press, PS in 08-press and 09-appear-disappear, SD in 08-press and 11-families, TG in 08-press, DT in 00-shared and 08-press, SH in 02-refraction, 04-shadow, 08-press, 10-popup, 11-families, 13-buttons, 14-text and 15-sheets-and-alerts, MH and RW in 08-press; their open points are in 12-open, their contradictions in CONFLICTS.md.
+The readings added from 2026-12-28 to 2026-12-30 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT in model/README.md) are not part of the merge and have no rows here: ED is in 00-shared, 03-edge-highlights and 11-families, PL in 11-families, TL and IG in 08-press, GB in 13-buttons, TY in 14-text, SW in 08-press and 11-families, OP in 15-sheets-and-alerts, GP in 08-press, 11-families and 15-sheets-and-alerts, GA in 09-appear-disappear, 11-families and 13-buttons, SE in 16-scroll-edge, 05-adaptation and 11-families, TP in 14-text and 16-scroll-edge, LE in 11-families, 02-refraction and 08-press, FL in 08-press and 16-scroll-edge, EO in 16-scroll-edge and 11-families, PR in 08-press, 11-families and 14-text, SL in 08-press, ML in 00-shared, 01-color-filter, 04-shadow and 08-press, AW in 15-sheets-and-alerts and 14-text, SB in 16-scroll-edge, RG in 08-press, 11-families and 15-sheets-and-alerts, LG in 08-press, 11-families, 15-sheets-and-alerts and 00-shared, TN in 07-clear-and-tint, 13-buttons, 05-adaptation and 00-shared, NB in 13-buttons, SR in 08-press, QT in 08-press, 11-families and 00-shared, GR in 08-press, PS in 08-press and 09-appear-disappear, SD in 08-press and 11-families, TG in 08-press, DT in 00-shared and 08-press, SH in 02-refraction, 04-shadow, 08-press, 10-popup, 11-families, 13-buttons, 14-text and 15-sheets-and-alerts, MH and RW in 08-press, MD, MC, MB, MO and FT in 10-popup and its twin; their open points are in 12-open and 10-popup §16, their contradictions in CONFLICTS.md.
 
 A place such as 02-refraction is a file in `model/`. "Same value at …" means that the value was in two sources and is stated once. If a list of ids has gaps, the missing ids are in the rows next to it.
 
@@ -263,8 +263,8 @@ A place such as 02-refraction is a file in `model/`. "Same value at …" means t
 | GV derived-tables.txt, T9 to T11 | **dropped:** measures of the app at 9dee2270 |
 | GV WEB-SOURCES.txt | stays in place; the statements used are quoted in the parts with their key W1 to W15 |
 | GV derive.js, CHANGES.md, RESULT.md | **dropped:** the generator and the history of the old document |
-| FS reference-twin.js, reference-twin.out | twin/, byte for byte |
-| FS line 291 (row 9.4) | 10-popup, and once more word for word in twin/FLUID-SPEC.md, because the twin reads it |
+| FS reference-twin.js, reference-twin.out | twin/, byte for byte until 2026-12-30; since then with the kick of 5.4 and the melt of 6.2 and 6.5 |
+| FS line 291 (row 9.4) | 10-popup, and once more word for word in twin/FLUID-SPEC.md, because the twin reads it; its figures changed on 2026-12-30 (CONFLICTS.md, items 11 and 13) |
 | FS reference-twin.out.diff, structure.txt, frozen.sha256, RESULT.md | **dropped:** history and proofs of the old document |
 | CM BRANCHES.tsv | below, row by row |
 | CM CLAIM-MAP.tsv | below, by group |
@@ -531,7 +531,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:441 | 572 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:446 | 385, 10.33 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:589 | 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
-| GV:591 | 294, 181, 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
+| GV:591 | 294, 181, 103, 129 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | CM:3 | 17.7 | dropped: scope and department of the old document |
 | CM:7 | 151, 179, 211 | dropped: summaries of its three passes |
 | CM:28 | 366, 830, 536, 189 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
@@ -551,7 +551,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:412 | 5.166041 | 01-color-filter: the corrected 2x value is in the table; the superseded one is in CONFLICTS.md, item 9 |
 | CM:458 | 44388684051 | dropped: names of app tests and proofs of the refraction branch; rules for later proposals |
 | CM:467 | 2.97948, 2.31756 | the frequencies of .375/.4 and .625/.262 as computed from them; the presets are in 08 |
-| CM:473 | 79 | dropped: review and revision history of the press branch |
+| CM:473 | 79, 108 | dropped: review and revision history of the press branch |
 | CM:479 | 1118, 170931, 31919 | 08-press: sliders, switches and the selection lens keep their own geometry; named in 08 |
 | CM:490 | 550, 554 | id of the evidence |
 | CM:517 | 430 | dropped: status of the glow branch and its unknown residuals; residuals are in the deviation rows of 08 |
@@ -566,11 +566,22 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:603 | 534, 43871578366, 755137238 | dropped: counts of laws, app lines and package size at the time |
 | CM:624 | 1005 | issue number |
 | CM:644 | 139, 818 | dropped: proof pointers of the shadow branch |
+| FS:31 | 428 | 10-popup: number of checks of the twin before the melt had checks of its own; now 435 |
+| FS:204 | 1.177, 1.95, 3.6 | 10-popup: replaced on 2026-12-30 by the melt of 6.2 and 6.5; CONFLICTS.md, items 76 to 78 |
+| FS:206 | 154, 177 | 10-popup: replaced on 2026-12-30 by the melt of 6.2 and 6.5; CONFLICTS.md, items 76 to 78 |
+| FS:291 | 0.035, 0.647, 0.191 | 10-popup: changed with the kick of 5.4 on 2026-12-30; CONFLICTS.md, items 13 and 79 |
+| FS:310 | 8.07, 12.42, 39.1 | 10-popup: replaced on 2026-12-30 by the kick of 5.4; CONFLICTS.md, items 12 and 79 |
+| FS:312 | 108, 129 | 10-popup: replaced on 2026-12-30 by the kick of 5.4; CONFLICTS.md, items 12 and 79 |
 | FS:381 | 11.3 | section number, not a value |
+| FS:385 | 428 | 10-popup: number of checks of the twin before the melt had checks of its own; now 435 |
 | FS:391 | 76, 1.388, 1.592 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:400 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:401 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:403 | 83.3 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
+| FS:500 | 1.95 | 10-popup: replaced on 2026-12-30 by the melt of 6.2 and 6.5; CONFLICTS.md, items 76 to 78 |
+| FS:502 | 32.3 | 10-popup: replaced on 2026-12-30 by the kick of 5.4; CONFLICTS.md, items 12 and 79 |
+| FS:538 | 3.6 | dropped: §18, review history |
+| FS:540 | 3.6 | dropped: §18, review history |
 | FS:546 | 11.1 | dropped: §18, review history |
 | FS:552 | 20.3 | dropped: §18, review history |
 | FS:553 | 1.598 | dropped: §18, review history |
@@ -581,5 +592,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | FS:619 | 371 | dropped: §20, change log and re-review |
 | FS:632 | 1.598, 1.592, 415 | dropped: §20, change log and re-review |
 | FS:635 | 20.3 | dropped: §20, change log and re-review |
-| FS:647 | 415 | dropped: §20, change log and re-review |
+| FS:643 | 0.647, 428 | dropped: §20, change log and re-review |
+| FS:647 | 415, 428 | dropped: §20, change log and re-review |
 | FS:648 | 20.4 | dropped: §20, change log and re-review |
+| FS:650 | 428 | dropped: §20, change log and re-review |

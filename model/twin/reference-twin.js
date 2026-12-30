@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-// reference-twin.js: executable twin of FLUID-SPEC.md (same folder). Node, no dependencies.
+// reference-twin.js: executable twin of ../10-popup.md. Node, no dependencies.
 // Run: node reference-twin.js > reference-twin.out (one check reads row 9.4 of the FLUID-SPEC.md beside this file)
-// Every number printed is a golden value of the model. Section numbers refer to FLUID-SPEC.md.
+// Every number printed is a golden value of the model. Section numbers refer to ../10-popup.md.
 
 const TAU = 2 * Math.PI;
 const S = 0.7;            // rootSettings.speed (spec 3.1)
@@ -17,6 +17,7 @@ const SPR = {             // [damping ratio, response s] (spec 3.2)
 };
 const LENS = { h0: 20, a0: -0.001, k: 75, D: 250 };
 const MELT = 20, KICK0 = -80, KICK1 = 40, XBLUR = 4;
+const REACH = 2.8;        // a body's distance is drawn over its box grown by this many melts on every side (spec 6.2)
 const adm = stored => Math.ceil(stored * S / TICK - 1e-9) * TICK;   // admission data time (spec 4.2)
 const T01 = adm(0.1), T012 = adm(0.12), T015 = adm(0.15000000000000002), T03 = adm(0.3);
 
@@ -59,7 +60,7 @@ function geom(c) {
   const P = centred(p, Q.w, Q.w), k = 0.5 * R.h / Math.max(Q.w, Q.h);
   const rj = Ds * 0.25 * 0.5;
   const J = centred({ x: clamp(0.75 * mR.x + 0.25 * mQ.x, Q.x + rj, Q.x + Q.w - rj), y: clamp(0.75 * mR.y + 0.25 * mQ.y, Q.y + rj, Q.y + Q.h - rj) }, Ds, Ds);
-  const rr = (mR.y - Q.y) / Q.h, cK = rr < 0 ? 0 : Math.min(rr, 1);
+  const cK = c.up ? 1 : 0;                              // the menu's list view keeps the edge at the trigger: its anchor y on a phone (spec 5.4)
   const sH = clamp((Q.h - 60) / 140, 0.5, 1);
   const tz = clamp((Q.h - 215) / 305, 0, 1), Z = (1 - tz) * 1.65 + tz * 1.2;
   return { A, Q, Ds, P, pc: mid(P), k, J, jc: mid(J), rj, cK, sH, K0: (2 * cK - 1) * KICK0 * sH, K1: (2 * cK - 1) * KICK1 * sH, Z,
@@ -149,42 +150,108 @@ function relation(a, b) {
   const nest = maxAB <= 0 ? 1 : maxBA <= 0 ? 2 : 0;
   return { gap: Math.min(minAB, minBA), nest, depth: nest === 1 ? -maxAB : nest === 2 ? -maxBA : 0 };
 }
-// Gaussian average of the hard-union indicator on a grid of step h, thresholded at 1/2 (spec 6.2)
-function melted(bodies, sigma, h, probes = [], keep = false) {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const b of bodies) { x0 = Math.min(x0, b.cx - b.W / 2); x1 = Math.max(x1, b.cx + b.W / 2); y0 = Math.min(y0, b.cy - b.H / 2); y1 = Math.max(y1, b.cy + b.H / 2); }
-  const hard = { x0, y0, x1, y1 }, m = 3 * sigma + 2 * h;
-  x0 -= m; y0 -= m; x1 += m; y1 += m;
-  const nx = Math.ceil((x1 - x0) / h) + 1, ny = Math.ceil((y1 - y0) / h) + 1;
-  let F = new Float64Array(nx * ny), G = new Float64Array(nx * ny);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-    let d = Infinity; for (const b of bodies) d = Math.min(d, sd(b, x0 + i * h, y0 + j * h));
-    F[j * nx + i] = clamp(0.5 - d / h, 0, 1);
+// ---------- melt (spec 6.2, 6.5): the picture of distance, QuartzCore's passes over it, and the resolve ----------
+const TAPS = {            // [offset, weight], each offset but 0 taken at + and -, in pixels of the picture read (spec 6.5)
+  4: [[0, 0.18899369], [1.9716856, 0.16900714], [3.9435523, 0.12085755], [5.9157763, 0.06910989], [7.8885255, 0.03159967], [9.8619537, 0.01155237], [11.8362007, 0.00337652]],
+  2: [[0, 0.25342491], [1.9513265, 0.20945647], [3.9035668, 0.11824646], [5.8575673, 0.04558462]],
+};
+const SHRUNK = { 4: v => v / 16 - 1.1025, 2: v => v / 4 - 2.56 };   // what is left of v after a shrink
+function meltPlan(melt) {   // melt in pt -> the shrinks, the rounds of blur and v of each round
+  const v0 = (melt * SCREEN_SCALE) ** 2, big = v0 > 100, shrinks = []; let v = v0;
+  while (SHRUNK[4](v) >= (big ? 7.5 : 3.5)) { shrinks.push(4); v = SHRUNK[4](v); }
+  while (v > (big ? 56.25 : 12.25)) { shrinks.push(2); v = SHRUNK[2](v); }
+  const small = v <= 0.6, rounds = small ? 1 : Math.ceil(v / 37.21);
+  return { v0, shrinks, size: shrinks.reduce((a, b) => a * b, 1), v, small, rounds, each: v / rounds };
+}
+function blurTaps(v) {
+  const w = []; let sum = 0; for (let k = 0; k <= 13; k++) { w.push(Math.exp(-k * k / (2 * v))); sum += (k ? 2 : 1) * w[k]; }
+  const n = w.map(x => x / sum), taps = [[n[1] / (n[0] / 2 + n[1]), 0.5]];
+  for (let j = 1; j <= 6; j++) { const a = n[2 * j], b = n[2 * j + 1], s = a + b; if (s >= 0.002) { taps.push([2 * j + b / s, s]); taps[0][1] -= s; } }
+  return taps;
+}
+const smallBlurOffset = v => { const e = Math.exp(-1 / (2 * v)); return 4 * e / (1 + 2 * e) ** 2; };
+// the taps as one row of weights on whole pixels: small pixel i reads around f (i + 1/2), linear filter
+function kernel(taps, f) {
+  const at = new Map(), c = f / 2 - 0.5, add = (p, w) => { const i = Math.floor(p + 1e-12), u = p - i; at.set(i, (at.get(i) || 0) + w * (1 - u)); if (u > 1e-12) at.set(i + 1, (at.get(i + 1) || 0) + w * u); };
+  for (const [o, w] of taps) if (o === 0) add(c, w); else { add(c + o, w); add(c - o, w); }
+  const lo = Math.min(...at.keys()), hi = Math.max(...at.keys()), k = []; for (let i = lo; i <= hi; i++) k.push(at.get(i) || 0);
+  return { lo, k: Float64Array.from(k) };
+}
+// one pass across (down: transposed). Beyond the edge the outermost pixel is repeated. Returns the picture turned by 90 degrees, so across then down is this twice
+function passTurned(src, nx, ny, f, K) {
+  const mx = Math.ceil(nx / f), out = new Float32Array(mx * ny), { lo, k } = K, n = k.length, half = n >> 1, last = n - 1, line = new Float64Array(nx + 2 * n + 2 * f), pad = n + f;
+  for (let j = 0; j < ny; j++) {
+    const row = j * nx; for (let i = 0; i < pad; i++) { line[i] = src[row]; line[pad + nx + i] = src[row + nx - 1]; }
+    for (let i = 0; i < nx; i++) line[pad + i] = src[row + i];
+    for (let i = 0; i < mx; i++) { let a = 0; const b = pad + f * i + lo; if (n & 1) a = k[half] * line[b + half]; for (let q = 0; q < half; q++) a += k[q] * (line[b + q] + line[b + last - q]); out[i * ny + j] = a; }
   }
-  const n = Math.ceil(3 * sigma / h), k = []; let ks = 0;
-  for (let i = -n; i <= n; i++) { const w = Math.exp(-(i * h) * (i * h) / (2 * sigma * sigma)); k.push(w); ks += w; }
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let a = 0; for (let q = -n; q <= n; q++) { const ii = i + q; if (ii >= 0 && ii < nx) a += k[q + n] * F[j * nx + ii]; } G[j * nx + i] = a / ks; }
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let a = 0; for (let q = -n; q <= n; q++) { const jj = j + q; if (jj >= 0 && jj < ny) a += k[q + n] * G[jj * nx + i]; } F[j * nx + i] = a / ks; }
-  // components and interpolated bounding box of {F >= 1/2}
-  const seen = new Uint8Array(nx * ny); let comps = 0; const st = [];
-  for (let s = 0; s < nx * ny; s++) if (F[s] >= 0.5 && !seen[s]) {
-    let cnt = 0; st.push(s); seen[s] = 1;
-    while (st.length) { const q = st.pop(), i = q % nx, j = (q - i) / nx; cnt++;
-      if (i > 0 && !seen[q - 1] && F[q - 1] >= 0.5) { seen[q - 1] = 1; st.push(q - 1); }
-      if (i < nx - 1 && !seen[q + 1] && F[q + 1] >= 0.5) { seen[q + 1] = 1; st.push(q + 1); }
-      if (j > 0 && !seen[q - nx] && F[q - nx] >= 0.5) { seen[q - nx] = 1; st.push(q - nx); }
-      if (j < ny - 1 && !seen[q + nx] && F[q + nx] >= 0.5) { seen[q + nx] = 1; st.push(q + nx); } }
+  return { p: out, nx: ny, ny: mx };
+}
+const twice = (s, f, K) => { const a = passTurned(s.p, s.nx, s.ny, f, K); return passTurned(a.p, a.nx, a.ny, f, K); };
+const acrossOnly = (s, f, K) => { const a = passTurned(s.p, s.nx, 1, f, K); return { p: a.p, nx: a.ny, ny: 1 }; };
+function blurPicture(s, plan, pass = twice) {
+  for (const f of plan.shrinks) s = pass(s, f, kernel(TAPS[f], f));
+  const K = kernel(plan.small ? [[smallBlurOffset(plan.v), 0.5]] : blurTaps(plan.each), 1);   // the small blur's four corners, a quarter each, are one half at +- its offset across, then down
+  for (let n = 0; n < plan.rounds; n++) s = pass(s, 1, K);
+  return s;
+}
+// the blurred coverage: 1 in the grown boxes, 0 elsewhere. A box is a row times a column, so each is blurred by itself; two boxes are their sum less what both hold. null: 1 everywhere
+function coverage(boxes, X, Y, nx, ny, plan) {
+  if (boxes.some(g => g.x0 === X && g.y0 === Y && g.x1 === X + nx && g.y1 === Y + ny)) return null;
+  const both = boxes.length > 1 ? [[-1, { x0: Math.max(...boxes.map(g => g.x0)), y0: Math.max(...boxes.map(g => g.y0)), x1: Math.min(...boxes.map(g => g.x1)), y1: Math.min(...boxes.map(g => g.y1)) }]] : [];
+  const line = (n, a, b) => blurPicture({ p: new Float32Array(n).fill(1, a, Math.max(a, b)), nx: n, ny: 1 }, plan, acrossOnly).p;
+  const parts = [...boxes.map(g => [1, g]), ...both].map(([w, g]) => [w, line(nx, g.x0 - X, g.x1 - X), line(ny, g.y0 - Y, g.y1 - Y)]);
+  const mx = parts[0][1].length, my = parts[0][2].length, p = new Float32Array(mx * my);
+  for (const [w, a, b] of parts) for (let j = 0; j < my; j++) for (let i = 0; i < mx; i++) p[j * mx + i] += w * a[i] * b[j];
+  return { p, nx: mx, ny: my };
+}
+// the picture of distance before the blur: in every pixel of a body's grown box the least signed distance of the bodies drawn there; 0 where none is
+function distances(bodies, boxes, X, Y, nx, ny) {
+  const p = new Float32Array(nx * ny).fill(Infinity);
+  bodies.forEach((b, q) => {
+    const g = boxes[q], r = b.r, hh = b.H / 2 - r, i0 = g.x0 - X, i1 = g.x1 - X, across = new Float64Array(nx);
+    for (let i = i0; i < i1; i++) across[i] = Math.abs((i + X + 0.5) / SCREEN_SCALE - b.cx) - b.W / 2 + r;
+    for (let j = g.y0 - Y; j < g.y1 - Y; j++) {
+      const qy = Math.abs((j + Y + 0.5) / SCREEN_SCALE - b.cy) - hh, qy2 = qy * qy;
+      for (let i = i0, o = j * nx + i0; i < i1; i++, o++) { const qx = across[i], d = (qx > 0 && qy > 0 ? Math.sqrt(qx * qx + qy2) : qx > qy ? qx : qy) - r; if (d < p[o]) p[o] = d; }
+    }
+  });
+  for (let o = 0; o < p.length; o++) if (p[o] > 1e9) p[o] = 0;
+  return p;
+}
+// a value of a full-size pixel, enlarged linearly from the smallest picture
+function enlarged(s, f, i, j) {
+  const u = clamp((i + 0.5) / f - 0.5, 0, s.nx - 1), v = clamp((j + 0.5) / f - 0.5, 0, s.ny - 1), a = Math.floor(u), b = Math.floor(v), x = u - a, y = v - b, o = b * s.nx + a, r = x ? 1 : 0, l = y ? s.nx : 0;
+  return (1 - y) * ((1 - x) * s.p[o] + x * s.p[o + r]) + y * ((1 - x) * s.p[o + l] + x * s.p[o + l + r]);
+}
+// the melted picture of a frame's bodies: at(i, j) = blurred distance / blurred coverage of the full-size pixel (i, j) counted from (X, Y), Infinity where the coverage is below 1/2. The outline is where it is 0.
+// The boxes are rounded out to whole pixels. The way is not carried: the outline does not need it. blur: the passes of 6.5, or another blur to compare with
+const pictures = new WeakMap();
+function melted(bodies, melt, blur = blurPicture) {
+  const kept = pictures.get(bodies[0]); if (kept && kept.other === bodies[1] && kept.blur === blur && kept.melt === melt) return kept;
+  const m = REACH * melt, boxes = bodies.map(b => ({ x0: Math.floor((b.cx - b.W / 2 - m) * SCREEN_SCALE), y0: Math.floor((b.cy - b.H / 2 - m) * SCREEN_SCALE), x1: Math.ceil((b.cx + b.W / 2 + m) * SCREEN_SCALE), y1: Math.ceil((b.cy + b.H / 2 + m) * SCREEN_SCALE) }));
+  const X = Math.min(...boxes.map(g => g.x0)), Y = Math.min(...boxes.map(g => g.y0)), nx = Math.max(...boxes.map(g => g.x1)) - X, ny = Math.max(...boxes.map(g => g.y1)) - Y;
+  const plan = blur === blurPicture ? meltPlan(melt) : { size: 1, sigma: melt * SCREEN_SCALE }, d = blur({ p: distances(bodies, boxes, X, Y, nx, ny), nx, ny }, plan), c = blur === blurPicture ? coverage(boxes, X, Y, nx, ny, plan) : null;
+  const at = (i, j) => { if (i < 0 || j < 0 || i >= nx || j >= ny) return Infinity; const w = c ? enlarged(c, plan.size, i, j) : 1; return w < 0.5 ? Infinity : enlarged(d, plan.size, i, j) / w; };
+  const depth = (x, y) => -at(Math.floor(x * SCREEN_SCALE) - X, Math.floor(y * SCREEN_SCALE) - Y);   // + inside, at the pixel that holds the point
+  const pic = { X, Y, at, depth, plan, other: bodies[1], blur, melt }; pictures.set(bodies[0], pic); return pic;
+}
+// connected parts of the melted outline (each of 1 pt^2 or more) and its box, on every nth pixel of the hard union's box and 1 pt around it
+function outlineBox(m, bodies, nth) {
+  const hard = { x0: Math.min(...bodies.map(b => b.cx - b.W / 2)), y0: Math.min(...bodies.map(b => b.cy - b.H / 2)), x1: Math.max(...bodies.map(b => b.cx + b.W / 2)), y1: Math.max(...bodies.map(b => b.cy + b.H / 2)) };
+  const i0 = Math.floor((hard.x0 - 1) * SCREEN_SCALE) - m.X, j0 = Math.floor((hard.y0 - 1) * SCREEN_SCALE) - m.Y, h = nth / SCREEN_SCALE, nx = Math.ceil((hard.x1 - hard.x0 + 2) / h) + 1, ny = Math.ceil((hard.y1 - hard.y0 + 2) / h) + 1;
+  const F = new Float64Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) F[j * nx + i] = m.at(i0 + i * nth, j0 + j * nth);
+  const seen = new Uint8Array(nx * ny), st = []; let comps = 0;
+  for (let s = 0; s < nx * ny; s++) if (F[s] <= 0 && !seen[s]) {
+    let cnt = 0; st.push(s); seen[s] = 1; const go = q => { if (!seen[q] && F[q] <= 0) { seen[q] = 1; st.push(q); } };
+    while (st.length) { const q = st.pop(), i = q % nx, j = (q - i) / nx; cnt++; if (i > 0) go(q - 1); if (i < nx - 1) go(q + 1); if (j > 0) go(q - nx); if (j < ny - 1) go(q + nx); }
     if (cnt * h * h >= 1) comps++;
   }
-  const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-  const cross = (a, b) => (a - 0.5) / (a - b);   // fraction of a cell from the inside sample a to the outside sample b
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = F[j * nx + i]; if (v < 0.5) continue;
-    if (i > 0 && F[j * nx + i - 1] < 0.5) bb.x0 = Math.min(bb.x0, x0 + (i - cross(v, F[j * nx + i - 1])) * h);
-    if (i < nx - 1 && F[j * nx + i + 1] < 0.5) bb.x1 = Math.max(bb.x1, x0 + (i + cross(v, F[j * nx + i + 1])) * h);
-    if (j > 0 && F[(j - 1) * nx + i] < 0.5) bb.y0 = Math.min(bb.y0, y0 + (j - cross(v, F[(j - 1) * nx + i])) * h);
-    if (j < ny - 1 && F[(j + 1) * nx + i] < 0.5) bb.y1 = Math.max(bb.y1, y0 + (j + cross(v, F[(j + 1) * nx + i])) * h); }
-  const at = probes.map(([px, py]) => F[clamp(Math.round((py - y0) / h), 0, ny - 1) * nx + clamp(Math.round((px - x0) / h), 0, nx - 1)]);
-  return { comps, bb, hard, at, grid: keep ? { F, nx, ny, x0, y0, h } : null };
+  const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }, X = i => (m.X + i0 + i * nth + 0.5) / SCREEN_SCALE, Y = j => (m.Y + j0 + j * nth + 0.5) / SCREEN_SCALE;
+  for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) { const q = j * nx + i, v = F[q]; if (v > 0) continue; const to = w => v / (v - w);   // the share of a step at which it is 0
+    if (F[q - 1] > 0) bb.x0 = Math.min(bb.x0, X(i - to(F[q - 1]))); if (F[q + 1] > 0) bb.x1 = Math.max(bb.x1, X(i + to(F[q + 1])));
+    if (F[q - nx] > 0) bb.y0 = Math.min(bb.y0, Y(j - to(F[q - nx]))); if (F[q + nx] > 0) bb.y1 = Math.max(bb.y1, Y(j + to(F[q + nx]))); }
+  return { comps, bb, hard };
 }
 
 // ---------- content clip and lens composition (spec 7.1, 8.2, 8.5; invariant 3) ----------
@@ -199,11 +266,11 @@ function compose(fr) {
   return { lenses: [lens], glass: { bodies: [fr.b0, fr.b1], sigma: fr.melt, lens }, items: [item(0, fr.b0, fr.c0), item(1, fr.b1, fr.c1)] };
 }
 const sameOutline = (a, b) => a.sigma === b.sigma && a.bodies.length === b.bodies.length && a.bodies.every((x, i) => x === b.bodies[i]);
-// inside test of an outline record (spec 6.2) on a 2 pt lattice; the hard union while the melt is below its finish tolerance
+// inside test of an outline record (spec 6.2) on a 2 pt lattice; the hard union at melt 0
 function outlineOf(rec) {
-  if (rec.sigma < 1 / SCREEN_SCALE) return { x0: 0, y0: 0, at: (x, y) => rec.bodies.some(b => within(b, x, y)) };
-  const g = melted(rec.bodies, rec.sigma, rec.sigma >= 6 ? 2 : 1, [], true).grid;
-  return { x0: g.x0, y0: g.y0, at: (x, y) => { const i = Math.round((x - g.x0) / g.h), j = Math.round((y - g.y0) / g.h); return i >= 0 && i < g.nx && j >= 0 && j < g.ny && g.F[j * g.nx + i] >= 0.5; } };
+  const x0 = Math.min(...rec.bodies.map(b => b.cx - b.W / 2)), y0 = Math.min(...rec.bodies.map(b => b.cy - b.H / 2));
+  if (rec.sigma === 0) return { x0, y0, at: (x, y) => rec.bodies.some(b => within(b, x, y)) };
+  const m = melted(rec.bodies, rec.sigma); return { x0, y0, at: (x, y) => m.depth(x, y) >= 0 };
 }
 
 // ---------- material (spec 11): Localica grading on main 9dee2270, blur radius to sigma ----------
@@ -221,11 +288,11 @@ const blurRadiusForSigma = sigmaPx => sigmaPx > 0.5 ? (sigmaPx - 0.5) / 0.57735 
 const CASES = {
   'fixture':  { note: 'audit worked fixture (menu below the trigger: not stock placement; regression only)', A: { x: 328, y: 58, w: 44, h: 44, r: 22 }, Q: { x: 130, y: 110, w: 250, h: 300, r: 25 }, Gm: true, Gb: true },
   'circle':   { note: 'circle button to menu, stock covering placement (footage P1)', A: { x: 234, y: 47, w: 44, h: 44, r: 22 }, Q: { x: 33, y: 46, w: 252, h: 238, r: 26 }, Gm: true, Gb: true },
-  'pill':     { note: 'pill button to menu, menu grows upward over the pill', A: { x: 137, y: 600, w: 120, h: 44, r: 22 }, Q: { x: 72, y: 407, w: 250, h: 238, r: 26 }, Gm: true, Gb: true },
+  'pill':     { note: 'pill button to menu, menu grows upward over the pill', A: { x: 137, y: 600, w: 120, h: 44, r: 22 }, Q: { x: 72, y: 407, w: 250, h: 238, r: 26 }, up: true, Gm: true, Gb: true },
   'picker':   { note: 'dropdown picker field to menu', A: { x: 24, y: 300, w: 200, h: 36, r: 10 }, Q: { x: 17, y: 299, w: 214, h: 196, r: 22 }, Gm: true, Gb: true },
-  'toolbar':  { note: 'bottom toolbar item to menu, menu grows up and left', A: { x: 331, y: 790, w: 44, h: 44, r: 22 }, Q: { x: 130, y: 547, w: 252, h: 288, r: 26 }, Gm: true, Gb: true },
+  'toolbar':  { note: 'bottom toolbar item to menu, menu grows up and left', A: { x: 331, y: 790, w: 44, h: 44, r: 22 }, Q: { x: 130, y: 547, w: 252, h: 288, r: 26 }, up: true, Gm: true, Gb: true },
   'listitem': { note: 'plain (no glass) trailing button of a list row to a short menu', A: { x: 341, y: 420, w: 32, h: 32, r: 16 }, Q: { x: 128, y: 419, w: 252, h: 150, r: 26 }, Gm: true, Gb: false },
-  'toolbar2': { note: 'second toolbar item, for the overlapping flights', A: { x: 275, y: 790, w: 44, h: 44, r: 22 }, Q: { x: 74, y: 547, w: 252, h: 288, r: 26 }, Gm: true, Gb: true },
+  'toolbar2': { note: 'second toolbar item, for the overlapping flights', A: { x: 275, y: 790, w: 44, h: 44, r: 22 }, Q: { x: 74, y: 547, w: 252, h: 288, r: 26 }, up: true, Gm: true, Gb: true },
 };
 
 // run a flight: cmds = [{t, kind}] at frame times; start = 'closed' | 'open'. One loop for both sampling rates: the frame runner (60 Hz) and the 1 ms scan
@@ -245,9 +312,15 @@ const scan = (name, cmds, start) => run(name, cmds, start, 451, null, 1000).fram
 const out = []; const P = s => out.push(s);
 let fails = 0; const check = (ok, label) => { if (!ok) fails++; P(`${ok ? 'PASS' : 'FAIL'}  ${label}`); return ok; };
 
+// the number of parts alone, for the 1 ms scan. A body that holds the other and is no thinner than 2.6 melts is one part without a picture: the blurred distance of one convex body is convex, and below 0 in its middle
+function partsOf(fr) {
+  const rel = relation(fr.b0, fr.b1), o = rel.nest === 1 ? fr.b1 : fr.b0;
+  if (fr.melt === 0) return { rel, comps: rel.gap > 0 ? 2 : 1 };
+  return { rel, comps: rel.nest && Math.min(o.W, o.H) >= 2.6 * fr.melt ? 1 : outlineBox(melted([fr.b0, fr.b1], fr.melt), [fr.b0, fr.b1], SCREEN_SCALE).comps };
+}
 function analyse(fr, grid) {   // in0 / in1: is that slot's centre inside the melted outline
   const rel = relation(fr.b0, fr.b1); let comps = rel.gap > 0 ? 2 : 1, in0 = true, in1 = true;
-  if (grid && fr.melt >= 1 / SCREEN_SCALE) { const m = melted([fr.b0, fr.b1], fr.melt, fr.melt >= 6 ? 2 : 1, [[fr.b0.cx, fr.b0.cy], [fr.b1.cx, fr.b1.cy]]); comps = m.comps; in0 = m.at[0] >= 0.5; in1 = m.at[1] >= 0.5; }
+  if (grid && fr.melt > 0) { const m = melted([fr.b0, fr.b1], fr.melt); comps = outlineBox(m, [fr.b0, fr.b1], SCREEN_SCALE).comps; in0 = m.depth(fr.b0.cx, fr.b0.cy) >= 0; in1 = m.depth(fr.b1.cx, fr.b1.cy) >= 0; }
   return { rel, comps, in0, in1, bridged: rel.gap > 0 && comps === 1 && in0 && in1 ? 1 : 0 };
 }
 function table(frames, grid, every = 1) {
@@ -282,12 +355,12 @@ function staticOpen(fr, g, label, strandedOk = false, stock = true) {
   check(fr.pm === 1 && fr.pt === 0 && fr.frost === 1, `${label}: menu content p 1, trigger content p 0, material frost 1`);
 }
 function snapReport(fl, label) { const s = snapMax(fl); check(s.geometry <= 1e-3 && s.melt <= 1 / 9 + 1e-12 && s.lens <= 0.01, `${label}: largest value step at a finish snap: geometry/content/zoom ${s.geometry.toExponential(2)}, melt ${f(s.melt, 0, 4)} pt, lens ${s.lens.toExponential(2)} (no visible step into the static frame)`); }
-// the kick branch a flight takes (spec 5.4): the ratio branch, selected by genieEnabled false (spec 2.11) and a menu anchor point y of 0.5 (assumed, gap MA).
-// The expected c, sH, K0 and K1 are written out here from the case's rects; geom() is only compared with them.
-function kickBranchReport(c, label) {
-  const g = geom(c), A = c.A, Q = c.Q, ratio = (A.y + A.h / 2 - Q.y) / Q.h;
-  const cE = ratio < 0 ? 0 : ratio > 1 ? 1 : ratio, sE = Math.min(Math.max((Q.h - 60) / 140, 0.5), 1), k0 = (2 * cE - 1) * -80 * sE, k1 = (2 * cE - 1) * 40 * sE;
-  check(near(g.cK, cE, 1e-12) && near(g.sH, sE, 1e-12) && near(g.K0, k0, 1e-12) && near(g.K1, k1, 1e-12), `${label}: ratio branch (genieEnabled false; menu anchor point y 0.5, assumed: gap MA): c = (midY(R) - minY(Q)) / H(Q) clamped to 0..1 = ${cE.toFixed(4)}, sH ${sE.toFixed(4)}, K0 ${k0.toFixed(3)}, K1 ${k1.toFixed(3)}; the anchor branch would take c = the anchor's y as is`);
+// the kick a flight takes (spec 5.4): c is the anchor y of the menu's list view, on a phone 0 when the menu grows down and 1 when it grows up.
+// The expected sH, K0 and K1 are written out here from the case's rects; geom() is only compared with them.
+function kickReport(c, label) {
+  const g = geom(c), A = c.A, Q = c.Q, ratio = Math.min(Math.max((A.y + A.h / 2 - Q.y) / Q.h, 0), 1);
+  const cE = c.up ? 1 : 0, sE = Math.min(Math.max((Q.h - 60) / 140, 0.5), 1), k0 = (2 * cE - 1) * -80 * sE, k1 = (2 * cE - 1) * 40 * sE;
+  check(near(g.cK, cE, 1e-12) && near(g.sH, sE, 1e-12) && near(g.K0, k0, 1e-12) && near(g.K1, k1, 1e-12) && (ratio > 0.5) === (cE === 1), `${label}: phone, menu grows ${c.up ? 'up' : 'down'} from its trigger: c = ${cE}, sH ${sE.toFixed(4)}, K0 ${k0.toFixed(3)}, K1 ${k1.toFixed(3)}; in a tablet window wider than two menus c would be the trigger's place in the menu, ${ratio.toFixed(4)}, and K0 ${((2 * ratio - 1) * -80 * sE).toFixed(3)}`);
 }
 // invariant 3 on every frame of a flight: the content clip (spec 8.2) and the shared lens (spec 7.1)
 function clipLensReport(frames, label) {
@@ -348,7 +421,7 @@ function pinchReport(frames, an, label) {
 function pinchScan(name, cmds, start, label, stock = true) {
   let prev = 1; const ev = [];
   scan(name, cmds, start).forEach((fr, n) => {
-    const a = analyse(fr, true);
+    const a = partsOf(fr);
     if (a.comps !== prev) { ev.push(`${n} ms: ${prev} -> ${a.comps} (hard gap ${f(a.rel.gap, 0, 2)} pt, melt ${f(fr.melt, 0, 2)} pt, gap/melt ${f(a.rel.gap / Math.max(fr.melt, 1e-9), 0, 2)})`); prev = a.comps; }
   });
   const text = `${label}: 1 ms scan, 0 to 450 ms: ${ev.length ? 'the melted outline changes its number of parts: ' + ev.join('; ') : 'the melted outline is one part at every sample (no pinch-off)'}`;
@@ -364,7 +437,7 @@ function reversalReport(name, cmds, start, frames, label) {
 }
 function shrinkReport(frames, label) {
   for (const n of [1, 2, 3]) {
-    const fr = frames[n], m = melted([fr.b0, fr.b1], fr.melt, 0.5), r = Math.min(fr.b1.W, fr.b1.H) / 2;
+    const fr = frames[n], m = outlineBox(melted([fr.b0, fr.b1], fr.melt), [fr.b0, fr.b1], 1), r = Math.min(fr.b1.W, fr.b1.H) / 2;
     P(`      ${label} frame ${n}: melt ${f(fr.melt, 0, 4)} pt; hard union box (${f(m.hard.x0, 0, 2)}, ${f(m.hard.y0, 0, 2)})-(${f(m.hard.x1, 0, 2)}, ${f(m.hard.y1, 0, 2)}); melted box (${f(m.bb.x0, 0, 2)}, ${f(m.bb.y0, 0, 2)})-(${f(m.bb.x1, 0, 2)}, ${f(m.bb.y1, 0, 2)}); pull-in left ${f(m.bb.x0 - m.hard.x0, 0, 2)} top ${f(m.bb.y0 - m.hard.y0, 0, 2)} right ${f(m.hard.x1 - m.bb.x1, 0, 2)} bottom ${f(m.hard.y1 - m.bb.y1, 0, 2)} pt; first order sigma^2/(2r) on slot 1 = ${f(fr.melt * fr.melt / (2 * r), 0, 2)} pt`);
   }
 }
@@ -386,7 +459,7 @@ function settleReport(frames, an, open, g, label) {
 P('reference-twin.out: golden values of the Fluid popup model (FLUID-SPEC.md). Generated by reference-twin.js; do not edit.');
 P(`node ${process.version}; speed s ${S}; frame rate ${HZ} Hz; admissions: stored 0.1 -> ${T01 * 1000} ms, 0.12 -> ${T012 * 1000} ms, 0.15 -> ${T015 * 1000} ms, 0.3 -> ${T03 * 1000} ms; reference screen scale ${SCREEN_SCALE}`);
 P('Units: points and milliseconds unless marked. Window origin top-left, y down. "drawn" = on screen, after slot scale and kick. r = published corner radius, drawn.');
-P('Columns: op = content opacity; xblur = cross-blur sigma in slot units; scr-blur = content blur sigma on screen (cross-blur x slot scale x Ze, combined with the lens-layer blur); Ze = content zoom; frost = material progress; bd-sigma = backdrop blur sigma at density 3; gap = distance between the two hard bodies (negative: they cross); nest 1 = slot 0 inside slot 1, 2 = slot 1 inside slot 0; comps = connected parts of the melted outline.');
+P('Columns: op = content opacity; xblur = cross-blur sigma in slot units; scr-blur = content blur sigma on screen (cross-blur x slot scale x Ze, combined with the lens-layer blur); Ze = content zoom; frost = material progress; bd-sigma = backdrop blur sigma at density 3; gap = distance between the two hard bodies (negative: they cross); nest 1 = slot 0 inside slot 1, 2 = slot 1 inside slot 0; comps = connected parts of the melted outline (distance of 0 or less after the melt, spec 6.2).');
 P('');
 P('# 0. Constants');
 for (const [k, [z, r]] of Object.entries(SPR)) { const w = TAU / r; P(`spring ${k.padEnd(14)} zeta ${z}  response ${r.toFixed(4)} s  omega ${w.toFixed(3)} rad/s  D/K ${(2 * z / w).toFixed(5)} s`); }
@@ -419,7 +492,7 @@ for (const name of mainCases) {
   staticOpen(o.frames[o.frames.length - 1], g, `${name} Open last frame (invariants 1, 2)`);
   snapReport(o.fl, `${name} Open (invariant 1)`);
   clipLensReport(o.frames, `${name} Open (invariant 3)`);
-  kickBranchReport(CASES[name], `${name} Open (kick branch)`);
+  kickReport(CASES[name], `${name} Open (kick)`);
   zoomReport(o.frames, `${name} Open (gap Z1)`);
   pinchReport(o.frames, an, `${name} Open`);
   shrinkReport(o.frames, `${name} Open`);
@@ -432,7 +505,7 @@ for (const name of mainCases) {
   staticClosed(c.frames[c.frames.length - 1], g, `${name} Close last frame (invariant 1)`);
   snapReport(c.fl, `${name} Close (invariant 1)`);
   clipLensReport(c.frames, `${name} Close (invariant 3)`);
-  kickBranchReport(CASES[name], `${name} Close (kick branch)`);
+  kickReport(CASES[name], `${name} Close (kick)`);
   zoomReport(c.frames, `${name} Close (gap Z1)`);
   pinchReport(c.frames, an2, `${name} Close`);
   pinchScan(name, [{ t: 0, kind: 'close' }], 'open', `${name} Close (gap Q3)`, name !== 'fixture');
@@ -483,7 +556,7 @@ for (const ms of revTimes) {
   staticClosed(r.frames[r.frames.length - 1], g, `Open reversed at ${f(t * 1000, 0, 1)} ms, last frame (invariant 1)`);
   snapReport(r.fl, `Open reversed at ${f(t * 1000, 0, 1)} ms`);
   clipLensReport(r.frames, `Open reversed at ${f(t * 1000, 0, 1)} ms (invariant 3)`);
-  kickBranchReport(CASES.circle, `Open reversed at ${f(t * 1000, 0, 1)} ms (kick branch)`);
+  kickReport(CASES.circle, `Open reversed at ${f(t * 1000, 0, 1)} ms (kick)`);
   pinchReport(r.frames, an, `Open reversed at ${f(t * 1000, 0, 1)} ms`);
   pinchScan('circle', [{ t: 0, kind: 'open' }, { t, kind: 'close' }], 'closed', `Open reversed at ${f(t * 1000, 0, 1)} ms (gap Q3)`);
   reversalReport('circle', [{ t: 0, kind: 'open' }, { t, kind: 'close' }], 'closed', r.frames, `Open reversed at ${f(t * 1000, 0, 1)} ms (admission)`);
@@ -499,7 +572,7 @@ for (const name of ['circle', 'fixture']) for (const ms of revTimes) {
   staticOpen(last, g, `${name} Close reversed at ${f(t * 1000, 0, 1)} ms, last frame (invariants 1, 2)`, true, name !== 'fixture');
   snapReport(r.fl, `${name} Close reversed at ${f(t * 1000, 0, 1)} ms`);
   clipLensReport(r.frames, `${name} Close reversed at ${f(t * 1000, 0, 1)} ms (invariant 3)`);
-  kickBranchReport(CASES[name], `${name} Close reversed at ${f(t * 1000, 0, 1)} ms (kick branch)`);
+  kickReport(CASES[name], `${name} Close reversed at ${f(t * 1000, 0, 1)} ms (kick)`);
   if (an) { pinchReport(r.frames, an, `Close reversed at ${f(t * 1000, 0, 1)} ms`); pinchScan(name, [{ t: 0, kind: 'close' }, { t, kind: 'open' }], 'open', `Close reversed at ${f(t * 1000, 0, 1)} ms (gap Q3)`); }
   reversalReport(name, [{ t: 0, kind: 'close' }, { t, kind: 'open' }], 'open', r.frames, `${name} Close reversed at ${f(t * 1000, 0, 1)} ms (admission)`);
   if (ms === 100) {   // the next Close starts with the stranded kick and clears it
@@ -535,12 +608,54 @@ P('# 6. Two overlapping flights (toolbar and toolbar2). Flight A opens at 0 and 
   clipLensReport(a.frames, 'flight A (invariant 3)');
   clipLensReport(bFrames, 'flight B (invariant 3)');
   reversalReport('toolbar', [{ t: 0, kind: 'open' }, { t, kind: 'close' }], 'closed', a.frames, 'flight A, Open reversed at 150.0 ms (admission)');
-  kickBranchReport(CASES.toolbar, 'flight A (kick branch)');
-  kickBranchReport(CASES.toolbar2, 'flight B (kick branch)');
+  kickReport(CASES.toolbar, 'flight A (kick)');
+  kickReport(CASES.toolbar2, 'flight B (kick)');
   let both = 0; for (let n = 9; n < Math.min(a.frames.length, bFrames.length); n++) if (a.frames[n].melt > 0 && bFrames[n].melt > 0) both++;
   P(`      frames in which both flights have melt above 0: ${both}`);
 }
 P('');
-P(`# 7. Summary: ${fails === 0 ? 'all checks PASS' : fails + ' check(s) FAIL'}`);
+P('# 7. The melt (spec 6.2, 6.5): the passes of the blur at every switch, the neck between two pieces, the pull-in of round bodies, and the distance to a plain Gaussian');
+{
+  const SWITCHES = [[0, 'small blur'], [0.258, 'blur'], [1.167, '/2, small blur'], [1.185, '/2, blur'], [2.566, '/2 /2, small blur'], [2.599, '/2 /2, blur'], [2.860, '/4, blur'], [3.333, '/2, blur'], [3.911, '/4, blur'], [8.253, '/4, blur x2'], [10.098, '/4 /2, blur'], [15.705, '/4 /4, blur']];   // spec 6.5, written out here; the plan below is computed from v
+  const steps = p => [p.shrinks.map(q => '/' + q).join(' '), p.small ? 'small blur' : p.rounds > 1 ? `blur x${p.rounds}` : 'blur'].filter(Boolean).join(', ');
+  // the width the passes really have, in full-size pixels: the blur of the picture x^2 is x^2 + the square of the width, here averaged over one small pixel
+  const width = melt => { const p = meltPlan(melt), n = 1024, s = blurPicture({ p: Float32Array.from({ length: n }, (_, i) => (i + 0.5 - n / 2) ** 2), nx: n, ny: 1 }, p, acrossOnly); let a = 0; for (let i = n / 2; i < n / 2 + p.size; i++) a += enlarged(s, p.size, i, 0) - (i + 0.5 - n / 2) ** 2; return Math.sqrt(a / p.size); };
+  const plain = (s, plan) => { const n = Math.ceil(4 * plan.sigma), w = []; let sum = 0; for (let i = -n; i <= n; i++) { w.push(Math.exp(-i * i / (2 * plan.sigma ** 2))); sum += w[i + n]; } return twice(s, 1, { lo: -n, k: Float64Array.from(w, x => x / sum) }); };   // one Gaussian of the same sigma at full size
+  const found = []; let was = ''; for (let i = 1; i <= 25000; i++) { const s = steps(meltPlan(i / 1000)); if (s !== was) { found.push([i / 1000, s]); was = s; } }
+  check(found.length === SWITCHES.length && found.every(([m, s], i) => s === SWITCHES[i][1] && Math.abs(m - SWITCHES[i][0]) <= 0.0011), `the steps chosen from v, melt 0 to 25 pt by 0.001: ${found.map(([m, s]) => `${m <= 0.001 ? 0 : m} ${s}`).join('; ')}`);
+  // widths against the reading's own figures (px)
+  const READ = [[1, 2.97], [2, 5.85], [4, 12.05], [8, 22.41], [12, 35.56], [16, 48.20], [20, 59.86], [3.9105, 11.07], [3.9115, 11.80], [8.2525, 22.85], [8.2535, 24.59], [15.7045, 44.5], [15.7055, 47.4]];
+  check(READ.every(([m, w]) => near(width(m), w, 0.05)), `width of the passes in px, measured on the picture x^2 (read / wanted 3 x melt): ${READ.map(([m, w]) => `melt ${m}: ${width(m).toFixed(2)} (${w} / ${(3 * m).toFixed(2)})`).join('; ')}`);
+  const flat = [0.2, 1, 2.6, 5, 9, 12, 20].map(m => { const s = blurPicture({ p: new Float32Array(400 * 300).fill(1), nx: 400, ny: 300 }, meltPlan(m)); return Math.max(...s.p.map(x => Math.abs(x - 1))); });
+  check(Math.max(...flat) <= 1e-5, `edge of the picture: a coverage of 1 everywhere stays 1 to the outermost pixel in every pass (largest error ${Math.max(...flat).toExponential(1)}); with nothing beyond the edge it would fall to 1/2 there`);
+  // two squares of 100 pt, corner 22, one above the other. Neck = the width of the outline half way between them
+  const pair = gap => [{ cx: 50, cy: 50, W: 100, H: 100, r: 22 }, { cx: 50, cy: 150 + gap, W: 100, H: 100, r: 22 }];
+  const at = (m, x, y) => m.at(x * SCREEN_SCALE - 0.5 - m.X, y * SCREEN_SCALE - 0.5 - m.Y);   // between two pixels the picture is read linearly
+  const edge = (g, a, b) => { for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (g(c) <= 0) a = c; else b = c; } return a; };   // from the inside a to the outside b
+  const neck = (melt, gap, blur) => { const m = melted(pair(gap), melt, blur), g = x => at(m, x, 100 + gap / 2); return g(50) > 0 ? 0 : edge(g, 50, 110) - edge(g, 50, -10); };
+  const parts = (melt, gap) => outlineBox(melted(pair(gap), melt), pair(gap), 1).comps;
+  const side = melt => { const b = { cx: 200, cy: 200, W: 400, H: 400, r: 26 }, m = melted([b], melt); return edge(x => at(m, x, 200), 200, -20); };
+  const join = melt => edge(gap => { const a = { cx: 0, cy: -80, W: 320, H: 160, r: 0 }; return at(melted([a, { ...a, cy: 80 + gap }], melt), 0, gap / 2); }, 0.8 * melt, 2.4 * melt);
+  P('two squares of 100 pt with corner 22, one above the other, 1.2 melts apart: neck = the width of the outline half way between them, by the passes and by one Gaussian of the same sigma; join = the largest gap that two long straight edges bridge; side = how far a straight side of a square of 400 pt lies outside the hard one');
+  P('  melt pt  steps               width px  wanted px |  neck pt  plain Gaussian |  join pt  join/melt |  side pt');
+  const rows = [];
+  for (const m of [...SWITCHES.slice(1).flatMap(([m]) => [m - 0.002, m + 0.002]), 6, 12, 18, 20].sort((a, b) => a - b)) {
+    const r = { m, neck: neck(m, 1.2 * m), plain: neck(m, 1.2 * m, plain), join: join(m), side: -side(m), one: parts(m, 1.2 * m), two: parts(m, 1.8 * m) }; rows.push(r);
+    P(`${f(m, 9, 3)}  ${steps(meltPlan(m)).padEnd(18)}${f(width(m), 10, 2)}${f(3 * m, 11, 2)} |${f(r.neck, 9, 2)}${f(r.plain, 16, 2)} |${f(r.join, 9, 2)}${f(r.join / m, 11, 3)} |${f(r.side, 9, 3)}`);
+  }
+  const most = g => Math.max(...rows.map(g)), big = rows.filter(r => r.m >= 1), jr = big.map(r => r.join / r.m);
+  check(rows.every(r => r.one === 1 && r.neck > 0 && r.two === 2), `the neck: on both sides of every switch two pieces 1.2 melts apart are one part and 1.8 melts apart are two; from a melt of 1 pt on two long straight edges join at a gap of ${f(Math.min(...jr), 0, 2)} to ${f(Math.max(...jr), 0, 2)} melts (a plain Gaussian: 1.60)`);
+  check(most(r => Math.abs(r.neck - r.plain)) <= 2, `the neck is not that of a plain Gaussian: up to ${f(most(r => Math.abs(r.neck - r.plain)), 0, 2)} pt off in width, and it jumps by up to ${f(Math.max(...SWITCHES.slice(1).map(([m]) => { const [a, b] = rows.filter(r => near(r.m, m, 0.0021)); return Math.abs(a.neck - b.neck); })), 0, 2)} pt at a switch`);
+  check(most(r => Math.abs(r.side)) <= 0.02, `straight sides: on both sides of every switch a straight side stays within 0.02 pt of the hard one (largest ${f(most(r => Math.abs(r.side)), 0, 4)} pt)`);
+  // round shapes: the pull-in along the diagonal, beside the reading's figures for a plain Gaussian
+  const lone = (b, melt) => { const m = melted([b], melt), n = Math.SQRT1_2, x = b.cx - b.W / 2 + b.r, y = b.cy - b.H / 2 + b.r, g = d => at(m, x - d * n, y - d * n); return g(b.W === 2 * b.r ? 0 : -20) > 0 ? NaN : b.r - edge(g, b.W === 2 * b.r ? 0 : -20, b.r + 2); };
+  const circle = { cx: 100, cy: 100, W: 44, H: 44, r: 22 }, menu = { cx: 200, cy: 200, W: 250, H: 300, r: 32 };
+  const ROUND = [['circle of 44', circle, 8.8, 2.05], ['circle of 44', circle, 16, 11.9], ['circle of 44', circle, 18, NaN], ['corner 32', menu, 10, 1.7], ['corner 32', menu, 20, 6.8]], got = ROUND.map(([, b, m]) => lone(b, m)), say = x => Number.isNaN(x) ? 'gone' : x.toFixed(2);
+  check(ROUND.every(([, , , w], i) => Number.isNaN(w) ? Number.isNaN(got[i]) : near(got[i], w, 0.3)), `pull-in of round shapes in pt (read, for a plain Gaussian): ${ROUND.map(([n, , m, w], i) => `${n} at melt ${m}: ${say(got[i])} (${say(w)})`).join('; ')}`);
+  const gone = edge(m => at(melted([circle], m), 100, 100), 10, 20);
+  P(`      a lone circle of 44 is gone from a melt of ${f(gone, 0, 2)} pt on: its radius is then ${f(22 / gone, 0, 3)} melts`);
+}
+P('');
+P(`# 8. Summary: ${fails === 0 ? 'all checks PASS' : fails + ' check(s) FAIL'}`);
 console.log(out.join('\n'));
 process.exitCode = fails ? 1 : 0;
