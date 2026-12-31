@@ -36,6 +36,7 @@ Parts 01 to 10 are numbered in the order in which they are built. Each one state
 | [14 Text](model/14-text.md) | Text styles, which element uses which, the title of a navigation bar, distances |
 | [15 Sheets and alerts](model/15-sheets-and-alerts.md) | How an alert, a sheet, an action sheet and a popover are built, how large they are and where their words stand, how they come and go and lie over one another, what a tap beside them does; the bar of a sheet; the menu of Control Center |
 | [16 Scroll edge](model/16-scroll-edge.md) | How a page fades out under a navigation bar, a toolbar and a tab bar, which glass has no such fade, and when the words of the status bar are black or white |
+| [17 Pages](model/17-pages.md) | How one page follows another: the slide, the swipe back, a change of tabs, the same in a sheet, and what the glass in front of the pages does meanwhile |
 | [Tables](model/tables.md) | Worked numbers by size and brightness |
 
 ## How far to trust a value
@@ -59,7 +60,7 @@ The popup motion also exists as a program, the twin. It prints every frame of th
 cd model/twin && node reference-twin.js | cmp - reference-twin.out
 ```
 
-`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). The three documents are not in this repository, so that check runs only where they are. Forty-five readings of iOS 26 were added later, from 2026-12-28 to 2026-12-30; what they contradict is in CONFLICTS.md too, and the script does not check them.
+`check.js` checks the model against the three documents it was merged from: every line of them has a place in [MAP.md](MAP.md), and every disagreement between them is decided in [CONFLICTS.md](CONFLICTS.md). The three documents are not in this repository, so that check runs only where they are. Forty-seven readings of iOS 26 were added later, from 2026-12-28 to 2026-12-30; what they contradict is in CONFLICTS.md too, and the script does not check them.
 
 ## How it changes
 

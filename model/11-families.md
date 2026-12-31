@@ -127,7 +127,7 @@ Settled. Each starts from regular or clear; only the overrides are listed.
 
 ## Tab bar
 
-The floating bar of a phone in portrait (compact width, regular height). W is the platter's width, n the number of items, w = max(54, the widest item's own width). The motion of the mark is 2.10.1 to 2.10.10 in [08-press.md](08-press.md).
+The floating bar of a phone in portrait (compact width, regular height). W is the platter's width, n the number of items, w = max(54, the widest item's own width). The motion of the mark is 2.10.1 to 2.10.10 in [08-press.md](08-press.md). How the pages of two tabs change: 2.22.21 to 2.22.23 and the table above them in [17-pages.md](17-pages.md).
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
@@ -141,7 +141,8 @@ The floating bar of a phone in portrait (compact width, regular height). W is th
 | 2.8.8 | **Frame of the mark.** 4 from the top, the bottom and the near end; 54 high, w + 40 wide (94 at w = 54); item i, from 0, starts at 4 + i (w + 32). Capsule, radius 27; its curve and that of its lens: 2.21.10 | settled (1 to 3 items) | ED §2, readings 4 and 5; SH §2 |
 | 2.8.9 | **Scroll edge effect.** Yes, over the bar's room at the platter's height; with an accessory, up to the accessory's upper edge. Nothing else above the bar takes part. None of it if a container above has one. How it looks: [16-scroll-edge.md](16-scroll-edge.md), its place 2.18.15. The "style 2" with which the bar asks for it says that it is a bar, not how it looks (CONFLICTS.md, item 38) | settled | ED §2, reading 5; SE §2.5, §3.4; EO §3 |
 | 2.8.10 | **Wide set**, when the width is regular, or when the height is compact and the bar at least 568 wide: side margin 38, bottom 20, height 44, minimized 44. The extra inset when minimized is 7 in the compact set and 0 here | settled | ED §2, reading 4 |
-| 2.8.11 | **Hidden and shown.** No glass is set or removed, so nothing materializes. The bar moves by its frame, down by its own height and back up, or sideways with a push; one kind fades by opacity instead | settled; duration open (G81) | GA §4 |
+| 2.8.11 | **Hidden and shown.** No glass is set or removed, so nothing materializes. On a phone the bar fades in place and does not slide away: if a new page hides it, with the progress of the slide (2.22.1), under a finger too; without a change of pages on a spring of damping 1, response .3. Other kinds move by their frame, down by their own height and back up, or sideways with a push | settled; the fade read, not run; the floating bar of a tablet open (G118) | PN 5; GA §4; CONFLICTS.md, item 92 |
+| 2.8.12 | **What floats above the bar**, such as a small player, belongs to no page and stays in front of them. When its room changes it is laid out again at its new place, on the spring of 2.8.11 for short ways | settled; read, not run; what it does when a page hides the bar open (G118) | PN 5; CONFLICTS.md, item 93 |
 
 ## Switch and slider at rest
 

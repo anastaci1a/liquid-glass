@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Forty-five readings of iOS 26 were added from 2026-12-28 to 2026-12-30 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC and BS under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Forty-seven readings of iOS 26 were added from 2026-12-28 to 2026-12-30 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC, BS, PN and GS under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -25,16 +25,17 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | [14-text.md](14-text.md) | Text styles, which element uses which, the title of a page, distances |
 | [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, distances, size and place, coming and going, one over another, a tap beside it; the bar of a sheet; the menu of Control Center |
 | [16-scroll-edge.md](16-scroll-edge.md) | How the page fades out under a bar, what the glass above it takes from that, and the words of the status bar |
+| [17-pages.md](17-pages.md) | How one page follows another: the slide, the swipe back, a change of tabs, the same in a sheet; one table of what each piece in front of the pages does meanwhile |
 | [tables.md](tables.md) | Worked numbers by size and brightness |
 | [twin/](twin/) | The popup motion as a program, with its expected output |
 
-Files 00, 11 to 16 and tables are not build steps. They exist so that a shared rule, an unknown or a table is stated once and the parts stay short. 13 to 16 were added last and stand after 12 so that no number changes. Each build step starts with what main has at commit c28744cf and what is missing; 13 to 16 were not compared yet.
+Files 00, 11 to 17 and tables are not build steps. They exist so that a shared rule, an unknown or a table is stated once and the parts stay short. 13 to 17 were added last and stand after 12 so that no number changes. Each build step starts with what main has at commit c28744cf and what is missing; 13 to 17 were not compared yet.
 
 ## How to read a row
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC and BS name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC, BS, PN and GS name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -48,7 +49,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G113 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G119 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -135,5 +136,12 @@ Added on 2026-12-30, about pressing, controls and the bar of a sheet, static rea
 | LC | The rectangle that the lens of a switch captures | be8e142be4b34efc6417b3838abd91e087c06f799ef9207c5758a9be8662b070 |
 | SC | What a switch draws while its thumb lifts | 56919583cdfa4a31cd5ff0c507c7a121b50daf491ce8fbf765589a4aa2868154 |
 | BS | The buttons and the title in the bar of a sheet | ee98812a81507167fa3c8275f4d610d446023bef8e5aa45a219f4eca58d215fa |
+
+Added on 2026-12-30, about pages that follow one another, static readings of build 23G90 that also ran UIKit's own code on objects made for it, outside a device; both looked at 24B156 as well. Marks as above; "run" is S, "read" is R. GS is the newer: where the two differ, it holds, but for what CONFLICTS.md, item 93, leaves undecided. For the change of tabs GS adds to FT.
+
+| Name | Title | sha256 |
+| --- | --- | --- |
+| PN | How one page follows another: slide, swipe back, titles, bars, sheets | ba25bd2c03d3d7f1e48a5106c8010d040206a2bcb23ae073b21e844abe500471 |
+| GS | The glass in front of the pages during a slide, under a finger and at a change of tabs | b36cc7d08adeb2327d4585c025330b70ffd6375ec4eb083b40c416b4c7f7000a |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

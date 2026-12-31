@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings from 2026-12-28 to 2026-12-30
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC and BS as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC, BS, PN and GS as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -112,6 +112,12 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | 85 | What the lens of the switch does besides 2.3.29 | QT and the model until now: no split of colours; 2.3.3 is switched off there | SC: both are in its list of layers and grow with the lift, 2.3.3 to its value for 38.33 | Undecided (2.3.22, G99). On the bend and blur of 2.3.29 both agree; SC adds the direction and the order |
 | 86 | How split and ring of blur come on the slider | LE §4: with the opacity of the glass, their radius stays the same | SC: on the switch the radius grows from 0 with the lift, and among the differences of the slider this is not named | For the switch SC (2.3.29d). For the slider undecided (2.3.30, G100) |
 | 87 | What was a choice of the model while it was not read (G93) | The model until now: a scroll lets a pressed button go; the pill fades on the default ease | SO, PK: a pressed button of UIKit holds the scroll back; the pill's curve is (.42, 0, .58, 1), and its way out starts from its full gray | SO and PK (2.19.7, 2.19.23). For a button of SwiftUI the scroll was not read; it now follows UIKit, again a choice |
+| 88 | Whose are the spring .416/.25 and the wait with .083, .166 and .33 | GA §4 and the model until now: the navigation bar's, for a matched change; no use of the wait was found, and it was written as .083 to .166 s | GS 3, 6: the toolbar's, .083 + min(.33 · way/diagonal, .166), so up to .249 s. The navigation bar moves on .416/0 with waits of its own; only in 24B156 does it use the two | GS (2.13.14c, 2.13.14f, 2.13.14g). GA is right that they are set in the bar too |
+| 89 | The bounce of a piece that materializes in the toolbar | GV:346, GA §3 (2.6.5): with materialize the bounce is 0 | GS 3: .25, 2.8 % beyond the end | GS for the toolbar (2.13.14f); 2.6.5 everywhere else |
+| 90 | When a matched piece of the navigation bar starts | GA §4 and the model until now: after .04 + .4 · distance/width s; a wait of .08 s was seen and not explained | GS: that is its look; its place starts after .08 + .4 · distance/width, and as it leaves after .1 + .1 · distance/width | GS (2.13.14a) |
+| 91 | What was a choice of the model while it was not read (G49, G81, G89) | The model until now: a piece that moves goes without the .08 s; the tab bar hides on the spring of 2.13.14; the gray of a row fades with whatever way back is built | GS: the place of a piece that comes from a partner has the .08 s; of a piece that stays it says nothing. PN: the tab bar and the way back both run on damping 1, response .3 | GS and PN (2.13.14a, 2.8.11, 2.22.3); for a piece that stays a choice again (G49) |
+| 92 | How a tab bar goes when a new page hides it | GA §4 and the model until now: by its frame, down or sideways with a push; one kind fades | PN 5: on a phone it fades in place and does not slide away | PN for a phone (2.8.11): it followed which kind a phone gets. GA's ways belong to the other kinds |
+| 93 | A small player above that tab bar | PN 5: no part of the page; laid out again at its new place, which was not found | GS table: in one line with the tab bar, fades in place, "earlier reading"; it gives no reading of its own | Undecided (2.8.12, G118) |
 
 ## E. Looks like a conflict and is not
 
@@ -153,5 +159,9 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | Distance between red and blue at the edge of the clear lens: 4.42 and 8.45 at the top (11-families) against 2.21 and 4.23 in LE §1 | The table of LE has half of what its own law, samples and weights give; its steps of 1.8 on the tab mark fit the law. The model computes from the law |
 | A slider that follows the finger at once against (W − 37)/W of its travel (2.16.10) | The value follows the finger over W; the thumb has only W − 37 to go |
 | 435 checks of the twin with 4 notes | All four notes are about the fixture, which no stock app shows |
+| .35 against .3 for a page that slides (2.22.3) | The class names .35 s and the lift rule looks .35 s ahead (2.22.15); the spring that moves the pages has response .3 |
+| The page is there at .32 s, a new button of the bar at .48 s (17-pages) | Two springs from one start: the button's is .416 s and begins .04 s later |
+| Give of .5 when a page is swiped back beyond its ends (2.22.14) against .55 for a sheet (2.17.17) | Two things, each with a number of its own |
+| A piece of a bar materializes in a push (2.13.14a); in a change of tabs none does (2.22.22) | In a push one bar changes its pieces; each tab has a bar of its own, which fades whole |
 
 App code cited by FS and GV was read at 9dee2270. The "On main" tables were made anew at c28744cf; differences there are changes in the app, not conflicts.
