@@ -531,7 +531,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | GV:441 | 572 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:446 | 385, 10.33 | dropped: state of the app at the old base 9dee2270. Replaced by the "On main at c28744cf" table of each part. Tables T9 to T11 belong to it |
 | GV:589 | 103 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
-| GV:591 | 294, 181, 103, 129 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
+| GV:591 | 181, 103, 129 | README: sources table, public-wording rule. The hashes of the extracts behind the sources and the list of opened files stay in GV |
 | CM:3 | 17.7 | dropped: scope and department of the old document |
 | CM:7 | 151, 179, 211 | dropped: summaries of its three passes |
 | CM:28 | 366, 830, 536, 189 | dropped: evidence index of the old document; the extracts it names are abbreviated in README |
@@ -554,8 +554,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | CM:473 | 79, 108 | dropped: review and revision history of the press branch |
 | CM:479 | 1118, 170931, 31919 | 08-press: sliders, switches and the selection lens keep their own geometry; named in 08 |
 | CM:490 | 550, 554 | id of the evidence |
-| CM:517 | 430 | dropped: status of the glow branch and its unknown residuals; residuals are in the deviation rows of 08 |
-| CM:521 | 1829, 248, 262, 481, 79, 430, 509 | dropped: status of the glow branch |
+| CM:521 | 1829, 248, 262, 481, 79, 509 | dropped: status of the glow branch |
 | CM:543 | 179, 211 | dropped: count of law variants per pass; the facts it lists are in the rows S41 to S60 |
 | CM:578 | 17.7 | 00-shared: how the branch table was made. Its rows are mapped below |
 | CM:580 | 151 | 00-shared: how the branch table was made. Its rows are mapped below |
@@ -574,7 +573,7 @@ Every number in a value cell or a sentence of a source that appears nowhere in `
 | FS:312 | 108, 129 | 10-popup: replaced on 2026-12-30 by the kick of 5.4; CONFLICTS.md, items 12 and 79 |
 | FS:381 | 11.3 | section number, not a value |
 | FS:385 | 428 | 10-popup: number of checks of the twin before the melt had checks of its own; now 435 |
-| FS:391 | 76, 1.388, 1.592 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
+| FS:391 | 1.388, 1.592 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:400 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:401 | 1e-9 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |
 | FS:403 | 83.3 | 10-popup: §13: what each output section of the twin checks and its history. How to run it and its result are kept; the full list is the twin's own output |

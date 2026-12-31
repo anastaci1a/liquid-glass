@@ -1,6 +1,6 @@
 # The glass model
 
-This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Thirty-nine readings of iOS 26 were added from 2026-12-28 to 2026-12-30 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO and FT under Sources).
+This folder is the only model of Localica's glass. A brief, a design note or a review cites this folder and no older model document. It was merged on 2026-12-25 from three approved documents; the merge added no research. Forty-five readings of iOS 26 were added from 2026-12-28 to 2026-12-30 (ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC and BS under Sources).
 
 If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 
@@ -16,14 +16,14 @@ If you are not an engineer, read [STATUS.md](STATUS.md) and stop there.
 | [05-adaptation.md](05-adaptation.md) | Light, dark, brightness behind the glass, accessibility |
 | [06-size.md](06-size.md) | The same recipe at another size |
 | [07-clear-and-tint.md](07-clear-and-tint.md) | Clear glass, dimming, tint and what cuts it at the outline |
-| [08-press.md](08-press.md) | A button under a finger, which surfaces answer one, the light on glass that holds rows and buttons, springs, touch glow, the mark of the chosen tab and the thumbs of a switch and a slider under a finger; rows of lists and menus and buttons that are not glass; rows of a list on glass |
+| [08-press.md](08-press.md) | A button under a finger, which surfaces answer one, the light on glass that holds rows and buttons, springs, touch glow, the mark of the chosen tab and the thumbs of a switch and a slider under a finger; one table of how every kind of thing that can be tapped shows a finger; rows of a list on glass |
 | [09-appear-disappear.md](09-appear-disappear.md) | Coming, going, joining |
 | [10-popup.md](10-popup.md) | The menu that grows from its button. Keeps the section numbers §1 to §16 of the approved motion spec |
-| [11-families.md](11-families.md) | Controls, loupe, tab bar, switch and slider at rest, buttons of an alert and derived recipes. Not needed for the first pieces |
+| [11-families.md](11-families.md) | Controls, loupe, tab bar, switch and slider at rest and not available, buttons of an alert and derived recipes. Not needed for the first pieces |
 | [12-open.md](12-open.md) | Everything unknown, and what holds until it is known |
-| [13-buttons.md](13-buttons.md) | Glass buttons at rest, of each kind and size, tinted and switched off; bars and their groups; buttons without glass at rest, switched off and deleting |
+| [13-buttons.md](13-buttons.md) | Glass buttons at rest, of each kind and size, tinted and switched off; bars and their groups, and which sign, word and side a button there has; buttons without glass at rest, switched off and deleting |
 | [14-text.md](14-text.md) | Text styles, which element uses which, the title of a page, distances |
-| [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, distances, size and place, coming and going, one over another, a tap beside it |
+| [15-sheets-and-alerts.md](15-sheets-and-alerts.md) | Alert, sheet, action sheet and popover: layers, distances, size and place, coming and going, one over another, a tap beside it; the bar of a sheet; the menu of Control Center |
 | [16-scroll-edge.md](16-scroll-edge.md) | How the page fades out under a bar, what the glass above it takes from that, and the words of the status bar |
 | [tables.md](tables.md) | Worked numbers by size and brightness |
 | [twin/](twin/) | The popup motion as a program, with its expected output |
@@ -34,7 +34,7 @@ Files 00, 11 to 16 and tables are not build steps. They exist so that a shared r
 
 `| 2.1.6 | law and value | tag | source |`
 
-The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO and FT name a section or a numbered reading of a later source.
+The number is the row's permanent name; cite it as "model 2.1.6". The source is `GV:n`, `CM:n` or `FS:n`, line n of a frozen document (below), then that document's own evidence. ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC and BS name a section or a numbered reading of a later source.
 
 | Tag | Meaning | May code use it? |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The number is the row's permanent name; cite it as "model 2.1.6". The source is 
 
 ## Names that look alike
 
-- G1 to G21 and G27 to G109 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
+- G1 to G21 and G27 to G113 are rows of 12-open.md. The popup spec has its own gap list with some of the same ids (G22 to G26 are left to it): inside 10-popup.md a gap id means its §16; elsewhere it is written "§16 G2".
 - S01 to S61, P1 to P5 and names with a dash (D-…, FP-…, GG-…, C-…) come from CM. BR01 to BR151 are inputs of its branch table.
 - Public variant, material variant 0 to 15, bare base, subvariant and flex variant are five separate numberings.
 - In sources: E3 is the materials extract, E5 the transitions extract, RA the resolve-A extract, A followed by N and a number the A ledger, DN the disclosures note. "E3 N04" is not "A N04", and "E3 V01" is not "contract V1".
@@ -124,5 +124,16 @@ Added on 2026-12-30, all about the popup, static readings of build 23G90 that al
 | MB | The blur of the melt: passes, samples, switches | 31a3f01ef516ab9128b62e93116ece549af63532b849cf61d2a395062bee3ed6 |
 | MO | The popup's motion of 24B156 compared with 23G90 | 78c7fb7eff2243b2fd743764c2b14a577a99dfcb1492ec9e449d1ba3ed9f59d1 |
 | FT | A menu's flight when the page or the button below it goes | 2fc6ddae425834ac85b88e0c80b2da6930a090bd67334d7671f2d1d88198a86e |
+
+Added on 2026-12-30, about pressing, controls and the bar of a sheet, static readings of build 23G90 that also ran laws as numbers outside a device; all six looked at 24B156 as well. Marks as above; "run" is S, "read" is S if the reading says no less. PK is the newest: where it and SO differ, it holds, but for what CONFLICTS.md, items 83 and 84, leaves undecided.
+
+| Name | Title | sha256 |
+| --- | --- | --- |
+| PK | One table for all kinds of things that are pressed; the pill's fade; what a scroll does | 9dd02e778fa3f89ce448ff25c5583dc0eb511e7d3c44d779db7fe0f9a56844e1 |
+| SO | Sliding from one item to the next in an alert, a menu and the menu of Control Center | dca7f7548171806dea2469dc6a5519152faabe7aef8475782fe078cd0239c408 |
+| NA | A switch and a slider that are not available | c9027fc7696501250aec1131807fc7ed258dee9e1bf6a4f2ff5aaac2ca854b6a |
+| LC | The rectangle that the lens of a switch captures | be8e142be4b34efc6417b3838abd91e087c06f799ef9207c5758a9be8662b070 |
+| SC | What a switch draws while its thumb lifts | 56919583cdfa4a31cd5ff0c507c7a121b50daf491ce8fbf765589a4aa2868154 |
+| BS | The buttons and the title in the bar of a sheet | ee98812a81507167fa3c8275f4d610d446023bef8e5aa45a219f4eca58d215fa |
 
 Where the three documents disagreed, the later approved one won. The list of those cases, and of what the readings contradict (`CONFLICTS.md`), the place of every old section (`MAP.md`) and the check script (`check.js`) are at the top of this repository, beside `model/`.

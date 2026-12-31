@@ -1,6 +1,6 @@
 # Buttons and bars at rest
 
-How a glass button is put together, from bottom to top, and how a bar groups its buttons. A page of its own, because it is neither a step of the material (01 to 07) nor a recipe of another family (11): it says which of those recipes a button takes, how large it is and what stands on it. Under a finger: 2.11.1 to 2.11.22 in [08-press.md](08-press.md). The buttons of an alert are another kind, 2.9.1 to 2.9.10 in [11-families.md](11-families.md). Buttons without glass: 2.20.1 to 2.20.7 below, under a finger 2.19.1 to 2.19.11 in 08.
+How a glass button is put together, from bottom to top, and how a bar groups its buttons. A page of its own, because it is neither a step of the material (01 to 07) nor a recipe of another family (11): it says which of those recipes a button takes, how large it is and what stands on it. Under a finger: 2.11.1 to 2.11.22 in [08-press.md](08-press.md). The buttons of an alert are another kind, 2.9.1 to 2.9.10 in [11-families.md](11-families.md). Buttons without glass: 2.20.1 to 2.20.7 below, under a finger 2.19.1 to 2.19.11 in 08. Which sign or word a button of a bar shows, and at which side it stands: 2.13.16 to 2.13.20.
 
 The app was not compared with this page yet, so there is no "On main" table. All sizes are points. Text styles are those of [14-text.md](14-text.md); "short" is its 2.14.2. With the glass switch of the system off there is no glass button: 2.7.2; the gray and the filled button that stand in for it: 2.20.1, 2.20.7. The page under a bar fades, and gives the glass of the bar its brightness: [16-scroll-edge.md](16-scroll-edge.md).
 
@@ -109,6 +109,29 @@ In a bar a button has no glass of its own. The bar lays one piece under a whole 
 
 (settled; GB §2) Words alone are so 16 from the edge of the glass in both bars.
 
+### Sign, word and side
+
+What a button in a navigation bar shows, by its role; the bar of a sheet is such a bar (2.17.43 in [15-sheets-and-alerts.md](15-sheets-and-alerts.md)). Sizes are those of the table above, weights those of 2.13.4.
+
+| Role | Shows | Tint | Glass |
+| --- | --- | --- | --- |
+| cancel | X, `xmark` | none | shared with icon buttons beside it |
+| close | X, `xmark` | none | its own |
+| done | check mark, `checkmark` | the glass is tinted; the sign black or white, from the tint | its own |
+| add | `plus` | none | shared |
+| save, edit | the word | none | its own |
+| the app's own title, also "Cancel", "Done" or "Save" | the word | as the app sets the style | its own |
+
+(settled; run outside a device; BS 1)
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.13.16 | **Sign or word, UIKit.** By the table. The signs come with the glass look: with the glass switch of the system off (2.7.2) cancel and done are words. A button with an image shows the image, one without its title. No title of the app is turned into a sign. Switched off, sign and word are in the tertiary label colour | settled | BS 1 |
+| 2.13.17 | **Sign or word, SwiftUI.** A button with only a role brings its own label: cancel and close `xmark`, confirm `checkmark`, delete `trash`; outside bars that label shows its word. A button with a text of its own keeps the text, whatever its role or place | settled; read, not run (G113) | BS 1 |
+| 2.13.18 | **Tint, SwiftUI.** The role confirm or the place `confirmationAction` makes a button prominent, whatever its label. `cancellationAction` changes only the side | settled; read, not run (G113) | BS 1 |
+| 2.13.19 | **Side.** UIKit: the app says it; no role has a side of its own, the X neither. SwiftUI: `cancellationAction` at the start; `confirmationAction`, `primaryAction` and no place given at the end, so also a close button without a place. From right to left the bar is mirrored, but not X, check mark and plus | settled; SwiftUI read, not run (G113) | BS 2 |
+| 2.13.20 | **In 24B156** save is prominent, still as a word, and the role stop shows `stop.fill` in place of an X | settled; SwiftUI's sides not compared (G113) | BS 7 |
+
 ### Coming, going and changing
 
 | # | Law and value | Tag | Source |
@@ -151,4 +174,4 @@ What an app shows on a plain page. No glass and no material. What a press makes 
 
 ## Open here
 
-G43 to G51, G70, G71 and G73 in [12-open.md](12-open.md), each with what is built until then; which row holds where UIKit and SwiftUI differ (G72); whether the toolbar's group answers a finger (G36).
+G43 to G51, G70, G71 and G73 in [12-open.md](12-open.md), each with what is built until then; which row holds where UIKit and SwiftUI differ (G72); whether the toolbar's group answers a finger (G36); SwiftUI's buttons in a bar (G113).

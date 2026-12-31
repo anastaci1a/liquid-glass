@@ -1,6 +1,6 @@
 # Alerts, sheets, action sheets and popovers
 
-How each of the four is built from bottom to top, how it comes and goes, what follows a finger, and what happens below it. A page of its own, because no other has a whole thing that opens as its subject: 09 is glass that appears by itself, 10 is the menu alone, 11 is recipes and fills.
+How each of the four is built from bottom to top, how it comes and goes, what follows a finger, and what happens below it. A page of its own, because no other has a whole thing that opens as its subject: 09 is glass that appears by itself, 10 is the menu alone, 11 is recipes and fills. The menu of Control Center, which only the system has, stands at the end (2.17.47 to 2.17.53).
 
 The app was not compared with this page yet, so there is no "On main" table. All sizes are points, springs are ζ/r in seconds. W is the screen's width, H the height of the thing, C that of its container, t and b the container's safe areas above and below. Read for a phone in portrait; landscape, tablets and the accessibility settings only where a row names them (G69).
 
@@ -76,6 +76,15 @@ L says how far the sheet is between its second-highest stop and full height.
 | 2.17.19 | **Dimming.** Colours of 2.17.6. 0 when the sheet is away, full at the lowest stop that dims | settled | OP §2 |
 | 2.17.20 | **The page behind** is not scaled or moved. What its glass and its tints do: 2.17.33, 2.17.35 | settled | OP §2 |
 
+### The bar of a sheet, and refusing to close
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.17.43 | **Place.** The row of the buttons runs from 16 to 60 below the top of the sheet; the bar ends and the content begins at 70. On phones wider than 402: 20, 64 and 74. The same at every stop; at a low one all of it is drawn smaller with the sheet (2.17.12), so on a phone 402 wide its round buttons are 42 on the screen | settled | BS 3 |
+| 2.17.44 | **What is in it.** Buttons by role: 2.13.16 to 2.13.20 in [13-buttons.md](13-buttons.md). The title, and how it gives way to them: 2.14.9a to 2.14.9g in [14-text.md](14-text.md); with one round button at each side of a bar of 402 it stays in the middle up to a width of 258 | settled; the 258 computed | BS 1, 4 |
+| 2.17.45 | **Two wide buttons side by side at the bottom** of a sheet: iOS has no such part. None is offered to apps and none was found as a part of the system; a private one of the system puts them one above the other | settled for apps; for the system not found in its frameworks, its single apps not read (G113) | BS 5 |
+| 2.17.46 | **Closing refused**, while something is not saved. The X does what the app says and nothing else. Dragged down, the sheet gives way (2.17.17) and returns (2.17.18). After the finger has let go the app is told, but only if the sheet had given more than a quarter of its limit: 50 where the limit is 200, a way of the finger of about 121. The question whether to discard is the app's own dialog; no part for it was found | settled; the lengths: settled law, input open (G113) | BS 6 |
+
 ## Action sheet and popover
 
 | # | Law and value | Tag | Source |
@@ -127,7 +136,7 @@ This is not the menu's morph. The menu has two bodies, springs of its own, a kic
 
 | # | Law and value | Tag | Source |
 | --- | --- | --- | --- |
-| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass of their own (2.13.1), whatever they stand on. Rows of a list: clear in a plain one, a fill in a grouped one; at rest and under a finger 2.19.17 to 2.19.22, and the light of the glass over all of them 2.19.15. The thumb of a switch or a slider: its lens, as on a page (2.16.3a, 2.15.10a). No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4; RG; LG 1 |
+| 2.17.32 | **On the glass of the four.** Buttons of an alert and an action sheet: fills (2.9.1). Buttons in the bar of a sheet: regular glass (2.13.1), shared or their own by 2.13.7 and the table "Sign, word and side", whatever they stand on. Rows of a list: clear in a plain one, a fill in a grouped one; at rest and under a finger 2.19.17 to 2.19.22, and the light of the glass over all of them 2.19.15. The thumb of a switch or a slider: its lens, as on a page (2.16.3a, 2.15.10a). No general ban on glass on glass was found; the glass of a sheet has a backdrop group name of its own | settled; what a glass button on a glass sheet samples, and who hides its glass, open (G66) | OP §4; RG; LG 1 |
 
 ## One over another
 
@@ -140,6 +149,22 @@ This is not the menu's morph. The menu has two bodies, springs of its own, a kic
 | 2.17.37 | **Sheet over a sheet.** The lower one is scaled by 1 − 32 f/W, f = 2 (1 − 2^−d), d its depth, at most 1: 32 narrower at depth 1 | settled | OP §5 |
 | 2.17.38 | **Its dimming.** If both have the same full frame it lies inside the lower sheet only: .6 of the usual, plus .2 of a third sheet's. Otherwise the usual, over everything | settled | OP §5 |
 
+## The menu of Control Center
+
+**A part of the system, not offered to apps.** It is the list that opens from a button in Control Center, for example where a screen recording is to go. It is no UIKit menu: its classes, its gesture and its look are its own; only the press, the tick and the scrolling are UIKit's. Under a finger: its row in "Every kind of thing that can be tapped" in [08-press.md](08-press.md), and 2.19.9 to 2.19.25 there.
+
+| # | Law and value | Tag | Source |
+| --- | --- | --- | --- |
+| 2.17.47 | **When it is this one.** The class can also hand its items to a UIKit menu; by default it does not. Whether the recording button does was read only in 24B156, which does not ask for it | settled; for the recording button in 23G90: settled law, input open (G111) | PK 5 |
+| 2.17.48 | **Width and corner.** Phone 390 to 402 wide: the screen − 60, corner 40. 430 and 440 wide: − 74, corner 42. Tablet: 294, corner 34, from 1024 wide 38 | settled, run outside a device; the tablet's 294: settled law, input open (G111) | SO 7 |
+| 2.17.49 | **Header**, for a title of one line. 97 high: the icon, the title centred in Headline with its baseline at 76, then 21. Without an icon Title 3, baseline and height 66 | settled; run outside a device | SO 7 |
+| 2.17.50 | **Row.** 52, more with larger text. Words in Body from 64 on, baseline 30 from the top; with a second line in Subheadline 23. The app's icon centred in the first 64. Check mark white, in the size of Body, 20 from the right edge | settled | SO 7 |
+| 2.17.51 | **Lines and footer.** Lines one pixel high: between rows from 64 to the right edge, none after the last; one below the header, one above the footer. The footer is one row of 52, not a pill | settled | SO 7 |
+| 2.17.52 | **Height.** Up to 2 rows all show. From 3 on 2.5 rows, 130, and the list scrolls; at the largest text sizes 2 or 1.5. The whole at most 279.5, which is 97 + 130 + 52 and .5 for lines; on a phone 349.5 | settled | SO 7 |
+| 2.17.53 | **Held row.** The tertiary material over the whole row, edge to edge, there or not there, nothing between | settled | SO 1 to 5 |
+
+In 24B156 the classes, the wait and the rules of the finger are the same; width, corner and greatest height come from another place, which was not read. (SO 8; PK 6)
+
 ## Open here
 
-G60 to G64, G66 to G69, G75 and G76 in [12-open.md](12-open.md), each with what is built until then; the live size (G16); the buttons at the bottom of a sheet (G32); a gray button pressed on glass (G90).
+G60 to G64, G66 to G69, G75 and G76 in [12-open.md](12-open.md), each with what is built until then; the live size (G16); the menu of Control Center (G111); the bar of a sheet (G113); a gray button pressed on glass (G90).

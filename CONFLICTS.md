@@ -34,7 +34,7 @@ Each is a LEAD decision of 2026-12-25 (one-model-questions-1225), a choice and n
 
 ## D. The readings from 2026-12-28 to 2026-12-30
 
-ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO and FT as in model/README.md. Both sides stand; neither is smoothed over.
+ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, RG, LG, TN, NB, SR, QT, GR, PS, SD, TG, DT, SH, MH, RW, MD, MC, MB, MO, FT, PK, SO, NA, LC, SC and BS as in model/README.md. Both sides stand; neither is smoothed over.
 
 | # | What | One side | The other | In the model |
 | --- | --- | --- | --- | --- |
@@ -90,8 +90,8 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | 63 | The gray and the filled button in place of glass | The model until now (G71), a choice: the glass button without its glass | NB: buttons of their own. The words of the gray one are the tint, those of the filled one white whatever the tint, and the corners are older ones | NB (2.20.1, 2.20.7). The other was an assumption, not a reading |
 | 64 | Whether the lens of a thumb asks for Reduce Motion | LG 3: no question about it was found in the lens | SR: the code that stretches any glass ends at once with Reduce Motion | Both: no stretch (2.11.21); for the growth of the switch's thumb QT answers: none (2.16.15) |
 | 65 | Which switch an app gets | SW, GP, LE and LG read the switch of DesignLibrary: track 68 × 30, thumb 38 × 25, growth 1.55, a tap on a timeline of .47 s, a flip after 25 of movement | QT: `UISwitchModernVisualElement`, track 63 × 28, thumb 37 × 24, 58 × 38.33 when held, a tap that is a short hold, on springs, and a thumb that follows the finger | QT (2.15.1a). The first reading was right about its switch, but not that apps get it: that one is in the firmware, yet only an internal preference selects it, which is off by default and does not count outside Apple's own systems. SW had left the choice of the class open. What was read only there is now open (G98) |
-| 66 | Whether a thumb bends the page by 2.3.29 | LE §3: only the tab mark; the thumbs of a phone do not have it | QT: the switch has it, from 50 to 9, as its only bend | Both: LE holds for the slider, and SD agrees; its switch was the one of item 65 |
-| 67 | The split of colours on the slider's thumb | LE §1: on by default on all three lenses | QT: the layer that would hold it is not built for the slider's material, which the switch's lens uses too | Undecided for the slider (G100). For the switch QT, which read the right one; for the tab mark LE |
+| 66 | Whether a thumb bends the page by 2.3.29 | LE §3: only the tab mark; the thumbs of a phone do not have it | QT: the switch has it, from 50 to 9, as its only bend | Both: LE holds for the slider, and SD agrees; its switch was the one of item 65. Whether it is the only bend: item 85 |
+| 67 | The split of colours on the slider's thumb | LE §1: on by default on all three lenses | QT: the layer that would hold it is not built for the slider's material, which the switch's lens uses too | Undecided for the slider (G100); for the tab mark LE. The switch: item 85 |
 | 68 | Noise in the light of a touch | IG §2, S58: no texture and no noise | DT: it is a shadow of a shape, and those are scattered by one step of rounding | Both: the light has no texture of its own, the scatter belongs to the rounding (2.0.9) |
 | 69 | Whether the light of a touch spreads to glass nearby | Apple's talk "Meet Liquid Glass" (WWDC25, session 219): the glow spreads to Liquid Glass elements nearby | IG §4, GR, PS: no path for it in this version, neither in a group nor beside one | The readings (2.11.18). The talk promises more than this version does |
 | 70 | What a capsule is | CM:436 and the model until now: one kind; the curve C if a flag is set, which was left open | SH: two kinds. The ends of the tab bar and of a group in the navigation bar are half circles (R), those of UIKit's buttons are not (C) | SH (2.21.3, 2.21.10). CM's weights (0, 1) for 120 × 48 are those of a button. That R is what a layer has when nobody sets a curve is the documented default, not run (G105) |
@@ -106,6 +106,12 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | 79 | The c of the kick | FS §5.4: the place of the trigger in the menu, .10 for the case "circle"; which branch runs was open (MA) | MO: the anchor of the list view, on a phone 0 or 1 | MO (10-popup 5.4); in 27 conditional. The kick of "circle" grows from 64.5 to 80 |
 | 80 | The trigger | FS 2.3: taken to be the control itself (TI) | MO: the control's morph view, or the glass that encloses it | MO (10-popup 2.3); in 27 conditional |
 | 81 | Centre of the droplet J | FS §5.2, 27: held Ds/8 inside the menu | MO, 26: held in the menu itself | Both, each for its version (10-popup 5.2). The same while the trigger lies in the menu |
+| 82 | The wait of a pill whose alert scrolls | PR §4 and the model until now: .15 s if the buttons scroll | SO, PK: none. The .15 s is for sliding switched off, and nothing in UIKit does that | SO and PK (2.19.4) |
+| 83 | A choice in an alert that begins on words that fit | SO: it begins at once, by what the owner saw; its code was not settled | PK: the code shows no point at which the drag of the words fails before the lift, so the choice waits for the lift | Undecided (2.19.26, G110). For words that do scroll both say that the scroll comes first |
+| 84 | The menu of Control Center, a movement after the wait | SO: the list does not scroll; the touched row is a control, from which a scroll may not take the touch | PK: the drag of the list wins | Undecided (2.19.7, G111). During the wait the list scrolls by both |
+| 85 | What the lens of the switch does besides 2.3.29 | QT and the model until now: no split of colours; 2.3.3 is switched off there | SC: both are in its list of layers and grow with the lift, 2.3.3 to its value for 38.33 | Undecided (2.3.22, G99). On the bend and blur of 2.3.29 both agree; SC adds the direction and the order |
+| 86 | How split and ring of blur come on the slider | LE §4: with the opacity of the glass, their radius stays the same | SC: on the switch the radius grows from 0 with the lift, and among the differences of the slider this is not named | For the switch SC (2.3.29d). For the slider undecided (2.3.30, G100) |
+| 87 | What was a choice of the model while it was not read (G93) | The model until now: a scroll lets a pressed button go; the pill fades on the default ease | SO, PK: a pressed button of UIKit holds the scroll back; the pill's curve is (.42, 0, .58, 1), and its way out starts from its full gray | SO and PK (2.19.7, 2.19.23). For a button of SwiftUI the scroll was not read; it now follows UIKit, again a choice |
 
 ## E. Looks like a conflict and is not
 
@@ -121,6 +127,7 @@ ED, PL, TL, IG, GB, TY, SW, OP, GP, GA, SE, TP, LE, FL, EO, PR, SL, ML, AW, SB, 
 | Shadow radius 24, blur 40 against support 48 (GV:179, CM:624) | 48 is the shift of 8 plus the blur of 40 |
 | Deceleration 0.996 against 0.9954 (GV:351, CM) | The first is for the shape, the second for the content |
 | Blur 10 of a piece that comes (2.6.3) against the blur of its glass (2.6.12) | The first is on the words and the icon, the second on what lies behind the glass |
+| A press that waits .15 s in a list against a button that shows at once (2.19.4) | A button waits only inside a scroll view |
 | A mark at rest that is not glass (2.8.7) against the selection lens (1.4.9) | The lens is there only while the mark is lifted |
 | Glass at rest drawn by the regular recipe against a pill that is only a fill (2.9.2) | The pill lies on the alert's glass; it has none of its own (1.4.14) |
 | Apple's talk (WWDC25, session 219) says the lens "moves in tandem with your interaction"; TL reads a spring (2.10.5) | The spring is short, .85/.2; the talk gives no number |
